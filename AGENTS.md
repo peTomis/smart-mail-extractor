@@ -65,6 +65,9 @@ detected in production.
 - Model output is never trusted: always validate it against a schema and against
   the source text.
 - Missing data stays missing (`null` + reason), never estimated.
+- Follow the folder structure and dependency rules in the README "Architecture"
+  section (domain modules, isolated infrastructure, atomic design for components).
+  In particular, `modules/validation` must never import extraction or LLM code.
 - Document every non-obvious architectural decision in the README.
 
 ## Commit messages

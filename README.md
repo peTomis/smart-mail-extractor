@@ -74,18 +74,25 @@ schema and API call as LLM mode, and stores the model's **raw output** — not t
 final record — so in Replay mode it still goes through parsing and validation.
 Evaluators never need to run the recording.
 
-**What a saved response contains:** the raw output, the stop reason, the model id,
-the recording date, token usage and a hash of the prompt and schema. If the prompt or
-schema changes, a test detects the hash mismatch and asks for a new recording, so the
-demo never runs on responses produced by a prompt that no longer exists.
+**How saved responses are found.** Each recording is stored under a **request
+fingerprint**: a hash of everything that determines the model's answer — model id,
+prompt, output schema and email content. Replay mode computes the fingerprint of the
+request it is about to make and looks it up. If the prompt or the schema changes,
+the fingerprint changes and no recording matches: the app reports a missing
+recording instead of silently replaying an answer to a prompt that no longer exists.
+A test checks that every sample email has a recording for the current fingerprint.
 
-In code, the two modes are two implementations of the same `Extractor` interface
-(`LlmExtractor`, `ReplayExtractor`); the rest of the app does not know which one is
-in use.
+**What a saved response contains:** the fingerprint, the raw output, the stop
+reason, the model id, the recording date and token usage.
+
+In code, the two modes are two implementations of the same `LlmProvider` interface
+(`AnthropicProvider`, `ReplayProvider`, in `src/infrastructure/llm/`). The
+extraction module only sees the interface and does not know which one is in use;
+any other LLM call (e.g. a generated draft reply) gets Replay mode for free.
 
 This design is inspired by the **Record & Replay** pattern used to test code that
 depends on external services (e.g. VCR, Polly.js): real responses are recorded once,
-then replayed deterministically.
+keyed by the request that produced them, then replayed deterministically.
 
 ## Scripts
 
@@ -344,6 +351,93 @@ The tag keeps the core-only version available (`git checkout v1.0-minimum`) and
 the commit history shows the priorities. A tag was preferred over a long-lived
 `minimum-requirements` branch: a frozen snapshot needs no maintenance, whereas two
 parallel branches diverge and every fix has to be applied twice.
+
+## Architecture
+
+```
+src/
+  app/                    routing only: pages and API routes, kept thin
+  components/             UI, organised with atomic design
+    atoms/                generic building blocks (button, badge, input)
+    molecules/            small compositions (a field row: value + status + source quote)
+    organisms/            domain-aware sections (email list, extraction panel, review form, reply draft)
+    templates/            page layouts (inbox, email detail)
+  modules/                domain logic, no React
+    email/                email schema, ingestion (HTML to text, quoted messages, header checks), repository
+    extraction/           output schema, prompt, extraction through the LLM provider
+    validation/           IBAN, VAT, dates, amounts, grounding, required fields, record status
+    record/               record = extraction + operator corrections, repository
+    reply/                draft reply (asks for missing required fields)
+  infrastructure/
+    database/             SQLite connection, migrations
+    llm/                  LlmProvider interface, AnthropicProvider, ReplayProvider, request fingerprint
+  workflows/
+    process-email.ts      ingestion -> extraction -> validation -> record
+  config/
+    env.ts                environment variables, validated at startup
+scripts/                  data and maintenance scripts (fill placeholders, record LLM responses, reset DB)
+data/
+  generated/              the 300 generated emails
+  llm-recordings/         recorded LLM responses for Replay mode
+  expected/               hand-written expected extractions, for tests and model comparison
+```
+
+### Dependency rules
+
+| Layer | May depend on | Must not depend on |
+|---|---|---|
+| `modules/validation` | module schemas | `extraction`, `infrastructure`, anything that calls the LLM |
+| `modules/extraction` | schemas, the `LlmProvider` interface | concrete providers (Anthropic, replay) |
+| other `modules/*` | schemas, `infrastructure/database` (repositories only) | `components`, `app` |
+| `workflows` | modules, infrastructure | `components`, `app` |
+| `components` | module schemas (types) | `infrastructure`, repositories |
+| `app` | `workflows`, repositories, `components` | `infrastructure` directly |
+
+SQL lives only in repositories. Tests sit next to the code they test
+(`iban.ts`, `iban.test.ts`).
+
+### Why this structure
+
+- **Domain modules.** Code is grouped by concept (email, extraction, validation,
+  record, reply) rather than by technical layer, so everything about a concept is in
+  one place. Each module contains only the files it needs: there is no mandatory
+  `types` / `service` / `repository` set per module, and types are inferred from the
+  zod schemas (`z.infer`) instead of being declared twice.
+- **Validation is a module of its own**, not part of extraction. It works on data
+  and does not know where the data came from, so it is fully testable without an
+  LLM. This separation is the core of the reliability guarantees: model output is
+  never trusted, and the code that checks it must not depend on the code that
+  produces it.
+- **Infrastructure is isolated.** Database and LLM access sit behind small
+  interfaces in `infrastructure/`. Domain modules never import the Anthropic SDK or
+  `better-sqlite3` directly (repositories excepted for the database), so the LLM
+  can be swapped for recorded responses, and the database for an in-memory one in
+  tests.
+- **Replay at the provider level.** Recording raw API responses keyed by request
+  fingerprint (see Run modes) makes replay a pure infrastructure concern: the
+  extraction code is identical in both modes, and stale recordings are detected
+  automatically when the prompt or schema changes.
+- **A single workflow file** wires the steps together. It is the only place that
+  knows the whole pipeline, which makes the flow readable top to bottom.
+- **Configuration validated at startup** (`config/env.ts`): a missing or malformed
+  variable fails immediately with a clear message, instead of failing later deep in
+  the code.
+- **Atomic design for the UI.** Components are organised by granularity: atoms and
+  molecules are generic and reusable, organisms may know the domain (an extraction
+  panel knows what an extracted field is), templates define page layouts. Pages
+  stay in `app/`, because that is where Next.js routing lives.
+- **No catch-all `utils` module.** Helpers live in the module that owns them.
+
+Alternatives considered:
+
+- **Pure technical layers** (`ingestion/`, `extraction/`, `validation/`,
+  `persistence/`, `pipeline/`): clear dependencies, but the code for one concept
+  (e.g. records) ends up spread across several folders.
+- **Feature modules containing everything** (types, schema, service, repository,
+  validators and components inside each module): high cohesion, but validators
+  inside the extraction module would couple validation to the LLM code, components
+  inside modules conflict with atomic design, and the fixed set of files per module
+  adds boilerplate with little content.
 
 ## Architectural decisions
 
