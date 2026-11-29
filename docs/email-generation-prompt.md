@@ -79,3 +79,21 @@ Next batch: 20 more emails, ids gen-021 to gen-040 (then 041–060, and so on).
 Same rules and output format. Do not repeat situations, senders or phrasings
 from earlier batches; keep the same overall variety.
 ```
+
+## Prompt (round 3: sensitive data)
+
+The first two rounds (gen-001–200) contained no IBANs or VAT numbers, most likely
+because of the rule against real-looking values. Round 3 (gen-201–300) was
+requested in the same conversation with placeholders instead, so that the values
+could be filled outside the model:
+
+```text
+Next batch: 100 more emails, with placeholder for related sensitive data, like
+iban, vat and similar that i will replace and populate later
+```
+
+The model chose the placeholder names (`[IBAN]`, `[VAT_NUMBER]`, `[BIC]`, …). They
+are filled by `npm run data:fill-placeholders`; see
+[data/generated/README.md](../data/generated/README.md). The script assigns
+each email a country from its content (or from the email id when the content does
+not say), so the dataset covers several EU IBAN and VAT formats.
