@@ -105,6 +105,7 @@ keyed by the request that produced them, then replayed deterministically.
 | `npm run typecheck` | TypeScript type check |
 | `npm test` | Run the test suite |
 | `npm run test:watch` | Re-run tests on file changes |
+| `npm run db:reset` | Delete the local database; it is recreated with the sample emails on the next start (stop the dev server first) |
 | `npm run data:fill-placeholders` | Fill the placeholders in the generated emails with fictional values (see [data/generated/README.md](data/generated/README.md)) |
 
 ## Technology choices
@@ -375,6 +376,7 @@ Each record gets a status:
 
 | Status | Meaning |
 |---|---|
+| `failed` | the extraction produced no usable output (API error, refusal, response not matching the schema); nothing to validate |
 | `incomplete` | a required field is missing or invalid: the draft reply must ask for it |
 | `needs_review` | all required data is there, but some value has an error, a conflict or a warning |
 | `ready` | no issue found by the deterministic checks |
@@ -453,6 +455,30 @@ data/
 
 SQL lives only in repositories. Tests sit next to the code they test
 (`iban.ts`, `iban.test.ts`).
+
+### Data model
+
+Three tables, and **nothing is ever overwritten**:
+
+| Table | Content | Written |
+|---|---|---|
+| `emails` | the source email, as received | once, never modified |
+| `extractions` | one row per extraction: provider, model, request fingerprint, the model's raw answer, the parsed output (or the error that prevented it), the validation result and the record status | a new row every time an email is (re)extracted |
+| `corrections` | operator changes, one field (or the intent) per row, with an optional note | a new row for every change |
+
+The **record** the operator works on is not a table: it is computed
+(`modules/record/record.ts`) as the latest extraction with the corrections applied
+in order, then validated again. This keeps the model's original answer next to
+every operator change, which is what makes it possible to measure, for example, how
+often operators correct a given field — the main signal for detecting extraction
+errors in production. A corrected value goes through the same format checks as a
+model value; only the source-quote warnings are skipped, since an operator value has
+no quote by design.
+
+The schema is versioned with SQLite's `PRAGMA user_version` and an ordered list of
+migrations (`infrastructure/database/migrations.ts`), applied on startup. The
+database file (`data/app.db`) is git-ignored and recreated with the sample emails
+when missing; tests use an in-memory database.
 
 ### Why this structure
 

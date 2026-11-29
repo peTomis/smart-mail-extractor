@@ -128,8 +128,12 @@ export function validateExtraction(output: ExtractionOutput, ctx: ValidationCont
   const usable = (name: FieldName) => fields[name].status === "valid" || fields[name].status === "contradictory";
   const unmetRequirements = requirementsFor(output).filter((req) => !req.anyOf.some(usable));
 
-  const anyIssue = Object.values(fields).some((f) => f.status !== "missing" && f.issues.length > 0);
-  const status: RecordStatus = unmetRequirements.length > 0 ? "incomplete" : anyIssue ? "needs_review" : "ready";
+  return { fields, unmetRequirements, status: recordStatus(fields, unmetRequirements) };
+}
 
-  return { fields, unmetRequirements, status };
+/** Incomplete beats needs_review: a missing required value is the first thing to fix. */
+export function recordStatus(fields: Record<FieldName, FieldResult>, unmetRequirements: readonly Requirement[]): RecordStatus {
+  if (unmetRequirements.length > 0) return "incomplete";
+  const anyIssue = Object.values(fields).some((f) => f.status !== "missing" && f.issues.length > 0);
+  return anyIssue ? "needs_review" : "ready";
 }
