@@ -478,6 +478,15 @@ _TBD._
   bundles (React, import, jsx-a11y): installing it causes peer dependency
   conflicts. ESLint 9 works correctly; the warning will go away when Next.js updates
   its ESLint config.
+- **HTML is converted by a small built-in converter**, not a full HTML renderer. It
+  handles the markup found in the dataset (paragraphs, lists, simple tables,
+  entities); complex layouts (nested tables, CSS positioning) may lose structure.
+- **Quoted history is detected by known reply-header patterns** ("On … wrote:",
+  Outlook "From:/Sent:", "2 April, Tallyo Support:", lines starting with `>`). An
+  unknown format is not split: the whole email is then treated as the latest
+  message, which is the safe default (nothing is hidden from extraction).
+  Signatures are not removed. Forwarded content is kept in the latest message on
+  purpose: it is material the sender is sharing.
 - **VAT numbers are checked for format only.** Verifying that a VAT number is
   actually registered requires the EU VIES online service: an external call that
   would break the reproducible, offline demo.
