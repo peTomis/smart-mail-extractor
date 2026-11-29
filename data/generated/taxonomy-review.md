@@ -7,9 +7,11 @@ the developer**: they are input for the taxonomy decision, not ground truth.
 `fit`: `ok` = clearly one intent; `weak` = ambiguous between two intents or fits
 only loosely; `none` = fits no intent.
 
-The emails were generated in two rounds of 100. The first round (gen-001–100) was
-used to define the list; the second (gen-101–200) only to check it on emails the
-list had not been built on.
+The emails were generated in three rounds of 100. The first round (gen-001–100)
+was used to define the list; the second (gen-101–200) only to check it on emails
+the list had not been built on; the third (gen-201–300) was generated to cover
+sensitive data (IBAN, VAT numbers, company and bank details) and is heavily skewed
+towards sales, contracts and partnerships.
 
 ## First pass: initial 9 intents (gen-001–100)
 
@@ -35,34 +37,43 @@ introduced as `privacy_compliance` was therefore broadened and renamed
 |---|---|---|---|---|
 | gen-001–100 (used to define the list) | 90 | 10 | 0 | 27 |
 | gen-101–200 (check only) | 87 | 13 | 0 | 8 |
-| total | 177 | 23 | 0 | 35 |
+| gen-201–300 (sensitive data, check only) | 81 | 19 | 0 | 14 |
+| total | 258 | 42 | 0 | 49 |
 
-| intent | gen-001–100 | gen-101–200 | total |
-|---|---|---|---|
-| how_to_question | 18 | 35 | 53 |
-| technical_issue | 16 | 16 | 32 |
-| billing_issue | 13 | 14 | 27 |
-| other | 7 | 8 | 15 |
-| sales_inquiry | 8 | 6 | 14 |
-| no_action | 6 | 4 | 10 |
-| account_update | 6 | 3 | 9 |
-| legal_compliance | 5 | 4 | 9 |
-| security_report | 5 | 4 | 9 |
-| feature_request | 2 | 5 | 7 |
-| subscription_change | 5 | 0 | 5 |
-| refund_request | 4 | 0 | 4 |
-| account_access | 4 | 0 | 4 |
-| cancellation | 1 | 1 | 2 |
+| intent | gen-001–100 | gen-101–200 | gen-201–300 | total |
+|---|---|---|---|---|
+| sales_inquiry | 8 | 6 | 44 | 58 |
+| how_to_question | 18 | 35 | 1 | 54 |
+| billing_issue | 13 | 14 | 13 | 40 |
+| technical_issue | 16 | 16 | 0 | 32 |
+| other | 7 | 8 | 11 | 26 |
+| legal_compliance | 5 | 4 | 9 | 18 |
+| no_action | 6 | 4 | 7 | 17 |
+| account_update | 6 | 3 | 4 | 13 |
+| subscription_change | 5 | 0 | 7 | 12 |
+| security_report | 5 | 4 | 1 | 10 |
+| feature_request | 2 | 5 | 0 | 7 |
+| refund_request | 4 | 0 | 2 | 6 |
+| account_access | 4 | 0 | 0 | 4 |
+| cancellation | 1 | 1 | 1 | 3 |
 
 Observations:
 
 - **The generator's distribution is not realistic.** In the second round
   `refund_request`, `account_access` and `subscription_change` never appear as the
-  primary intent, while `how_to_question` reaches 35%. Frequencies say nothing about
-  real traffic; rare intents need hand-written test cases.
-- **Recurring weak cases that do not justify a new intent:** partnership proposals
-  close to sales (gen-143 reseller, gen-172 white-label); senders whose customer
-  status is unclear (gen-136, gen-184); messages that cannot be understood without
+  primary intent, while `how_to_question` reaches 35%; the third round is
+  dominated by `sales_inquiry`. Frequencies say nothing about real traffic; rare
+  intents need hand-written test cases.
+- **Partnership proposals are the largest group inside `other`**
+  (11 of 26: resellers, affiliates, distributors, marketplaces,
+  technology alliances). They are kept in `other`: they are a business-development
+  matter, outside the scope of a support inbox, and a dedicated intent would not
+  change what the operator does with them (forward to the right team).
+- **Prospect or existing customer?** The most frequent weak case in the third round:
+  commercial questions from senders whose customer status is unclear (no account ID).
+  The rule stays: `sales_inquiry` for prospects, `subscription_change` or
+  `how_to_question` for existing customers; when unclear, the operator decides.
+- **Other recurring weak cases:** messages that cannot be understood without
   earlier history (gen-051 "Please call me", gen-199 "Still waiting").
 
 ## Per email (second pass)
@@ -269,3 +280,103 @@ Observations:
 | gen-198 | Notice of planned change to our email domain | account_update |  | ok | bulk email change, 4 accounts |
 | gen-199 | Still waiting | other |  | weak | follow-up with no context |
 | gen-200 | Project handover, advance payment and subscription questions | how_to_question | subscription_change, billing_issue | ok | contradiction 15/07 vs 15/06 |
+| gen-201 | Subscription quotation for a new consultancy | sales_inquiry |  | ok |  |
+| gen-202 | Please update our tax registration | account_update |  | ok | new VAT number |
+| gen-203 | Re: Final approval of commercial proposal | sales_inquiry |  | ok | order form after approved proposal |
+| gen-204 | Three-year total cost | sales_inquiry |  | ok |  |
+| gen-205 | Refund to replacement bank account | refund_request | account_update | ok | refund to a new IBAN |
+| gen-206 | Interested but your competitor is cheaper | sales_inquiry |  | ok |  |
+| gen-207 | Re: Supplier registration documentation | legal_compliance |  | ok | supplier registration |
+| gen-208 | Invoice before payment? | sales_inquiry |  | ok | proforma before buying |
+| gen-209 | Proposal for sponsored newsletter placement | no_action |  | ok | unsolicited offer |
+| gen-210 | Payment instructions for accepted quotation | billing_issue | sales_inquiry | weak | payment instructions for an accepted quote |
+| gen-211 | Re: Minimum contractual commitment | sales_inquiry |  | ok |  |
+| gen-212 | Could you match last year's terms? | subscription_change | sales_inquiry | weak | renewal negotiation by an existing customer |
+| gen-213 | VAT exemption documentation | billing_issue | legal_compliance | weak | VAT exemption before an order |
+| gen-214 | Monthly price for one person | sales_inquiry |  | ok |  |
+| gen-215 | Commercial approval pending technical assessment | sales_inquiry |  | ok |  |
+| gen-216 | Re: Incorrect currency in sales quotation | sales_inquiry |  | ok | quote in USD instead of EUR |
+| gen-217 | Offer to purchase the Tallyo business | other |  | ok | acquisition offer |
+| gen-218 | Payment terms rejected by procurement | sales_inquiry |  | ok |  |
+| gen-219 | Purchase confirmation for ACC-79524 | sales_inquiry |  | weak | purchase confirmation from an existing account |
+| gen-220 | Our client is interested in your platform | other |  | ok | partner deal registration |
+| gen-221 | Re: Commercial pilot conditions | sales_inquiry |  | ok |  |
+| gen-222 | Change of invoice delivery channel | account_update |  | ok | e-invoicing channel |
+| gen-223 | Annual budget exceeded by EUR 72 | sales_inquiry |  | ok |  |
+| gen-224 | Software procurement framework | sales_inquiry |  | ok |  |
+| gen-225 | Re: Confirmation of bank beneficiary | security_report | billing_issue | weak | beneficiary mismatch: possible invoice fraud |
+| gen-226 | Licences for external auditors | how_to_question | subscription_change | weak | short-term licences for auditors |
+| gen-227 | Commercial introduction - payment collection services | no_action |  | ok | unsolicited offer |
+| gen-228 | Please split quotation into two cost centres | sales_inquiry |  | ok |  |
+| gen-229 | Re: Early renewal incentive | subscription_change |  | ok | early renewal |
+| gen-230 | Discount for paying two years upfront | sales_inquiry |  | ok |  |
+| gen-231 | New bank details for supplier refunds | account_update |  | ok | new IBAN for refunds |
+| gen-232 | Interested in Starter, need one specific feature | sales_inquiry |  | ok |  |
+| gen-233 | Re: Quotation addressed to wrong purchasing entity | sales_inquiry |  | ok |  |
+| gen-234 | Referral reward not received | billing_issue |  | ok | referral credit |
+| gen-235 | Invitation to join supplier marketplace | no_action |  | ok | unsolicited offer |
+| gen-236 | Quote excludes VAT? | sales_inquiry |  | ok |  |
+| gen-237 | Re: Contract signature requirements | sales_inquiry | legal_compliance | weak | contract signatories |
+| gen-238 | Request for acquisition campaign pricing | sales_inquiry |  | ok |  |
+| gen-239 | Formal request to amend liability cap | legal_compliance |  | ok | liability cap |
+| gen-240 | Can we pay using two different cards? | sales_inquiry |  | ok |  |
+| gen-241 | Re: Renewal date alignment for franchisees | subscription_change |  | ok | renewal alignment, 3 accounts |
+| gen-242 | Your quotation is no longer competitive | sales_inquiry |  | ok |  |
+| gen-243 | Proposal for customer case study | other |  | weak | case study in exchange for a discount |
+| gen-244 | Supplier payment account validation | legal_compliance |  | weak | supplier bank verification (anti-fraud) |
+| gen-245 | Re: Cancellation fee calculation | cancellation | billing_issue | ok | termination fee; contradiction 5 vs 7 months, 450 vs 630 EUR |
+| gen-246 | Software grant supporting documents | sales_inquiry |  | ok |  |
+| gen-247 | Not ready to buy yet | sales_inquiry |  | weak | prospect closes the opportunity |
+| gen-248 | Re: International group discount eligibility | subscription_change | sales_inquiry | weak | group discount for existing customers |
+| gen-249 | Invoice requires our national recipient code | account_update |  | ok | Italian invoicing details |
+| gen-250 | Potential distribution agreement in Poland | other |  | ok | distribution partnership |
+| gen-251 | Re: Payment deposited under incorrect reference | billing_issue |  | ok |  |
+| gen-252 | Any discount for switching from annual competitor contract? | sales_inquiry |  | ok |  |
+| gen-253 | Commercial sponsorship request | no_action |  | ok | sponsorship request |
+| gen-254 | Subscription charged to wrong department | billing_issue |  | ok |  |
+| gen-255 | Re: Volume pricing calculation | sales_inquiry |  | ok |  |
+| gen-256 | Please remove optional implementation package | sales_inquiry |  | ok |  |
+| gen-257 | Commercial agreement for coworking members | other |  | ok | partnership |
+| gen-258 | Re: Incorrect tax treatment in credit note | billing_issue |  | ok |  |
+| gen-259 | Price difference between sales rep and website | sales_inquiry |  | ok |  |
+| gen-260 | Request for commercial reference | other |  | weak | supplier reference for a lender |
+| gen-261 | Contract amendment following business sale | legal_compliance | account_update | ok | contract assignment |
+| gen-262 | Re: Sales commission payment schedule | other |  | ok | partner commission |
+| gen-263 | Website advertising space available | no_action |  | ok | unsolicited offer |
+| gen-264 | Do you accept purchase orders from overseas companies? | sales_inquiry |  | ok |  |
+| gen-265 | Re: Commercial proposal validity expired | sales_inquiry |  | ok |  |
+| gen-266 | Two subscription invoices for one accounting period | sales_inquiry |  | weak | invoice split, unclear if customer |
+| gen-267 | Sale of unused licence entitlement | subscription_change | legal_compliance | weak | transfer of unused licences |
+| gen-268 | Signed purchase order enclosed | sales_inquiry |  | ok |  |
+| gen-269 | Re: Sales tax on implementation services | sales_inquiry |  | weak | tax treatment before purchase |
+| gen-270 | Can we purchase licences without activating them? | sales_inquiry |  | ok |  |
+| gen-271 | Bulk purchase of training credits | sales_inquiry |  | ok |  |
+| gen-272 | Payment refund overdue by eleven days | refund_request |  | ok |  |
+| gen-273 | Re: Request for additional contractual annex | legal_compliance |  | ok | contract annex |
+| gen-274 | Your invoice has been approved for payment | no_action |  | ok | automated payment notice |
+| gen-275 | Small agency startup discount | sales_inquiry |  | ok |  |
+| gen-276 | Re: Service-level credits | billing_issue |  | ok | service credits |
+| gen-277 | Direct debit amount notification missing | billing_issue | account_update | weak | direct debit notifications |
+| gen-278 | Interested in a strategic technology alliance | other |  | ok | partnership |
+| gen-279 | Can unused subscription credit cover consulting? | billing_issue |  | ok |  |
+| gen-280 | Re: Billing anniversary correction | billing_issue |  | ok | contradiction 12/05 vs 02/06 |
+| gen-281 | Commission invoice for April | other |  | ok | partner commission invoice |
+| gen-282 | Can you waive the first month? | sales_inquiry |  | ok |  |
+| gen-283 | Re: Price adjustment mechanism in contract | legal_compliance |  | ok | price adjustment clause |
+| gen-284 | Request for supplier tax residency certificate | legal_compliance |  | ok | tax residency certificate |
+| gen-285 | Affiliate advertising rules | other |  | ok | affiliate programme |
+| gen-286 | Subscription billed to an inactive tax number | billing_issue | account_update | ok | invoice with old VAT number |
+| gen-287 | Re: Confirmation of first-year total | sales_inquiry |  | ok | contradiction in quotation total |
+| gen-288 | Marketplace vendor payout account | other |  | ok | marketplace vendor payout |
+| gen-289 | Sales meeting follow-up | sales_inquiry |  | ok |  |
+| gen-290 | Request for standard pricing schedule in spreadsheet format | sales_inquiry |  | ok |  |
+| gen-291 | Re: Supplier onboarding rejected | legal_compliance |  | ok | contradiction between registration numbers |
+| gen-292 | Minimum invoice amount | sales_inquiry |  | weak | minimum invoice amount, unclear if customer |
+| gen-293 | Proposal for outsourced sales development | no_action |  | ok | unsolicited offer |
+| gen-294 | Re: Final invoice for completed consultancy services | billing_issue |  | ok |  |
+| gen-295 | Contract required in local language | legal_compliance |  | ok | contract language |
+| gen-296 | Request for payment certificate for public funding | billing_issue |  | ok | payment certificate |
+| gen-297 | Re: Optional termination insurance | sales_inquiry |  | weak | early-exit option, unclear if customer |
+| gen-298 | Who owns the renewal relationship? | subscription_change |  | weak | renew directly after reseller closed |
+| gen-299 | Final offer required by Friday | sales_inquiry |  | ok |  |
+| gen-300 | Q3 commercial arrangements for our managed customer portfolio | subscription_change | sales_inquiry | ok | agency renewals; contradiction 2.200 vs 2.020 EUR |
