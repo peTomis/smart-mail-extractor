@@ -244,6 +244,90 @@ showed legal requests unrelated to privacy, so the intent first drafted as
 `privacy_compliance` was broadened into `legal_compliance`. Details in
 [data/generated/taxonomy-review.md](data/generated/taxonomy-review.md).
 
+## Extracted fields
+
+Every field is optional: a value that is not in the email stays `null` with a
+reason, and is never estimated. How contradictory or uncertain values are
+represented (e.g. two different amounts for the same charge) is defined with the
+reliability checks; the schema below only defines **what** is extracted.
+
+### From the email headers (not extracted by the LLM)
+
+`sender_email`, `sender_name`, `received_at`. These are read deterministically
+during ingestion: there is no reason to ask a model for data that is already
+structured.
+
+### Common to all intents
+
+| Field | Type | Deterministic check |
+|---|---|---|
+| `customer_name` | text | — |
+| `company_name` | text | — |
+| `account_ids` | list of `ACC-#####` | format. A list because agencies write about several accounts in one email |
+| `deadline` | date | valid date. Deadlines appear across all intents ("before 25/03", "by 17 April") |
+| `summary` | one line of text | none: it is **generated, not extracted** (see below) |
+
+**Why `summary` exists, and why it is treated differently.** The operator works
+from a list of emails and needs to understand each one at a glance, without
+opening it; neither the subject line (often vague: "Still waiting", "Quick
+question") nor the intent alone is enough. `summary` is the only field the model
+*writes* rather than copies from the email, so it cannot be checked against the
+source text the way the other fields are. For this reason it is labelled as
+generated in the UI, it is never used to fill or validate other fields, and it
+carries no data that is not also available as an extracted field.
+
+### Specific to an intent
+
+| Intent | Fields |
+|---|---|
+| `billing_issue` | `invoice_number`, `amount`, `charge_date`, `vat_number` |
+| `refund_request` | `invoice_number`, `refund_amount`, `charge_date`, `iban` |
+| `subscription_change` | `current_plan`, `requested_plan`, `billing_frequency`, `seats`, `effective_date` |
+| `cancellation` | `effective_date` |
+| `account_update` | `update_type`, `new_value`, `iban`, `vat_number` |
+| `technical_issue` | `error_message` (copied verbatim), `occurred_at` |
+| `sales_inquiry` | `team_size`, `plan_of_interest` |
+| all other intents | common fields only |
+
+Field formats and checks:
+
+| Field | Format | Deterministic check |
+|---|---|---|
+| `invoice_number` | `INV-YYYY-NNNN` | format |
+| `amount`, `refund_amount` | `{ value, currency }` | value > 0; currency must be EUR — other currencies are flagged, never converted |
+| `charge_date`, `effective_date`, `occurred_at` | date | valid date; relative dates ("yesterday") are resolved by code from `received_at`, not by the model |
+| `current_plan`, `requested_plan`, `plan_of_interest` | `Starter` \| `Pro` \| `Business` | closed list |
+| `billing_frequency` | `monthly` \| `yearly` | closed list |
+| `seats`, `team_size` | integer | > 0 |
+| `iban` | IBAN | length for the country and mod-97 checksum |
+| `vat_number` | EU VAT number | country prefix and number structure (format only, see Known limitations) |
+| `update_type` | `company_details` \| `billing_email` \| `payment_method` \| `bank_account` \| `vat_number` \| `user_email` \| `communication_preferences` \| `other` | closed list |
+| `new_value` | text | email format when `update_type` is `billing_email` or `user_email`. A new IBAN or VAT number goes in `iban` / `vat_number`, not here, so every value has one place |
+
+### Required fields
+
+A missing required field makes the record **incomplete**: nothing is guessed, and
+the draft reply asks the customer for the missing data.
+
+| Intent | Required |
+|---|---|
+| `billing_issue` | `account_ids` **or** `invoice_number` |
+| `refund_request` | `account_ids` and (`invoice_number` **or** `refund_amount`) |
+| `subscription_change` | `account_ids` and at least one of `requested_plan`, `billing_frequency`, `seats` |
+| `cancellation` | `account_ids` |
+| `account_update` | `account_ids`, `update_type`, and the new value (`new_value`, `iban` or `vat_number`, depending on the type) |
+| `technical_issue` | `account_ids` |
+| all other intents | none |
+
+**How the fields were chosen.** They follow what the 200 generated emails actually
+contain: account IDs (91 emails), dates in several formats including relative ones
+(23), euro amounts (51), plans and billing frequencies, invoice numbers, more than
+one account in the same email (5). IBANs and VAT numbers never appear, most likely
+because the generation prompt forbade real-looking values; they are kept because
+they are realistic in this domain (refunds to a bank account when the card is
+closed, reverse-charge VAT for EU businesses). Test cases containing them will use
+fictional values generated by a script, with known valid and invalid checksums.
+
 ## Development approach
 
 Work happens linearly on `main`, core first:
@@ -278,5 +362,8 @@ _TBD._
   bundles (React, import, jsx-a11y): installing it causes peer dependency
   conflicts. ESLint 9 works correctly; the warning will go away when Next.js updates
   its ESLint config.
+- **VAT numbers are checked for format only.** Verifying that a VAT number is
+  actually registered requires the EU VIES online service: an external call that
+  would break the reproducible, offline demo.
 
 _More to come._
