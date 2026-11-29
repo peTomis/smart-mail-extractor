@@ -255,9 +255,30 @@ showed legal requests unrelated to privacy, so the intent first drafted as
 ## Extracted fields
 
 Every field is optional: a value that is not in the email stays `null` with a
-reason, and is never estimated. How contradictory or uncertain values are
-represented (e.g. two different amounts for the same charge) is defined with the
-reliability checks; the schema below only defines **what** is extracted.
+reason, and is never estimated.
+
+**Shape of each extracted field.** The model returns every field as:
+
+| Part | Content |
+|---|---|
+| `value` | the normalised value, or `null` |
+| `source_quote` | the verbatim excerpt of the email the value comes from |
+| `missing_reason` | why the value is `null` (e.g. "not mentioned") |
+| `alternatives` | other, conflicting values for the same field found in the email, each with its quote |
+
+The quote lets validation check every value against the email text and lets the
+operator see where it came from. `alternatives` lets the model report a
+contradiction (e.g. "24/02" and "26/02" for the same charge) instead of silently
+picking one; the field's status (e.g. contradictory) is then computed by code, not
+by the model.
+
+**The model's output schema checks shape, not content.** Values with a format
+(account IDs, IBANs, dates, plans) are plain strings in the schema sent to the API
+(`src/modules/extraction/extraction.schema.ts`); their format is checked by
+`modules/validation`. If the schema rejected a malformed value, the whole response
+would be discarded and the operator would see nothing; this way the value reaches
+the operator flagged. It also fits a constraint of structured outputs, which do not
+support constraints such as regex patterns or numeric ranges.
 
 ### From the email headers (not extracted by the LLM)
 
