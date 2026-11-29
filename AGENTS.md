@@ -66,3 +66,22 @@ detected in production.
   the source text.
 - Missing data stays missing (`null` + reason), never estimated.
 - Document every non-obvious architectural decision in the README.
+
+## Commit messages
+
+Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
+
+```
+<type>(<optional scope>): <description>
+
+<optional body: what and why>
+```
+
+- Types: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `style`, `build`, `ci`,
+  `chore`.
+- Description in English, imperative mood, lowercase, no trailing period, at most
+  72 characters (e.g. `feat(validation): reject dates in the future`).
+- Scope is optional; when used, name the area touched (e.g. `extraction`,
+  `validation`, `persistence`, `ui`, `readme`).
+- Breaking changes: `!` after the type/scope and a `BREAKING CHANGE:` footer.
+- One logical change per commit.
