@@ -98,6 +98,7 @@ then replayed deterministically.
 | `npm run typecheck` | TypeScript type check |
 | `npm test` | Run the test suite |
 | `npm run test:watch` | Re-run tests on file changes |
+| `npm run data:fill-placeholders` | Fill the placeholders in the generated emails with fictional values (see [data/generated/README.md](data/generated/README.md)) |
 
 ## Technology choices
 

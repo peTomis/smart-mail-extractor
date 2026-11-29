@@ -1798,5 +1798,905 @@
     "sent_at": "2026-04-15T08:43:00+02:00",
     "format": "html",
     "body": "<html><body><p>Hello Tallyo,</p><p>We're reorganising how our agency handles long-term customer contracts and have accumulated a few questions during the process. Apologies for the lengthy email.</p><p><strong>Customer handover:</strong> One of our customers is taking its design operations in-house. We would like to hand over their project records to a Tallyo workspace that they administer themselves. Naturally, they must not receive our internal employee cost rates or information concerning other customers. Is selective transfer between unrelated workspaces supported?</p><p><strong>Advance payment:</strong> Another customer has paid us 6.000,00 &euro; in advance for future consulting work. We intend to issue monthly invoices showing the actual work performed and deduct the amount from the advance payment until it is exhausted. Can Tallyo maintain a running customer deposit balance?</p><p><strong>Subscription:</strong> Our agency currently has Business yearly, account ACC-64827. We're expecting a reduction in headcount following the customer handover. Our renewal is on 15/07/2026, or possibly 15/06/2026 according to our finance colleague. Could you confirm the correct date and tell us when we need to finalise our new seat count?</p><p>Lastly, we'd like to nominate two employees to receive product release notes without giving them administrative permissions. Is that possible?</p><p>Please treat these as enquiries for now. We haven't authorised any transfers or subscription amendments.</p><p>Best wishes,<br>Clara Veldorren<br>Operations Director<br>Elsavern Creative Agency</p></body></html>"
+  },
+  {
+    "id": "gen-201",
+    "subject": "Subscription quotation for a new consultancy",
+    "from_name": "Adam Veltrane",
+    "from_email": "adam.veltrane@example.com",
+    "sent_at": "2026-04-15T09:14:00+02:00",
+    "format": "text",
+    "body": "Hello,\n\nWe're launching a consultancy with eight employees on 1 May and would like a quotation for Tallyo Pro on annual billing.\n\nPlease address the quotation to Veltrane Advisory Ltd, VAT number IT60581208275, registered office Via delle Rondini 39, 61810 Borgonaro.\n\nCould you include any compulsory setup charges separately?\n\nAdam"
+  },
+  {
+    "id": "gen-202",
+    "subject": "Please update our tax registration",
+    "from_name": "Giada Mervelli",
+    "from_email": "giada.mervelli@example.org",
+    "sent_at": "2026-04-15T09:38:00+02:00",
+    "format": "text",
+    "body": "Our VAT registration became effective on 01/04/2026. Please add NL601783725B97 to the billing profile for ACC-47302. All other details should remain as they are."
+  },
+  {
+    "id": "gen-203",
+    "subject": "Re: Final approval of commercial proposal",
+    "from_name": "Lars Hovendal",
+    "from_email": "lars.hovendal@example.net",
+    "sent_at": "2026-04-15T10:21:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>The board has approved the proposal for 24 Business licences at &euro;2,880 per year.</p><p>Please issue the order form with a commencement date of 04/05/2026 and the following customer information:</p><p>Hovendal Technical Services<br>VAT: 184508321<br>Registered office: Am Mühlbach 82, 94073 Altenwald<br>Authorised signatory: Lars Hovendal</p><p>We will return the signed document once reviewed.</p><p>Lars</p><hr><blockquote><p>14 April 2026 — Tallyo Sales:</p><p>Our revised commercial proposal is valid until 17 April and includes 24 Business licences with annual billing.</p></blockquote></body></html>"
+  },
+  {
+    "id": "gen-204",
+    "subject": "Three-year total cost",
+    "from_name": "Mina Travenska",
+    "from_email": "mina.travenska@example.com",
+    "sent_at": "2026-04-15T11:03:00+02:00",
+    "format": "text",
+    "body": "We need to submit a three-year cost projection for our software investment committee. Could you provide the expected subscription cost for 18 Pro users, assuming our headcount increases to 25 in year two and 32 in year three?\n\nPlease distinguish guaranteed prices from estimates. We understand that future list prices cannot necessarily be confirmed."
+  },
+  {
+    "id": "gen-205",
+    "subject": "Refund to replacement bank account",
+    "from_name": "Pieter Velskamp",
+    "from_email": "pieter.velskamp@example.org",
+    "sent_at": "2026-04-15T12:17:00+02:00",
+    "format": "text",
+    "body": "Our finance department has advised that the bank account used for the original payment will be closed before the refund is processed.\n\nPlease advise whether the approved refund of 237,50 EUR can be paid to our replacement account.\n\nBeneficiary: Velskamp Research Services\nIBAN: IT94Q7674710262805009626973\nBIC: TWSSITXF\nCustomer account: ACC-58307\nInvoice: INV-2026-0941\n\nWe can provide confirmation of account ownership if required."
+  },
+  {
+    "id": "gen-206",
+    "subject": "Interested but your competitor is cheaper",
+    "from_name": "Joan Malverik",
+    "from_email": "joan.malverik@example.net",
+    "sent_at": "2026-04-15T13:42:00+02:00",
+    "format": "text",
+    "body": "We have an offer from Krevanto for €540/year covering our entire team. Your equivalent proposal comes to €720.\n\nWe prefer Tallyo overall. Is there room to negotiate?"
+  },
+  {
+    "id": "gen-207",
+    "subject": "Re: Supplier registration documentation",
+    "from_name": "Brigitte Solvaret",
+    "from_email": "brigitte.solvaret@example.com",
+    "sent_at": "2026-04-15T14:26:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Thank you for sending the company registration certificate.</p><p>The remaining mandatory fields in our procurement system are:</p><ul><li>Supplier VAT registration number</li><li>Registered legal address</li><li>Bank account beneficiary</li><li>IBAN and BIC</li></ul><p>Our internal supplier reference is SUP-26914. Please provide the information on company letterhead, as our treasury department cannot accept bank details supplied in an unsigned email.</p><p>Brigitte Solvaret</p><hr><blockquote><p>On 14/04/2026, Tallyo Sales wrote:</p><p>Please find our company registration documentation attached. Let us know if additional information is needed to complete supplier registration.</p></blockquote></body></html>"
+  },
+  {
+    "id": "gen-208",
+    "subject": "Invoice before payment?",
+    "from_name": "Viktor Drelvan",
+    "from_email": "viktor.drelvan@example.org",
+    "sent_at": "2026-04-15T15:09:00+02:00",
+    "format": "text",
+    "body": "Can you issue proforma invoice before we buy annual Starter? Company cannot release payment without document. VAT NL469353461B91."
+  },
+  {
+    "id": "gen-209",
+    "subject": "Proposal for sponsored newsletter placement",
+    "from_name": "Rita Halversonne",
+    "from_email": "rita.halversonne@example.net",
+    "sent_at": "2026-04-16T08:31:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Hi Tallyo,</p><p>Our newsletter, The Practical Operator, reaches approximately 14,000 subscribers working in small European businesses.</p><p>We're booking exclusive sponsors for our May editions. A dedicated placement costs &euro;480, with an estimated 6,000 unique opens.</p><p>Would you like to see audience demographics and examples of previous campaigns?</p><p>Rita<br>Commercial Partnerships, Veldspire Publishing</p></body></html>"
+  },
+  {
+    "id": "gen-210",
+    "subject": "Payment instructions for accepted quotation",
+    "from_name": "Milos Kervanec",
+    "from_email": "milos.kervanec@example.com",
+    "sent_at": "2026-04-16T09:24:00+02:00",
+    "format": "text",
+    "body": "We have accepted quotation QT-2026-0184 for 1.080,00 EUR. Please send your bank transfer instructions and specify the reference that must accompany payment.\n\nOur accountant plans to release the funds tomorrow.\n\nACC-64291"
+  },
+  {
+    "id": "gen-211",
+    "subject": "Re: Minimum contractual commitment",
+    "from_name": "Aurelie Brensac",
+    "from_email": "aurelie.brensac@example.org",
+    "sent_at": "2026-04-16T10:16:00+02:00",
+    "format": "text",
+    "body": "Twelve months is difficult for us because the project funding is initially confirmed for only nine months.\n\nWould you consider a nine-month Business agreement at the annual monthly-equivalent rate, with an option to extend for a further three months?\n\nWe would pay the entire nine-month amount upfront.\n\nAurelie\n\nOn 15 April 2026, Tallyo Sales wrote:\n> The discounted commercial rate is available subject to a minimum commitment of twelve months."
+  },
+  {
+    "id": "gen-212",
+    "subject": "Could you match last year's terms?",
+    "from_name": "Sven Norvelling",
+    "from_email": "sven.norvelling@example.net",
+    "sent_at": "2026-04-16T11:37:00+02:00",
+    "format": "text",
+    "body": "Our renewal proposal excludes the complimentary onboarding hours that were included last year. We have several new departments joining and would benefit from another training session.\n\nWould you include two hours of training if we renew Business for another year?\n\nACC-81536"
+  },
+  {
+    "id": "gen-213",
+    "subject": "VAT exemption documentation",
+    "from_name": "Marceline Dervaux",
+    "from_email": "marceline.dervaux@example.com",
+    "sent_at": "2026-04-16T12:48:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Billing Department,</p><p>Our institution has been granted a specific VAT exemption for eligible software purchases.</p><p>The exemption certificate reference is VER-39418, valid from 01/01/2026 until 31/12/2026.</p><p>Our fiscal identification number is BE8378487188.</p><p>Before placing an order, we would like confirmation that you can process the purchase under this exemption. The certificate is attached for review.</p><p>Account ACC-30784.</p><p>Marceline Dervaux<br>Financial Administration</p></body></html>"
+  },
+  {
+    "id": "gen-214",
+    "subject": "Monthly price for one person",
+    "from_name": "Liam Fenmore",
+    "from_email": "liam.fenmore@example.org",
+    "sent_at": "2026-04-16T13:22:00+01:00",
+    "format": "text",
+    "body": "How much is Starter for just me? No employees. Need time tracking and maybe three invoices per month."
+  },
+  {
+    "id": "gen-215",
+    "subject": "Commercial approval pending technical assessment",
+    "from_name": "Kaisa Veldonen",
+    "from_email": "kaisa.veldonen@example.net",
+    "sent_at": "2026-04-16T14:41:00+03:00",
+    "format": "text",
+    "body": "We have approval for a software budget of €3,200 annually, subject to successful completion of our technical assessment.\n\nCould the quotation remain valid until 22 May? Our internal IT review will not be completed before then.\n\nWe are evaluating Business for 35 employees and do not anticipate negotiating the price further if the technical requirements are satisfied."
+  },
+  {
+    "id": "gen-216",
+    "subject": "Re: Incorrect currency in sales quotation",
+    "from_name": "Cedric Montveran",
+    "from_email": "cedric.montveran@example.com",
+    "sent_at": "2026-04-16T15:53:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>The revised quotation still shows USD in the summary table, although the individual line items are denominated in EUR.</p><p>Our approved budget is <strong>2.400,00 EUR</strong>, not $2,400.</p><p>Please correct the document before we submit it for signature.</p><p>Cedric</p><hr><blockquote><p>16 April, Tallyo Sales:</p><p>We have corrected the currency on quotation QT-2026-0217.</p></blockquote><blockquote><p>15 April, Cedric Montveran:</p><p>The proposal appears to use dollars rather than euros. Could you amend it?</p></blockquote></body></html>"
+  },
+  {
+    "id": "gen-217",
+    "subject": "Offer to purchase the Tallyo business",
+    "from_name": "Oscar Brenwald",
+    "from_email": "oscar.brenwald@example.org",
+    "sent_at": "2026-04-17T08:19:00+02:00",
+    "format": "text",
+    "body": "Dear Founders,\n\nI represent Aldervane Capital, an investment firm focused on profitable European software businesses.\n\nWe are interested in exploring a potential majority investment or acquisition of Tallyo. Our typical transaction size ranges from €2 million to €15 million.\n\nThis is an exploratory approach, and we would be happy to execute a confidentiality agreement before discussing any financial information.\n\nPlease forward this message to the appropriate shareholder representative."
+  },
+  {
+    "id": "gen-218",
+    "subject": "Payment terms rejected by procurement",
+    "from_name": "Lidia Corventi",
+    "from_email": "lidia.corventi@example.net",
+    "sent_at": "2026-04-17T09:43:00+02:00",
+    "format": "text",
+    "body": "Our procurement team rejected the order because the proposal requires payment before activation. Company policy requires payment within 45 days of receiving an invoice.\n\nIs there any possibility of approving an exception for our organisation? Annual contract value is €4,680.\n\nIf not, we may be unable to proceed despite having selected your product."
+  },
+  {
+    "id": "gen-219",
+    "subject": "Purchase confirmation for ACC-79524",
+    "from_name": "Nikolaj Vestrand",
+    "from_email": "nikolaj.vestrand@example.com",
+    "sent_at": "2026-04-17T10:28:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Please consider this email our formal confirmation of purchase under quotation QT-2026-0231.</p><table border=\"1\" cellpadding=\"5\"><tr><td>Subscription</td><td>Pro yearly</td></tr><tr><td>Quantity</td><td>16 users</td></tr><tr><td>Contract value</td><td>1.536,00 EUR excluding VAT</td></tr><tr><td>Start date</td><td>01/05/2026</td></tr><tr><td>Purchase order</td><td>PO-2026-4453</td></tr></table><p>Invoice details:</p><p>Vestrand Mechanical Design<br>Via delle Rondini 111, 02267 Castelrino<br>VAT: IT31364643395</p><p>Please acknowledge receipt of the order.</p><p>Nikolaj Vestrand</p></body></html>"
+  },
+  {
+    "id": "gen-220",
+    "subject": "Our client is interested in your platform",
+    "from_name": "Gemma Roventi",
+    "from_email": "gemma.roventi@example.org",
+    "sent_at": "2026-04-17T11:36:00+02:00",
+    "format": "text",
+    "body": "We're an IT consultancy advising a customer on software selection. Before introducing them directly, we'd like to understand whether you protect registered sales opportunities from competing intermediaries.\n\nThe customer would contract directly with Tallyo, and we would remain responsible for implementation.\n\nDo you have a deal registration process?"
+  },
+  {
+    "id": "gen-221",
+    "subject": "Re: Commercial pilot conditions",
+    "from_name": "Emilie Varnesse",
+    "from_email": "emilie.varnesse@example.net",
+    "sent_at": "2026-04-17T13:02:00+02:00",
+    "format": "text",
+    "body": "A free trial isn't sufficient for our purposes. We need contractual access for a three-month pilot, including support and agreed data protection terms.\n\nWe can allocate up to €600 for the pilot. Any subsequent annual agreement would be subject to a separate approval.\n\nWould that arrangement be acceptable?\n\nEmilie\n\nOn 16/04/2026, Tallyo Sales wrote:\n> You can evaluate all Business functionality through our standard trial."
+  },
+  {
+    "id": "gen-222",
+    "subject": "Change of invoice delivery channel",
+    "from_name": "Thomas Kelverin",
+    "from_email": "thomas.kelverin@example.com",
+    "sent_at": "2026-04-17T14:19:00+02:00",
+    "format": "text",
+    "body": "From 1 June our company will only accept electronic supplier invoices through its designated invoicing network.\n\nOur electronic invoicing identifier is 0208:1951488565. VAT number DE64684364.\n\nCan Tallyo deliver subscription invoices through this channel? ACC-63821."
+  },
+  {
+    "id": "gen-223",
+    "subject": "Annual budget exceeded by EUR 72",
+    "from_name": "Lena Osterveldt",
+    "from_email": "lena.osterveldt@example.org",
+    "sent_at": "2026-04-17T15:47:00+02:00",
+    "format": "text",
+    "body": "Our approved expenditure for your software is exactly 900 EUR annually. Your latest quotation comes to 972 EUR excluding VAT.\n\nAn increase in the budget would require another committee approval and probably delay the purchase by a month.\n\nCould you reduce the initial contract value to €900? We can sign immediately."
+  },
+  {
+    "id": "gen-224",
+    "subject": "Software procurement framework",
+    "from_name": "Gustav Harnstedt",
+    "from_email": "gustav.harnstedt@example.net",
+    "sent_at": "2026-04-20T08:17:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Commercial Representative,</p><p>Our purchasing consortium is establishing a framework agreement for business productivity software covering 27 independently operated member companies.</p><p>We seek preferential pricing under a common commercial agreement, with individual members retaining responsibility for their own orders and payments.</p><p>No minimum aggregate purchase volume can be guaranteed. However, indicative demand is approximately 450 user licences over two years.</p><p>Please indicate whether Tallyo would participate in an arrangement of this nature.</p><p>Gustav Harnstedt<br>Strategic Procurement, Elvorn Purchasing Alliance</p></body></html>"
+  },
+  {
+    "id": "gen-225",
+    "subject": "Re: Confirmation of bank beneficiary",
+    "from_name": "Paola Cervandri",
+    "from_email": "paola.cervandri@example.com",
+    "sent_at": "2026-04-20T09:28:00+02:00",
+    "format": "text",
+    "body": "Our banking platform reports that the beneficiary name does not match the IBAN on your invoice.\n\nBeneficiary entered: Tallyo\nIBAN entered: NL98WZLX7266476496\nInvoice reference: INV-2026-1028\nAmount: 1.296,00 EUR\n\nCould you confirm the exact legal beneficiary name through your established billing channel? We have not authorised the payment.\n\nPaola\n\nOn 17/04/2026, Tallyo Billing wrote:\n> Please use the banking details printed on your latest invoice."
+  },
+  {
+    "id": "gen-226",
+    "subject": "Licences for external auditors",
+    "from_name": "Henrietta Vollen",
+    "from_email": "henrietta.vollen@example.org",
+    "sent_at": "2026-04-20T10:46:00+02:00",
+    "format": "text",
+    "body": "Our auditors require access to Tallyo for approximately ten working days each year. Is there a short-term auditor licence rather than paying for a full annual subscription seat?\n\nThey would need read-only access to historical records.\n\nWe currently have 22 annual Business licences."
+  },
+  {
+    "id": "gen-227",
+    "subject": "Commercial introduction - payment collection services",
+    "from_name": "Leonard Frevane",
+    "from_email": "leonard.frevane@example.net",
+    "sent_at": "2026-04-20T11:53:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Hello,</p><p>I'm contacting you from Meridrax Payments. We specialise in recurring payment collection for subscription businesses operating across Europe.</p><p>Our standard commercial model starts at 0.8% of successfully collected payments, with no fixed monthly platform fee.</p><p>Based on your business model, we believe there could be opportunities to reduce your payment processing costs.</p><p>Would your finance team be interested in a preliminary cost comparison?</p><p>Leonard Frevane<br>Enterprise Sales</p></body></html>"
+  },
+  {
+    "id": "gen-228",
+    "subject": "Please split quotation into two cost centres",
+    "from_name": "Iris Melvenkamp",
+    "from_email": "iris.melvenkamp@example.com",
+    "sent_at": "2026-04-20T13:16:00+02:00",
+    "format": "text",
+    "body": "Could you issue two separate quotations against the same workspace?\n\nOperations department: 14 seats, cost centre CC-7564.\nEngineering department: 9 seats, cost centre CC-1130.\n\nBoth should reference the same company VAT number ESI7233134C. We have separate internal purchasing approvals but want a single Business workspace."
+  },
+  {
+    "id": "gen-229",
+    "subject": "Re: Early renewal incentive",
+    "from_name": "Mikkel Drovensen",
+    "from_email": "mikkel.drovensen@example.org",
+    "sent_at": "2026-04-20T14:37:00+02:00",
+    "format": "text",
+    "body": "We can renew three months ahead of schedule, but only if the additional subscription period starts after our existing contract ends.\n\nThe proposed 10% early renewal discount is acceptable. Please confirm that the payment would extend our current expiry date from 31/08/2026 to 31/08/2027.\n\nMikkel\nACC-47219\n\nOn 17 April, Tallyo Sales wrote:\n> We can offer a 10% discount if the next annual subscription is purchased before 30 April."
+  },
+  {
+    "id": "gen-230",
+    "subject": "Discount for paying two years upfront",
+    "from_name": "Noemi Sarvelli",
+    "from_email": "noemi.sarvelli@example.net",
+    "sent_at": "2026-04-20T15:24:00+02:00",
+    "format": "text",
+    "body": "What would be your best price for 12 Pro licences if we paid 24 months upfront? We have an unused software grant that must be spent by the end of June."
+  },
+  {
+    "id": "gen-231",
+    "subject": "New bank details for supplier refunds",
+    "from_name": "Andre Vosselain",
+    "from_email": "andre.vosselain@example.com",
+    "sent_at": "2026-04-21T08:44:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Accounts Team,</p><p>Please update the bank account held on file for refunds payable to Vosselain Engineering.</p><table cellpadding=\"5\"><tr><td>Account holder</td><td>Pieter Korsten</td></tr><tr><td>IBAN</td><td>IT09Y6168825261621270318078</td></tr><tr><td>BIC/SWIFT</td><td>IFKCITTW</td></tr><tr><td>Effective date</td><td>01/05/2026</td></tr></table><p>The existing payment mandate for our subscription remains unchanged. This instruction concerns incoming refunds only.</p><p>Customer reference ACC-69417.</p><p>Please advise how we should complete your bank-detail verification process.</p><p>Andre Vosselain<br>Treasury Department</p></body></html>"
+  },
+  {
+    "id": "gen-232",
+    "subject": "Interested in Starter, need one specific feature",
+    "from_name": "Tomasz Brevanski",
+    "from_email": "tomasz.brevanski@example.org",
+    "sent_at": "2026-04-21T09:12:00+02:00",
+    "format": "text",
+    "body": "Starter meets all our requirements except scheduled report exports. Is this feature available as a paid add-on? Moving the entire team to Pro just for one feature seems expensive.\n\nWe have six employees."
+  },
+  {
+    "id": "gen-233",
+    "subject": "Re: Quotation addressed to wrong purchasing entity",
+    "from_name": "Sabina Orelvich",
+    "from_email": "sabina.orelvich@example.net",
+    "sent_at": "2026-04-21T10:29:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>The software will be used by Dervossa Operations, but the purchasing entity is Dervossa Holdings.</p><p>Please prepare the quotation using:</p><p>Dervossa Holdings<br>Corso Valmora 40, 93068 Borgonaro<br>VAT: IT34459851432<br>Company registration: REG-IT-2506133</p><p>The workspace itself should retain the operating company's name.</p><p>Sabina</p><hr><blockquote><p>20 April — Tallyo Sales:</p><p>Quotation QT-2026-0283 has been prepared for Dervossa Operations.</p></blockquote><blockquote><p>17 April — Sabina Orelvich:</p><p>Please provide a formal quotation for 28 annual Business licences.</p></blockquote></body></html>"
+  },
+  {
+    "id": "gen-234",
+    "subject": "Referral reward not received",
+    "from_name": "Jonas Kravelin",
+    "from_email": "jonas.kravelin@example.com",
+    "sent_at": "2026-04-21T11:47:00+02:00",
+    "format": "text",
+    "body": "I recommended Tallyo to a colleague in January using the referral link from my personal dashboard. He has now made his third monthly payment.\n\nThe referral offer promised me a €25 account credit after the first successful payment. Nothing has appeared.\n\nMy account is ACC-37184. His company is Fervant Design."
+  },
+  {
+    "id": "gen-235",
+    "subject": "Invitation to join supplier marketplace",
+    "from_name": "Nadia Vernholt",
+    "from_email": "nadia.vernholt@example.org",
+    "sent_at": "2026-04-21T13:03:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>We're expanding the software category of Procurevane, our business purchasing marketplace.</p><p>Participating vendors receive access to verified corporate buyers, standardised purchase orders and consolidated payment processing.</p><p>There is no listing fee. Our commission is 7% of completed sales.</p><p>Would Tallyo be interested in becoming an approved marketplace supplier?</p><p>Nadia Vernholt<br>Vendor Acquisition</p></body></html>"
+  },
+  {
+    "id": "gen-236",
+    "subject": "Quote excludes VAT?",
+    "from_name": "Elias Brondell",
+    "from_email": "elias.brondell@example.net",
+    "sent_at": "2026-04-21T14:18:00+02:00",
+    "format": "text",
+    "body": "Your offer says annual total €840. Is this including VAT? We cannot recover VAT so need the actual amount payable."
+  },
+  {
+    "id": "gen-237",
+    "subject": "Re: Contract signature requirements",
+    "from_name": "Valentina Norvessi",
+    "from_email": "valentina.norvessi@example.com",
+    "sent_at": "2026-04-21T15:42:00+02:00",
+    "format": "text",
+    "body": "Our company requires two authorised signatories for purchases exceeding €2,000.\n\nPlease include both signature blocks in the agreement:\n\nPrimary signatory: Mara Dalvik, Chief Financial Officer\nSecondary signatory: Elise Korsten, Head of Operations\n\nCompany registration number: REG-IT-6258453.\n\nThe commercial terms themselves are approved.\n\nValentina\n\nOn 20/04/2026, Tallyo Sales wrote:\n> The agreement can be accepted by an authorised representative of your organisation."
+  },
+  {
+    "id": "gen-238",
+    "subject": "Request for acquisition campaign pricing",
+    "from_name": "Anton Vervick",
+    "from_email": "anton.vervick@example.org",
+    "sent_at": "2026-04-22T08:39:00+02:00",
+    "format": "text",
+    "body": "I received a targeted advertisement offering three months of Pro for the price of one. However, when I follow the advertisement, checkout shows the normal monthly price.\n\nIs the campaign restricted to particular countries? We're based in Austria and have not previously subscribed."
+  },
+  {
+    "id": "gen-239",
+    "subject": "Formal request to amend liability cap",
+    "from_name": "Beatrix Lornvane",
+    "from_email": "beatrix.lornvane@example.net",
+    "sent_at": "2026-04-22T09:56:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Legal and Commercial Teams,</p><p>Our review of the proposed Business subscription agreement is complete, subject to one outstanding commercial condition.</p><p>The liability cap of twelve months' subscription fees is insufficient under our procurement policy. We propose a cap of two times the annual contract value, with separate treatment of confidentiality and data protection obligations.</p><p>The anticipated annual subscription value is &euro;8,400.</p><p>Kindly confirm whether you are prepared to negotiate this provision before we progress to signature.</p><p>Beatrix Lornvane<br>Legal Counsel, Trenvick Professional Services</p></body></html>"
+  },
+  {
+    "id": "gen-240",
+    "subject": "Can we pay using two different cards?",
+    "from_name": "Enrico Velmanti",
+    "from_email": "enrico.velmanti@example.com",
+    "sent_at": "2026-04-22T11:24:00+02:00",
+    "format": "text",
+    "body": "We want buy Business annual for 1.440 EUR but company card has limit 1.000 EUR per transaction. Can you take 720 EUR from one card and other 720 EUR from second company card?\n\nBoth cards belong to same legal company."
+  },
+  {
+    "id": "gen-241",
+    "subject": "Re: Renewal date alignment for franchisees",
+    "from_name": "Freja Marvold",
+    "from_email": "freja.marvold@example.org",
+    "sent_at": "2026-04-22T12:51:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Our preference is to align all franchise subscriptions to 1 January, irrespective of when individual locations joined.</p><p>The franchisees will remain independent contracting parties.</p><p>Could you calculate the transitional subscription amounts for these accounts?</p><ul><li>ACC-14826 — renewal 15 June</li><li>ACC-14831 — renewal 20 August</li><li>ACC-14907 — renewal 1 October</li></ul><p>Freja</p><hr><blockquote><p>21 April, Tallyo Sales:</p><p>It may be possible to align renewal dates through individually calculated transitional billing periods.</p></blockquote></body></html>"
+  },
+  {
+    "id": "gen-242",
+    "subject": "Your quotation is no longer competitive",
+    "from_name": "Colin Brackenford",
+    "from_email": "colin.brackenford@example.net",
+    "sent_at": "2026-04-22T14:03:00+01:00",
+    "format": "text",
+    "body": "We originally shortlisted Tallyo based on a quotation of €1,800. Your replacement quotation issued yesterday is €2,340 for the same number of users.\n\nThat's a substantial difference and puts you outside our shortlist criteria.\n\nUnless the original price can be honoured, please consider our evaluation closed."
+  },
+  {
+    "id": "gen-243",
+    "subject": "Proposal for customer case study",
+    "from_name": "Selma Norvaten",
+    "from_email": "selma.norvaten@example.com",
+    "sent_at": "2026-04-22T15:18:00+02:00",
+    "format": "text",
+    "body": "Your account manager mentioned that you are looking for customers willing to participate in published case studies.\n\nWe would be open to providing interviews and measurable before-and-after operational data, subject to our approval of the final material.\n\nIs there a commercial incentive available for participating, such as a reduction in our next renewal?\n\nACC-57206"
+  },
+  {
+    "id": "gen-244",
+    "subject": "Supplier payment account validation",
+    "from_name": "Lorenza Fervaldi",
+    "from_email": "lorenza.fervaldi@example.org",
+    "sent_at": "2026-04-23T08:27:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Supplier,</p><p>We are conducting our annual independent verification of supplier bank information.</p><p>Our current records contain the following information for Tallyo:</p><p>Legal entity: Tallyo Software B.V.<br>IBAN: NL98WZLX7266476496<br>BIC: TALYNL2A<br>VAT registration: NL871644166B97</p><p>Please confirm whether these records remain current through your established supplier verification procedure.</p><p>This request does not authorise any modification of payment instructions.</p><p>Lorenza Fervaldi<br>Internal Controls Department</p></body></html>"
+  },
+  {
+    "id": "gen-245",
+    "subject": "Re: Cancellation fee calculation",
+    "from_name": "Marek Volvenek",
+    "from_email": "marek.volvenek@example.net",
+    "sent_at": "2026-04-23T09:48:00+02:00",
+    "format": "text",
+    "body": "Your calculation assumes seven remaining months. Our agreement expires on 30 September and the requested termination date is 30 April, so there should be five remaining months.\n\nAt €180/month and the agreed termination charge of 50% of remaining fees, I calculate €450 rather than €630.\n\nPlease review the calculation.\n\nMarek\n\nOn 22/04/2026, Tallyo Billing wrote:\n> The early termination amount for ACC-80427 is 630,00 EUR under your negotiated agreement.\n\nOn 21/04/2026, Marek Volvenek wrote:\n> Could you provide the cost of terminating our contract effective 30 April?"
+  },
+  {
+    "id": "gen-246",
+    "subject": "Software grant supporting documents",
+    "from_name": "Aina Corvelas",
+    "from_email": "aina.corvelas@example.com",
+    "sent_at": "2026-04-23T11:07:00+02:00",
+    "format": "text",
+    "body": "We have been awarded a digitalisation grant that covers 60% of qualifying software expenditure.\n\nThe funding administrator requires a quotation identifying the software supplier, VAT number, subscription duration and a description of the functionality purchased.\n\nCould you prepare this for 10 Business users on annual billing?\n\nGrant reference: GR-94271."
+  },
+  {
+    "id": "gen-247",
+    "subject": "Not ready to buy yet",
+    "from_name": "Arthur Delwick",
+    "from_email": "arthur.delwick@example.org",
+    "sent_at": "2026-04-23T12:33:00+01:00",
+    "format": "text",
+    "body": "Thanks for the calls and everything but we've put the project on hold until next year. Please close the sales opportunity for now. I'll get in touch if circumstances change."
+  },
+  {
+    "id": "gen-248",
+    "subject": "Re: International group discount eligibility",
+    "from_name": "Ida Halmviken",
+    "from_email": "ida.halmviken@example.net",
+    "sent_at": "2026-04-23T13:49:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>All five companies are ultimately owned by the same holding company, although each has its own VAT registration and subscription contract.</p><p>Our combined licensed headcount is 113 users.</p><p>Would this qualify for the volume discount applicable above 100 users, or must all licences be purchased by a single legal entity?</p><p>We can provide an ownership structure declaration if necessary.</p><p>Ida</p><hr><blockquote><p>22 April, Tallyo Sales:</p><p>Our highest standard volume discount applies to purchases of at least 100 licences.</p></blockquote></body></html>"
+  },
+  {
+    "id": "gen-249",
+    "subject": "Invoice requires our national recipient code",
+    "from_name": "Alberto Dravetti",
+    "from_email": "alberto.dravetti@example.com",
+    "sent_at": "2026-04-23T15:08:00+02:00",
+    "format": "text",
+    "body": "Good afternoon,\n\nPlease include the following details when issuing invoices to our Italian company:\n\nVAT number: 27722080661\nTax code: 73129830700\nRecipient code: IPSNKLJ\nCertified email: billing.italia@example.org\nRegistered address: Corso Valmora 109, 79352 Velmora\n\nOur Tallyo account is ACC-61529.\n\nCould you also confirm whether these details apply automatically to future invoices?"
+  },
+  {
+    "id": "gen-250",
+    "subject": "Potential distribution agreement in Poland",
+    "from_name": "Alicja Zervanska",
+    "from_email": "alicja.zervanska@example.org",
+    "sent_at": "2026-04-24T08:19:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Tallyo Commercial Team,</p><p>Vornex Distribution specialises in introducing international SaaS products to the Polish SME market.</p><p>We are interested in discussing a territorial distribution agreement under which we would manage local sales, customer onboarding and first-line support.</p><p>Our initial proposal would involve a two-year distribution term and an agreed wholesale licence rate.</p><p>We would also like to understand your position on territorial exclusivity and minimum sales commitments.</p><p>Please direct this enquiry to your channel sales representative.</p><p>Alicja Zervanska<br>Managing Director</p></body></html>"
+  },
+  {
+    "id": "gen-251",
+    "subject": "Re: Payment deposited under incorrect reference",
+    "from_name": "Emil Strandven",
+    "from_email": "emil.strandven@example.net",
+    "sent_at": "2026-04-24T09:41:00+02:00",
+    "format": "text",
+    "body": "Our bank has confirmed that the payment was sent to the correct beneficiary but with our own internal order number in the reference field.\n\nAmount: 612,00 EUR\nValue date: 21/04/2026\nOriginating IBAN: ES0756909147161358723522\nBank transaction ID: TRX6194083108\nCorrect invoice: INV-2026-1084\n\nCould you locate the transfer using those details?\n\nEmil\n\nOn 23 April, Tallyo Billing wrote:\n> We cannot identify a payment carrying the reference INV-2026-1084."
+  },
+  {
+    "id": "gen-252",
+    "subject": "Any discount for switching from annual competitor contract?",
+    "from_name": "Clara Norvelli",
+    "from_email": "clara.norvelli@example.com",
+    "sent_at": "2026-04-24T10:56:00+02:00",
+    "format": "text",
+    "body": "We still have five prepaid months remaining with our current provider, Elvatrix. We want to migrate sooner but paying both subscriptions simultaneously is difficult to justify.\n\nDo you offer a switching incentive or a temporary reduction during the overlap period?"
+  },
+  {
+    "id": "gen-253",
+    "subject": "Commercial sponsorship request",
+    "from_name": "Edwin Marnwick",
+    "from_email": "edwin.marnwick@example.org",
+    "sent_at": "2026-04-24T12:28:00+01:00",
+    "format": "html",
+    "body": "<html><body><p>Hello,</p><p>The Veldermere Independent Business Association is organising its annual networking dinner in September.</p><p>We are seeking a small number of technology sponsors. Packages range from &euro;750 for a supporting sponsor to &euro;3,000 for the principal event partner.</p><p>Benefits include event branding, introductions to member businesses and exhibition space.</p><p>Would Tallyo consider participating?</p><p>Edwin Marnwick<br>Events Committee</p></body></html>"
+  },
+  {
+    "id": "gen-254",
+    "subject": "Subscription charged to wrong department",
+    "from_name": "Helga Bravensen",
+    "from_email": "helga.bravensen@example.net",
+    "sent_at": "2026-04-24T13:19:00+02:00",
+    "format": "text",
+    "body": "Our latest payment was collected from the marketing department's card rather than the finance department's card.\n\nThe subscription and invoice details are correct, so we don't need a credit note. Can the payment be reversed and collected again from the appropriate corporate payment method?\n\nINV-2026-1126, €96.00."
+  },
+  {
+    "id": "gen-255",
+    "subject": "Re: Volume pricing calculation",
+    "from_name": "Stefan Halverstedt",
+    "from_email": "stefan.halverstedt@example.com",
+    "sent_at": "2026-04-24T14:42:00+02:00",
+    "format": "text",
+    "body": "One clarification before we accept.\n\nWhen we cross the threshold of 50 licences, does the reduced unit price apply to all 50 licences or only to licences purchased above that threshold?\n\nOur initial purchase is 42 seats, but we expect to reach 54 by September.\n\nStefan\n\nOn 23/04/2026, Tallyo Sales wrote:\n> The unit price decreases from €10 to €8 per user per month at the 50-user volume threshold."
+  },
+  {
+    "id": "gen-256",
+    "subject": "Please remove optional implementation package",
+    "from_name": "Catarina Mervanes",
+    "from_email": "catarina.mervanes@example.org",
+    "sent_at": "2026-04-24T15:37:00+01:00",
+    "format": "text",
+    "body": "We intend to configure the application ourselves. Please remove the €450 implementation package from QT-2026-0318 and resend the quotation for the subscription alone.\n\nEverything else is accepted."
+  },
+  {
+    "id": "gen-257",
+    "subject": "Commercial agreement for coworking members",
+    "from_name": "Lotte Verdanek",
+    "from_email": "lotte.verdanek@example.net",
+    "sent_at": "2026-04-27T08:31:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Hi,</p><p>We operate a network of six coworking spaces under the brand Drovane Workrooms.</p><p>We're putting together a benefits programme offering discounted business software to our members. We currently have around 800 active members, mostly independent consultants and small agencies.</p><p>Would you be willing to provide a dedicated promotional code for this audience?</p><p>Members would purchase directly from Tallyo. We would promote the offer through our member portal and welcome materials.</p><p>Lotte Verdanek<br>Community Partnerships</p></body></html>"
+  },
+  {
+    "id": "gen-258",
+    "subject": "Re: Incorrect tax treatment in credit note",
+    "from_name": "Marta Solvenzi",
+    "from_email": "marta.solvenzi@example.com",
+    "sent_at": "2026-04-27T09:46:00+02:00",
+    "format": "text",
+    "body": "The original invoice included VAT, but the corresponding credit note does not.\n\nOriginal net amount: 240,00 EUR\nVAT: 52,80 EUR\nOriginal gross amount: 292,80 EUR\nCredit note amount: 240,00 EUR\n\nPlease confirm whether another credit note will be issued for the tax component.\n\nVAT number: IT92814161244\nAccount ACC-53678.\n\nMarta\n\nOn 24/04/2026, Tallyo Billing wrote:\n> The credit note for INV-2026-0972 has now been issued for the original subscription charge."
+  },
+  {
+    "id": "gen-259",
+    "subject": "Price difference between sales rep and website",
+    "from_name": "Niall Corvenley",
+    "from_email": "niall.corvenley@example.org",
+    "sent_at": "2026-04-27T10:23:00+01:00",
+    "format": "text",
+    "body": "Your sales colleague quoted €12 per employee per month, but your public pricing page shows €9. Is there additional functionality in the sales proposal or have I misunderstood something?\n\nBoth appear to be labelled Pro."
+  },
+  {
+    "id": "gen-260",
+    "subject": "Request for commercial reference",
+    "from_name": "Marieke Elverdam",
+    "from_email": "marieke.elverdam@example.net",
+    "sent_at": "2026-04-27T11:58:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Customer Success Team,</p><p>Our company is applying for a new corporate credit facility. The lender has requested references from established software suppliers confirming that we maintain an active commercial relationship and have historically met our payment obligations.</p><p>Would you be able to provide a brief supplier reference for ACC-41857?</p><p>Company registration number: REG-BE-6087631<br>VAT number: BE0771398973</p><p>We do not require disclosure of our subscription amount.</p><p>Marieke Elverdam<br>Finance Manager</p></body></html>"
+  },
+  {
+    "id": "gen-261",
+    "subject": "Contract amendment following business sale",
+    "from_name": "Javier Ventorres",
+    "from_email": "javier.ventorres@example.com",
+    "sent_at": "2026-04-27T13:06:00+02:00",
+    "format": "text",
+    "body": "We are selling one division of our business and the buyer wishes to continue using its existing Tallyo subscription.\n\nCan the subscription contract be legally assigned to the acquiring company without terminating the current term?\n\nTransferor VAT: NL911342609B7\nTransferee VAT: NL787026440B25\nProposed assignment date: 01/07/2026\nAccount: ACC-86149\n\nThe workspace contents should remain unchanged."
+  },
+  {
+    "id": "gen-262",
+    "subject": "Re: Sales commission payment schedule",
+    "from_name": "Gert Varnelo",
+    "from_email": "gert.varnelo@example.org",
+    "sent_at": "2026-04-27T14:28:00+02:00",
+    "format": "text",
+    "body": "We understand that commission is calculated after the customer payment has cleared.\n\nOur concern is the payout frequency. Quarterly settlement means we may wait almost four months to receive commission on a sale.\n\nWould monthly payouts be available once our outstanding commission balance exceeds €500?\n\nGert\n\nOn 24 April, Tallyo Partnerships wrote:\n> Commissions are currently settled within 30 days following the end of each calendar quarter."
+  },
+  {
+    "id": "gen-263",
+    "subject": "Website advertising space available",
+    "from_name": "Livia Brevanne",
+    "from_email": "livia.brevanne@example.net",
+    "sent_at": "2026-04-27T15:51:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Hi!</p><p>We have a remaining advertising slot on our small business software comparison website for May.</p><p>The placement includes a sidebar banner across approximately 80 relevant articles and a monthly performance report.</p><p>Our standard monthly rate is &euro;320, but we can offer the remaining slot for &euro;240 if booked before Thursday.</p><p>Would you like the media kit?</p><p>Livia<br>Vextrane Digital Publishing</p></body></html>"
+  },
+  {
+    "id": "gen-264",
+    "subject": "Do you accept purchase orders from overseas companies?",
+    "from_name": "Tobias Bravencroft",
+    "from_email": "tobias.bravencroft@example.com",
+    "sent_at": "2026-04-28T08:27:00+02:00",
+    "format": "text",
+    "body": "Our European office will use the software, but all software purchasing is handled by our parent company in Canada.\n\nCan an overseas legal entity purchase an annual Business subscription denominated in euros? Are there restrictions on the country of the purchasing entity?"
+  },
+  {
+    "id": "gen-265",
+    "subject": "Re: Commercial proposal validity expired",
+    "from_name": "Eva Dalmervik",
+    "from_email": "eva.dalmervik@example.org",
+    "sent_at": "2026-04-28T09:52:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Our purchasing committee approved quotation QT-2026-0249 yesterday. Unfortunately, the document expired on 24 April.</p><p>Could you reissue it with the same commercial conditions and a new expiry date of 8 May?</p><p>We are ready to raise the purchase order as soon as the valid quotation is received.</p><p>Eva</p><hr><blockquote><p>17 April — Tallyo Sales:</p><p>The quotation is valid for seven calendar days.</p></blockquote><blockquote><p>16 April — Eva Dalmervik:</p><p>Please send the final proposal for 20 Pro licences, total annual value 1.920,00 EUR.</p></blockquote></body></html>"
+  },
+  {
+    "id": "gen-266",
+    "subject": "Two subscription invoices for one accounting period",
+    "from_name": "Karel Vendrik",
+    "from_email": "karel.vendrik@example.net",
+    "sent_at": "2026-04-28T10:39:00+02:00",
+    "format": "text",
+    "body": "Our accounting policy requires us to split software expenditure between the first and second halves of the year.\n\nCan an annual subscription be supported by two invoices of €720 each covering six months each, even if the total €1,440 is paid upfront?\n\nWe aren't asking for instalment payments."
+  },
+  {
+    "id": "gen-267",
+    "subject": "Sale of unused licence entitlement",
+    "from_name": "Marius Veldanes",
+    "from_email": "marius.veld anes@example.com",
+    "sent_at": "2026-04-28T11:46:00+02:00",
+    "format": "text",
+    "body": "We purchased 30 annual licences but only require 21 following a change in our project staffing. Another company in our business network is interested in taking the remaining nine.\n\nAre unused subscription entitlements transferable to another unrelated company? If permitted, what documentation is required?"
+  },
+  {
+    "id": "gen-268",
+    "subject": "Signed purchase order enclosed",
+    "from_name": "Elisabetta Varnossi",
+    "from_email": "elisabetta.varnossi@example.org",
+    "sent_at": "2026-04-28T13:18:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Tallyo Sales,</p><p>Please find our signed purchase order attached.</p><p>Order reference: PO-2026-8840<br>Quotation: QT-2026-0342<br>Net value: 3.456,00 EUR<br>VAT registration: DE764263390<br>Invoice recipient: acquisti@example.net</p><p>Our requested delivery date is 11/05/2026.</p><p>Please confirm acceptance of the purchase order and advise if the subscription activation date cannot be met.</p><p>Elisabetta Varnossi<br>Purchasing Department</p></body></html>"
+  },
+  {
+    "id": "gen-269",
+    "subject": "Re: Sales tax on implementation services",
+    "from_name": "Guillaume Tervonne",
+    "from_email": "guillaume.tervonne@example.net",
+    "sent_at": "2026-04-28T14:31:00+02:00",
+    "format": "text",
+    "body": "Our accountant understands the tax treatment of the software subscription. The question concerns the €750 implementation service, which will be delivered remotely by your consultants.\n\nWill that service be invoiced under the same tax treatment as the subscription or as a separate professional service?\n\nOur VAT registration is 51402068376.\n\nGuillaume\n\nOn 27 April, Tallyo Sales wrote:\n> Subscription taxes are determined by the purchasing company's location and VAT status."
+  },
+  {
+    "id": "gen-270",
+    "subject": "Can we purchase licences without activating them?",
+    "from_name": "Nerea Olveran",
+    "from_email": "nerea.olveran@example.com",
+    "sent_at": "2026-04-28T15:57:00+02:00",
+    "format": "text",
+    "body": "We have funding available now but our new office won't open until October. Can we purchase 15 annual licences in June and begin the subscription period on 01/10/2026?\n\nWe need the invoice issued before 30 June for budget purposes."
+  },
+  {
+    "id": "gen-271",
+    "subject": "Bulk purchase of training credits",
+    "from_name": "Anneli Vorkanen",
+    "from_email": "anneli.vorkanen@example.org",
+    "sent_at": "2026-04-29T08:42:00+03:00",
+    "format": "html",
+    "body": "<html><body><p>Hello,</p><p>Our agency implements Tallyo for several customers throughout the year. Rather than purchasing individual training sessions whenever a new customer joins, we would like to buy a package of training hours in advance.</p><p>Could you quote for 20 hours of remote instructor-led training, redeemable across customer workspaces over twelve months?</p><p>Please specify any restrictions on the number of participants per session.</p><p>Anneli Vorkanen<br>Client Implementation Lead, Solvarin Advisory</p></body></html>"
+  },
+  {
+    "id": "gen-272",
+    "subject": "Payment refund overdue by eleven days",
+    "from_name": "Dario Montalves",
+    "from_email": "dario.montalves@example.net",
+    "sent_at": "2026-04-29T09:18:00+02:00",
+    "format": "text",
+    "body": "Your accounting department confirmed that a refund of €348 would be processed by 18 April. It is now 29 April and we have received nothing.\n\nPlease provide the actual execution date and payment reference, not another estimated processing time.\n\nAccount ACC-71684. Refund reference TRX3296887780."
+  },
+  {
+    "id": "gen-273",
+    "subject": "Re: Request for additional contractual annex",
+    "from_name": "Helene Bravencourt",
+    "from_email": "helene.bravencourt@example.com",
+    "sent_at": "2026-04-29T10:34:00+02:00",
+    "format": "text",
+    "body": "We can accept your standard subscription terms provided that the negotiated pricing schedule is expressly incorporated into the agreement.\n\nThe annex should identify the contracted unit prices, volume thresholds and agreed renewal conditions. A reference to the current public pricing page would not be acceptable.\n\nHelene\n\nOn 28/04/2026, Tallyo Sales wrote:\n> Our standard subscription agreement references the pricing information applicable at the time of purchase."
+  },
+  {
+    "id": "gen-274",
+    "subject": "Your invoice has been approved for payment",
+    "from_name": "Ruben Velkardt",
+    "from_email": "ruben.velkardt@example.org",
+    "sent_at": "2026-04-29T11:59:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>This is an automated notification from the accounts payable system of Velkardt Industrial Services.</p><table border=\"1\" cellpadding=\"6\"><tr><td>Supplier</td><td>Tallyo</td></tr><tr><td>Invoice number</td><td>INV-2026-1158</td></tr><tr><td>Approved amount</td><td>EUR 1,872.00</td></tr><tr><td>Scheduled payment date</td><td>15/05/2026</td></tr><tr><td>Internal voucher</td><td>VR-97601</td></tr></table><p>No action is required unless the invoice details above are incorrect.</p><p>Accounts Payable Automation</p></body></html>"
+  },
+  {
+    "id": "gen-275",
+    "subject": "Small agency startup discount",
+    "from_name": "Anna Rovenfeld",
+    "from_email": "anna.rovenfeld@example.net",
+    "sent_at": "2026-04-29T13:09:00+02:00",
+    "format": "text",
+    "body": "We're a newly established agency with three founders and no external funding. Our initial software budget is quite limited.\n\nDo you have a startup programme with reduced pricing for the first year? We would expect to grow to around ten employees if our first contracts go well."
+  },
+  {
+    "id": "gen-276",
+    "subject": "Re: Service-level credits",
+    "from_name": "Magnus Varelund",
+    "from_email": "magnus.varelund@example.com",
+    "sent_at": "2026-04-29T14:28:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Our agreement defines availability credits as a percentage of the monthly subscription fee, whereas we pay annually.</p><p>Should the credit be calculated against one twelfth of the annual fee or against the standard monthly list price?</p><p>Annual contracted fee: &euro;2,160<br>Standard monthly equivalent: &euro;210<br>Applicable credit percentage: 10%</p><p>Please confirm the calculation methodology.</p><p>Magnus</p><hr><blockquote><p>28 April 2026 — Tallyo Customer Success:</p><p>The incident qualifies for a 10% service credit under your agreement.</p></blockquote></body></html>"
+  },
+  {
+    "id": "gen-277",
+    "subject": "Direct debit amount notification missing",
+    "from_name": "Klara Brenschel",
+    "from_email": "klara.brenschel@example.org",
+    "sent_at": "2026-04-29T15:43:00+02:00",
+    "format": "text",
+    "body": "We received no advance notification for the direct debit of 186,00 EUR collected on Monday.\n\nOur accounting team needs advance notice of collection dates and amounts, particularly when the value changes.\n\nMandate reference: SMR-97016\nAccount ACC-83147.\n\nCan these notifications be enabled?"
+  },
+  {
+    "id": "gen-278",
+    "subject": "Interested in a strategic technology alliance",
+    "from_name": "Stefania Melvori",
+    "from_email": "stefania.melvori@example.net",
+    "sent_at": "2026-04-30T08:23:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Business Development Team,</p><p>We develop a workforce scheduling platform called Velqora and are exploring commercial alliances with complementary software vendors.</p><p>We see potential for a bundled offering combining workforce scheduling, time recording and invoicing for service businesses.</p><p>Our initial proposal would involve separate subscriptions with a reciprocal customer discount, rather than a fully integrated product.</p><p>Would you be open to discussing the commercial model?</p><p>Stefania Melvori<br>Chief Commercial Officer, Velqora</p></body></html>"
+  },
+  {
+    "id": "gen-279",
+    "subject": "Can unused subscription credit cover consulting?",
+    "from_name": "Diederik Van Orven",
+    "from_email": "diederik.vanorven@example.com",
+    "sent_at": "2026-04-30T09:47:00+02:00",
+    "format": "text",
+    "body": "There is a positive credit balance of 415 EUR on our subscription account. We would like to purchase a custom implementation session costing approximately €300.\n\nCan existing account credit be applied to professional services, or is it restricted to recurring subscription invoices?\n\nACC-39751."
+  },
+  {
+    "id": "gen-280",
+    "subject": "Re: Billing anniversary correction",
+    "from_name": "Carolina Draventi",
+    "from_email": "carolina.draventi@example.org",
+    "sent_at": "2026-04-30T10:56:00+02:00",
+    "format": "text",
+    "body": "The agreement was signed on 12 May 2025, but service activation did not take place until 2 June because implementation was delayed on your side.\n\nOur understanding is that the twelve-month contractual period begins on activation, not signature.\n\nPlease confirm whether our renewal should be 12/05/2026 or 02/06/2026 before collecting the annual fee of €1,680.\n\nCarolina\n\nOn 29 April, Tallyo Billing wrote:\n> Your subscription is scheduled to renew on 12 May, the anniversary of the original agreement."
+  },
+  {
+    "id": "gen-281",
+    "subject": "Commission invoice for April",
+    "from_name": "Niklas Vervander",
+    "from_email": "niklas.vervander@example.net",
+    "sent_at": "2026-04-30T12:19:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Partner Finance Team,</p><p>Our commission invoice for April is attached.</p><p>Partner reference: PR-71149<br>Invoice number: PIN-79031<br>Net commission: 842,50 EUR<br>VAT: 176,93 EUR<br>Total payable: 1.019,43 EUR</p><p>Beneficiary: Vervander Consulting<br>IBAN: ES6731710593530714279726<br>BIC: TGHMESGR<br>VAT number: ESR7028227S</p><p>Payment terms: 30 days.</p><p>Please acknowledge receipt for our accounting records.</p><p>Niklas Vervander</p></body></html>"
+  },
+  {
+    "id": "gen-282",
+    "subject": "Can you waive the first month?",
+    "from_name": "Mireia Salvent",
+    "from_email": "mireia.salvent@example.com",
+    "sent_at": "2026-04-30T13:33:00+02:00",
+    "format": "text",
+    "body": "We need approximately one month to configure projects and train employees before Tallyo becomes operational. Would you consider waiving subscription charges during this implementation period if we commit to a full year afterwards?"
+  },
+  {
+    "id": "gen-283",
+    "subject": "Re: Price adjustment mechanism in contract",
+    "from_name": "Bernhard Dravenholt",
+    "from_email": "bernhard.dravenholt@example.org",
+    "sent_at": "2026-04-30T14:51:00+02:00",
+    "format": "text",
+    "body": "Our legal department would accept an annual inflation-linked price adjustment, provided it references an independently published index and is capped at 4% per year.\n\nAn unrestricted right to change prices during the agreed contractual term would not be acceptable.\n\nCan your standard agreement accommodate this amendment?\n\nBernhard\n\nOn 29/04/2026, Tallyo Sales wrote:\n> Future subscription pricing may be adjusted in accordance with the price revision provisions of our agreement."
+  },
+  {
+    "id": "gen-284",
+    "subject": "Request for supplier tax residency certificate",
+    "from_name": "Diana Vornesca",
+    "from_email": "diana.vornesca@example.net",
+    "sent_at": "2026-05-04T08:14:00+03:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Finance Department,</p><p>Our tax advisers require a valid tax residency certificate for certain payments made to foreign software suppliers.</p><p>Could you provide a certificate covering the 2026 tax year, issued by the competent tax authority in your country of establishment?</p><p>Purchaser: Vornesca Technical Solutions<br>Tax identification number: 71488013485<br>Account: ACC-58492</p><p>The document is required before our annual subscription payment of 2.640,00 EUR can be released.</p><p>Diana Vornesca<br>Chief Accountant</p></body></html>"
+  },
+  {
+    "id": "gen-285",
+    "subject": "Affiliate advertising rules",
+    "from_name": "Patrick Havelmore",
+    "from_email": "patrick.havelmore@example.com",
+    "sent_at": "2026-05-04T09:27:00+01:00",
+    "format": "text",
+    "body": "Before joining your affiliate programme, I'd like to clarify whether affiliates are permitted to run paid search campaigns targeting generic time-tracking keywords.\n\nI understand that bidding on your brand name may be prohibited. Could you send the complete promotional restrictions and commission attribution rules?"
+  },
+  {
+    "id": "gen-286",
+    "subject": "Subscription billed to an inactive tax number",
+    "from_name": "Gianni Corvaletti",
+    "from_email": "gianni.corvaletti@example.org",
+    "sent_at": "2026-05-04T10:49:00+02:00",
+    "format": "text",
+    "body": "Our old VAT registration was deactivated on 31 March. The new registration became active on 1 April.\n\nPrevious VAT: DE760506987\nCurrent VAT: DE73850760\n\nInvoice INV-2026-1217 was issued on 02/05/2026 using the old registration. Please correct it. Earlier invoices should not be changed.\n\nACC-49287."
+  },
+  {
+    "id": "gen-287",
+    "subject": "Re: Confirmation of first-year total",
+    "from_name": "Maya Lornwick",
+    "from_email": "maya.lornwick@example.net",
+    "sent_at": "2026-05-04T11:38:00+01:00",
+    "format": "html",
+    "body": "<html><body><p>I'm still struggling to reconcile the figures.</p><p>The proposal lists an annual subscription of &euro;1,080, onboarding of &euro;250 and a first-year discount of &euro;180. However, the total shown is &euro;1,330.</p><p>Shouldn't the discounted first-year total be &euro;1,150 before VAT?</p><p>Please confirm which amount we are actually agreeing to pay.</p><p>Maya</p><hr><blockquote><p>30 April, Tallyo Sales:</p><p>The quotation includes the agreed first-year discount.</p></blockquote><blockquote><p>29 April, Maya Lornwick:</p><p>Could you include the promotional discount in the final quotation?</p></blockquote></body></html>"
+  },
+  {
+    "id": "gen-288",
+    "subject": "Marketplace vendor payout account",
+    "from_name": "Stefan Elvervik",
+    "from_email": "stefan.elvervik@example.com",
+    "sent_at": "2026-05-04T13:02:00+02:00",
+    "format": "text",
+    "body": "We have published a paid reporting integration for Tallyo and need to register our company for marketplace payouts.\n\nLegal entity: Elvervik Data Tools\nCompany number: REG-ES-4416961\nVAT: ESA2622375W\nIBAN: ES7728731046703399149567\nBIC: AHJZESDG\n\nIs there a dedicated vendor registration portal where we should submit these details securely?"
+  },
+  {
+    "id": "gen-289",
+    "subject": "Sales meeting follow-up",
+    "from_name": "Corinne Mervault",
+    "from_email": "corinne.mervault@example.org",
+    "sent_at": "2026-05-04T14:26:00+02:00",
+    "format": "text",
+    "body": "We had the commercial meeting on Thursday and were promised a proposal before the weekend. Nothing has arrived yet.\n\nOur internal recommendation is due tomorrow morning. Can someone send the quotation today? Otherwise we'll have to exclude Tallyo from the final comparison."
+  },
+  {
+    "id": "gen-290",
+    "subject": "Request for standard pricing schedule in spreadsheet format",
+    "from_name": "Filip Varneski",
+    "from_email": "filip.varneski@example.net",
+    "sent_at": "2026-05-04T15:48:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Sales Team,</p><p>We are conducting a structured commercial evaluation of six SaaS products.</p><p>Could you provide a pricing schedule covering Starter, Pro and Business for user counts of 5, 10, 25 and 50?</p><p>Please include monthly and annual billing options, compulsory charges, optional services and applicable volume discounts.</p><p>A spreadsheet or machine-readable table would be preferable to separate quotations.</p><p>Filip Varneski<br>Procurement Analyst, Mervantic Services</p></body></html>"
+  },
+  {
+    "id": "gen-291",
+    "subject": "Re: Supplier onboarding rejected",
+    "from_name": "Beata Krenvicka",
+    "from_email": "beata.krenvicka@example.com",
+    "sent_at": "2026-05-05T08:29:00+02:00",
+    "format": "text",
+    "body": "The registration was rejected because the company registration number on your certificate differs from the number on the completed supplier declaration.\n\nOur records show REG-IT-1340853 on the certificate and REG-IT-4966799 on the declaration.\n\nPlease confirm the correct identifier and provide an amended declaration if necessary. We cannot release purchase order PO-2026-9776 until this is resolved.\n\nBeata\n\nOn 4 May, Tallyo Sales wrote:\n> We have completed your supplier onboarding declaration and returned the requested documentation."
+  },
+  {
+    "id": "gen-292",
+    "subject": "Minimum invoice amount",
+    "from_name": "Jasper Meldervoort",
+    "from_email": "jasper.meldervoort@example.org",
+    "sent_at": "2026-05-05T09:46:00+02:00",
+    "format": "text",
+    "body": "Do you have a minimum transaction amount for manual invoices? We occasionally need to purchase small additional subscription entitlements and our finance department cannot process individual invoices below €50."
+  },
+  {
+    "id": "gen-293",
+    "subject": "Proposal for outsourced sales development",
+    "from_name": "Milo Brensworth",
+    "from_email": "milo.brensworth@example.net",
+    "sent_at": "2026-05-05T10:21:00+01:00",
+    "format": "html",
+    "body": "<html><body><p>Hi Tallyo,</p><p>We help B2B software companies establish outbound sales pipelines in European markets without hiring a full internal sales development team.</p><p>Our engagement model combines a monthly retainer of &euro;1,500 with a performance fee of &euro;120 per qualified meeting.</p><p>Would you be interested in discussing whether this could complement your existing customer acquisition strategy?</p><p>Milo Brensworth<br>Managing Partner, Crelvane Growth</p></body></html>"
+  },
+  {
+    "id": "gen-294",
+    "subject": "Re: Final invoice for completed consultancy services",
+    "from_name": "Rosa Montalvern",
+    "from_email": "rosa.montalvern@example.com",
+    "sent_at": "2026-05-05T11:53:00+02:00",
+    "format": "text",
+    "body": "We received the final implementation invoice, but it doesn't reflect the deposit already paid in February.\n\nAgreed project value: €2,000\nDeposit paid: €600\nExpected final balance: €1,400\nInvoice received: €2,000\n\nThe deposit transaction reference is TRX9683598210.\n\nPlease issue a corrected final invoice or explain how the deposit has been allocated.\n\nRosa\n\nOn 04/05/2026, Tallyo Billing wrote:\n> Invoice INV-2026-1246 has been issued following completion of the implementation engagement."
+  },
+  {
+    "id": "gen-295",
+    "subject": "Contract required in local language",
+    "from_name": "Tereza Kralvanska",
+    "from_email": "tereza.kralvanska@example.org",
+    "sent_at": "2026-05-05T13:14:00+02:00",
+    "format": "text",
+    "body": "Our company director is not comfortable signing a contract written exclusively in English.\n\nDo you offer a Czech version of your commercial agreement, or would you permit us to arrange a certified translation at our own expense?\n\nPlease confirm which language version would prevail if there is a discrepancy."
+  },
+  {
+    "id": "gen-296",
+    "subject": "Request for payment certificate for public funding",
+    "from_name": "Katrine Norevald",
+    "from_email": "katrine.norevald@example.net",
+    "sent_at": "2026-05-05T14:39:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Accounts Department,</p><p>To complete our public funding expenditure declaration, we require confirmation that the subscription purchase identified below has been fully settled.</p><table border=\"1\" cellpadding=\"5\"><tr><td>Invoice</td><td>INV-2026-0862</td></tr><tr><td>Amount</td><td>1.560,00 EUR</td></tr><tr><td>Payment date</td><td>08/04/2026</td></tr><tr><td>Bank reference</td><td>TRX7009497520</td></tr><tr><td>Beneficiary IBAN</td><td>BE0728109516972</td></tr><tr><td>Funding project</td><td>FPC-52035</td></tr></table><p>The confirmation must identify the supplier's legal entity and the actual date funds were received.</p><p>Thank you for your assistance.</p><p>Katrine Norevald<br>Grant Administration</p></body></html>"
+  },
+  {
+    "id": "gen-297",
+    "subject": "Re: Optional termination insurance",
+    "from_name": "Ferdinand Velkorn",
+    "from_email": "ferdinand.velkorn@example.com",
+    "sent_at": "2026-05-05T15:42:00+02:00",
+    "format": "text",
+    "body": "What we are proposing is a contractual option to terminate the annual commitment early in exchange for a slightly higher subscription rate.\n\nOur customer contracts are uncertain beyond the first six months. We could accept a premium of approximately 8% for the ability to exit with 30 days' notice.\n\nWould you consider such a commercial arrangement?\n\nFerdinand\n\nOn 4 May, Tallyo Sales wrote:\n> Our annual subscriptions offer a lower effective monthly price in exchange for the twelve-month commitment."
+  },
+  {
+    "id": "gen-298",
+    "subject": "Who owns the renewal relationship?",
+    "from_name": "Lorenzo Bravetti",
+    "from_email": "lorenzo.bravetti@example.org",
+    "sent_at": "2026-05-06T08:18:00+02:00",
+    "format": "text",
+    "body": "We purchased Tallyo through an implementation partner last year. The partner has since ceased trading.\n\nCan we renew directly with you without affecting our negotiated pricing or existing workspace?\n\nACC-73168. Our original reseller agreement reference is RAR-36741."
+  },
+  {
+    "id": "gen-299",
+    "subject": "Final offer required by Friday",
+    "from_name": "Ulrike Dervann",
+    "from_email": "ulrike.dervann@example.net",
+    "sent_at": "2026-05-06T09:43:00+02:00",
+    "format": "text",
+    "body": "We have completed our evaluation and are considering Tallyo alongside one remaining supplier.\n\nPlease submit your best and final commercial offer for 48 Business users, annual commitment, including implementation and standard support, by 12:00 on Friday 8 May.\n\nOur target contract value is €5,500 excluding VAT. This is not a guaranteed purchasing commitment.\n\nWe will not conduct another price negotiation round after Friday."
+  },
+  {
+    "id": "gen-300",
+    "subject": "Q3 commercial arrangements for our managed customer portfolio",
+    "from_name": "Adriana Velmorandi",
+    "from_email": "adriana.velmorandi@example.com",
+    "sent_at": "2026-05-06T11:26:00+02:00",
+    "format": "html",
+    "body": "<html><body><p>Dear Tallyo Commercial Team,</p><p>We are reviewing the subscription arrangements for several customers managed by our agency, Velmorandi Business Services, and would appreciate a coordinated commercial proposal for the third quarter.</p><p><strong>Existing customer renewals</strong></p><table border=\"1\" cellpadding=\"6\"><tr><th>Account</th><th>Current plan</th><th>Requested arrangement</th></tr><tr><td>ACC-25184</td><td>Pro monthly</td><td>Annual commitment for 12 users</td></tr><tr><td>ACC-25196</td><td>Business yearly</td><td>Renewal including 18 users</td></tr><tr><td>ACC-26317</td><td>Starter monthly</td><td>Six-month transitional agreement</td></tr></table><p>For the first two customers, our combined annual budget is approximately 3.600,00 EUR. The second customer's own finance department has indicated that its approved allocation is &euro;2,200, although our records show &euro;2,020.</p><p><strong>New business</strong></p><p>We expect to introduce two additional customers in July. Could their subscriptions contribute towards a portfolio-level volume discount even though each customer will remain a separate contracting entity?</p><p><strong>Agency billing details</strong></p><p>Legal entity: Velmorandi Business Services<br>Company registration number: REG-IT-6801983<br>VAT number: IT75411689337<br>Registered address: Via dei Tigli 56, 09910 Castelrino<br>Commission payout IBAN: IT75W3008364812565536361542<br>BIC: NBOHITNG</p><p>Please also explain whether our agency commission can be deducted from invoices issued directly to us for our own subscription.</p><p>We would like to review the proposal before 22 May. None of the subscription amendments described above should be activated until we have received written approval from each customer.</p><p>Kind regards,<br>Adriana Velmorandi<br>Commercial Director</p></body></html>"
   }
 ]

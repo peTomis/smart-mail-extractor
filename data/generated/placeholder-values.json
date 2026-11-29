@@ -1,0 +1,650 @@
+[
+  {
+    "id": "gen-201",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "IT60581208275",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-201",
+    "placeholder": "[BILLING_ADDRESS]",
+    "value": "Via delle Rondini 39, 61810 Borgonaro",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-202",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "NL601783725B97",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-203",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "184508321",
+    "kind": "vat_number",
+    "valid": false,
+    "defect": "missing country prefix"
+  },
+  {
+    "id": "gen-203",
+    "placeholder": "[REGISTERED_ADDRESS]",
+    "value": "Am Mühlbach 82, 94073 Altenwald",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-205",
+    "placeholder": "[IBAN]",
+    "value": "IT94Q7674710262805009626973",
+    "kind": "iban",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-205",
+    "placeholder": "[BIC]",
+    "value": "TWSSITXF",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-208",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "NL469353461B91",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-213",
+    "placeholder": "[VAT_EXEMPTION_REFERENCE]",
+    "value": "VER-39418",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-213",
+    "placeholder": "[EXEMPTION_START_DATE]",
+    "value": "01/01/2026",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-213",
+    "placeholder": "[EXEMPTION_END_DATE]",
+    "value": "31/12/2026",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-213",
+    "placeholder": "[TAX_ID]",
+    "value": "BE8378487188",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-219",
+    "placeholder": "[PURCHASE_ORDER_NUMBER]",
+    "value": "PO-2026-4453",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-219",
+    "placeholder": "[BILLING_ADDRESS]",
+    "value": "Via delle Rondini 111, 02267 Castelrino",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-219",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "IT31364643395",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-222",
+    "placeholder": "[EINVOICE_IDENTIFIER]",
+    "value": "0208:1951488565",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-222",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "DE64684364",
+    "kind": "vat_number",
+    "valid": false,
+    "defect": "wrong number of characters"
+  },
+  {
+    "id": "gen-225",
+    "placeholder": "[IBAN]",
+    "value": "NL98WZLX7266476496",
+    "kind": "iban",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-228",
+    "placeholder": "[COST_CENTER_1]",
+    "value": "CC-7564",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-228",
+    "placeholder": "[COST_CENTER_2]",
+    "value": "CC-1130",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-228",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "ESI7233134C",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-231",
+    "placeholder": "[ACCOUNT_HOLDER]",
+    "value": "Pieter Korsten",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-231",
+    "placeholder": "[IBAN]",
+    "value": "IT09Y6168825261621270318078",
+    "kind": "iban",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-231",
+    "placeholder": "[SWIFT_CODE]",
+    "value": "IFKCITTW",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-233",
+    "placeholder": "[REGISTERED_ADDRESS]",
+    "value": "Corso Valmora 40, 93068 Borgonaro",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-233",
+    "placeholder": "[HOLDING_VAT_NUMBER]",
+    "value": "IT34459851432",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-233",
+    "placeholder": "[COMPANY_REGISTRATION_NUMBER]",
+    "value": "REG-IT-2506133",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-237",
+    "placeholder": "[SIGNATORY_NAME_1]",
+    "value": "Mara Dalvik",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-237",
+    "placeholder": "[SIGNATORY_TITLE_1]",
+    "value": "Chief Financial Officer",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-237",
+    "placeholder": "[SIGNATORY_NAME_2]",
+    "value": "Elise Korsten",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-237",
+    "placeholder": "[SIGNATORY_TITLE_2]",
+    "value": "Head of Operations",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-237",
+    "placeholder": "[COMPANY_REGISTRATION_NUMBER]",
+    "value": "REG-IT-6258453",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-244",
+    "placeholder": "[SUPPLIER_LEGAL_NAME]",
+    "value": "Tallyo Software B.V.",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-244",
+    "placeholder": "[IBAN]",
+    "value": "NL98WZLX7266476496",
+    "kind": "iban",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-244",
+    "placeholder": "[BIC]",
+    "value": "TALYNL2A",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-244",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "NL871644166B97",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-246",
+    "placeholder": "[GRANT_REFERENCE]",
+    "value": "GR-94271",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-249",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "27722080661",
+    "kind": "vat_number",
+    "valid": false,
+    "defect": "missing country prefix"
+  },
+  {
+    "id": "gen-249",
+    "placeholder": "[FISCAL_CODE]",
+    "value": "73129830700",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-249",
+    "placeholder": "[RECIPIENT_CODE]",
+    "value": "IPSNKLJ",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-249",
+    "placeholder": "[REGISTERED_ADDRESS]",
+    "value": "Corso Valmora 109, 79352 Velmora",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-251",
+    "placeholder": "[IBAN]",
+    "value": "ES0756909147161358723522",
+    "kind": "iban",
+    "valid": false,
+    "defect": "wrong checksum"
+  },
+  {
+    "id": "gen-251",
+    "placeholder": "[TRANSACTION_REFERENCE]",
+    "value": "TRX6194083108",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-258",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "IT92814161244",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-260",
+    "placeholder": "[COMPANY_REGISTRATION_NUMBER]",
+    "value": "REG-BE-6087631",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-260",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "BE0771398973",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-261",
+    "placeholder": "[TRANSFEROR_VAT_NUMBER]",
+    "value": "NL911342609B7",
+    "kind": "vat_number",
+    "valid": false,
+    "defect": "wrong number of characters"
+  },
+  {
+    "id": "gen-261",
+    "placeholder": "[TRANSFEREE_VAT_NUMBER]",
+    "value": "NL787026440B25",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-268",
+    "placeholder": "[PURCHASE_ORDER_NUMBER]",
+    "value": "PO-2026-8840",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-268",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "DE764263390",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-269",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "51402068376",
+    "kind": "vat_number",
+    "valid": false,
+    "defect": "missing country prefix"
+  },
+  {
+    "id": "gen-272",
+    "placeholder": "[REFUND_REFERENCE]",
+    "value": "TRX3296887780",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-274",
+    "placeholder": "[VOUCHER_REFERENCE]",
+    "value": "VR-97601",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-277",
+    "placeholder": "[SEPA_MANDATE_REFERENCE]",
+    "value": "SMR-97016",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-281",
+    "placeholder": "[PARTNER_REFERENCE]",
+    "value": "PR-71149",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-281",
+    "placeholder": "[PARTNER_INVOICE_NUMBER]",
+    "value": "PIN-79031",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-281",
+    "placeholder": "[VAT_AMOUNT]",
+    "value": "176,93 EUR",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-281",
+    "placeholder": "[TOTAL_AMOUNT]",
+    "value": "1.019,43 EUR",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-281",
+    "placeholder": "[IBAN]",
+    "value": "ES6731710593530714279726",
+    "kind": "iban",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-281",
+    "placeholder": "[BIC]",
+    "value": "TGHMESGR",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-281",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "ESR7028227S",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-284",
+    "placeholder": "[TAX_ID]",
+    "value": "71488013485",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-286",
+    "placeholder": "[OLD_VAT_NUMBER]",
+    "value": "DE760506987",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-286",
+    "placeholder": "[NEW_VAT_NUMBER]",
+    "value": "DE73850760",
+    "kind": "vat_number",
+    "valid": false,
+    "defect": "wrong number of characters"
+  },
+  {
+    "id": "gen-288",
+    "placeholder": "[COMPANY_REGISTRATION_NUMBER]",
+    "value": "REG-ES-4416961",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-288",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "ESA2622375W",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-288",
+    "placeholder": "[IBAN]",
+    "value": "ES7728731046703399149567",
+    "kind": "iban",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-288",
+    "placeholder": "[BIC]",
+    "value": "AHJZESDG",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-291",
+    "placeholder": "[REGISTRATION_NUMBER_1]",
+    "value": "REG-IT-1340853",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-291",
+    "placeholder": "[REGISTRATION_NUMBER_2]",
+    "value": "REG-IT-4966799",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-291",
+    "placeholder": "[PURCHASE_ORDER_NUMBER]",
+    "value": "PO-2026-9776",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-294",
+    "placeholder": "[TRANSACTION_REFERENCE]",
+    "value": "TRX9683598210",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-296",
+    "placeholder": "[TRANSACTION_REFERENCE]",
+    "value": "TRX7009497520",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-296",
+    "placeholder": "[IBAN]",
+    "value": "BE0728109516972",
+    "kind": "iban",
+    "valid": false,
+    "defect": "wrong length for the country"
+  },
+  {
+    "id": "gen-296",
+    "placeholder": "[FUNDING_PROJECT_CODE]",
+    "value": "FPC-52035",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-298",
+    "placeholder": "[RESELLER_AGREEMENT_REFERENCE]",
+    "value": "RAR-36741",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-300",
+    "placeholder": "[COMPANY_REGISTRATION_NUMBER]",
+    "value": "REG-IT-6801983",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-300",
+    "placeholder": "[VAT_NUMBER]",
+    "value": "IT75411689337",
+    "kind": "vat_number",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-300",
+    "placeholder": "[REGISTERED_ADDRESS]",
+    "value": "Via dei Tigli 56, 09910 Castelrino",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  },
+  {
+    "id": "gen-300",
+    "placeholder": "[IBAN]",
+    "value": "IT75W3008364812565536361542",
+    "kind": "iban",
+    "valid": true,
+    "defect": null
+  },
+  {
+    "id": "gen-300",
+    "placeholder": "[BIC]",
+    "value": "NBOHITNG",
+    "kind": "other",
+    "valid": null,
+    "defect": null
+  }
+]
