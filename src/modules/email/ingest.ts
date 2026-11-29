@@ -1,3 +1,4 @@
+import { isValidEmailAddress } from "@/modules/validation/formats";
 import { type Email } from "./email.schema";
 import { htmlToText } from "./html-to-text";
 import { splitThread } from "./thread";
@@ -20,15 +21,12 @@ export type IngestedEmail = {
   issues: IngestionIssue[];
 };
 
-/** Deliberately simple: one "@", no spaces, a dot in the domain. */
-const EMAIL_ADDRESS = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 export function ingest(email: Email): IngestedEmail {
   const text = email.format === "html" ? htmlToText(email.body) : email.body.trim();
   const { latestMessage, quotedHistory } = splitThread(text);
   const issues: IngestionIssue[] = [];
 
-  if (!EMAIL_ADDRESS.test(email.from_email)) {
+  if (!isValidEmailAddress(email.from_email)) {
     issues.push({
       code: "invalid_sender_address",
       message: `The sender address "${email.from_email}" is not a valid email address. It is kept as received, not corrected.`,

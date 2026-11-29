@@ -348,6 +348,43 @@ the draft reply asks the customer for the missing data.
 | `technical_issue` | `account_ids` |
 | all other intents | none |
 
+### Validation results
+
+Validation (`src/modules/validation/`) runs without any LLM. Every problem it finds
+is an **error** (the value is wrong) or a **warning** (the value needs a human look
+but is not necessarily wrong), with a message written for the operator.
+
+Dates and amounts are not only checked for format: they are **read again from the
+source quote by code** and must match it. If the model returns `2026-02-26` but the
+quote says "24/02/2026", that is an error. Relative dates ("yesterday", "last
+Tuesday", "end of the month") are resolved by code from the sending date. A numeric
+date whose day and month could be swapped (03/04/2026) gets a warning, since the
+European reading is an assumption. A quote the code cannot read gets a warning
+("check manually") rather than being trusted.
+
+Each field gets a status:
+
+| Status | Meaning |
+|---|---|
+| `missing` | no value (with the model's reason) |
+| `invalid` | at least one error |
+| `contradictory` | the email contains conflicting values for the field; the operator decides |
+| `valid` | no error and no conflict |
+
+Each record gets a status:
+
+| Status | Meaning |
+|---|---|
+| `incomplete` | a required field is missing or invalid: the draft reply must ask for it |
+| `needs_review` | all required data is there, but some value has an error, a conflict or a warning |
+| `ready` | no issue found by the deterministic checks |
+
+`ready` means "no check failed", not "certainly correct": comprehension errors (a
+wrong intent, a value attributed to the wrong person) are invisible to these
+checks and are left to operator review. Required fields are checked for the
+**primary** intent only; secondary intents are shown to the operator but add no
+requirements.
+
 **How the fields were chosen.** They follow what the 200 generated emails actually
 contain: account IDs (91 emails), dates in several formats including relative ones
 (23), euro amounts (51), plans and billing frequencies, invoice numbers, more than
