@@ -1,4 +1,4 @@
-import { openDatabase, type Db } from "@/infrastructure/database/connection";
+import { migrate, openDatabase, type Db } from "@/infrastructure/database/connection";
 import { seedEmails } from "@/modules/email/email.repository";
 
 /*
@@ -16,6 +16,11 @@ export function getAppDatabase(): Db {
     const db = openDatabase();
     seedEmails(db);
     globalForDb.appDb = db;
+  } else {
+    // The connection survives hot reloading, so a migration added while the dev
+    // server runs would otherwise only apply after a restart. Checking costs one
+    // PRAGMA read when there is nothing to do.
+    migrate(globalForDb.appDb);
   }
   return globalForDb.appDb;
 }

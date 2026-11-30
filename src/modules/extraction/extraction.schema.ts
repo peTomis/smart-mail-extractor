@@ -195,6 +195,32 @@ export const FIELD_DESCRIPTIONS: Record<FieldName, string> = {
   occurred_at: "when the problem happened",
 };
 
+/** What kind of value each field holds: decides how it is parsed and edited. */
+export type FieldKind = "text" | "date" | "amount" | "count" | "list";
+export const FIELD_KINDS: Record<FieldName, FieldKind> = {
+  customer_name: "text",
+  company_name: "text",
+  account_ids: "list",
+  deadline: "date",
+  invoice_number: "text",
+  amount: "amount",
+  refund_amount: "amount",
+  charge_date: "date",
+  vat_number: "text",
+  iban: "text",
+  current_plan: "text",
+  requested_plan: "text",
+  plan_of_interest: "text",
+  billing_frequency: "text",
+  seats: "count",
+  team_size: "count",
+  effective_date: "date",
+  update_type: "text",
+  new_value: "text",
+  error_message: "text",
+  occurred_at: "date",
+};
+
 export const ModelOutputSchema = z.object({
   intent: IntentResultSchema,
   summary: SummarySchema,

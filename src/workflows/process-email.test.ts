@@ -7,7 +7,7 @@ import { openDatabase, type Db } from "@/infrastructure/database/connection";
 import { createReplayProvider } from "@/infrastructure/llm/replay.provider";
 import { seedEmails } from "@/modules/email/email.repository";
 import { addCorrection, latestExtraction } from "@/modules/record/record.repository";
-import { loadRecord, processEmail, processUnprocessed, type PipelineDeps } from "./process-email";
+import { correctRecord, loadRecord, processEmail, processUnprocessed, type PipelineDeps } from "./process-email";
 
 let db: Db;
 let deps: PipelineDeps;
@@ -49,6 +49,12 @@ describe("loadRecord", () => {
     expect(loadRecord(db, "gen-001").record).toBeNull();
   });
 
+  it("returns the latest message and the quoted history separately (gen-003)", () => {
+    const r = loadRecord(db, "gen-003");
+    expect(r.latestMessage).toContain("It was definitely the 26th of February");
+    expect(r.quotedHistory).toContain("24/02/2026");
+  });
+
   it("applies the operator's corrections on top of the latest extraction", async () => {
     await processEmail(deps, "gen-003");
     const extraction = latestExtraction(db, "gen-003")!;
@@ -71,5 +77,35 @@ describe("processUnprocessed", () => {
   it("extracts every sample email from the recordings once, with no failures", async () => {
     expect(await processUnprocessed(deps)).toEqual({ processed: 300, failed: 0 });
     expect(await processUnprocessed(deps)).toEqual({ processed: 0, failed: 0 });
+  });
+});
+
+describe("correctRecord", () => {
+  it("saves a correction on the extraction the operator saw", async () => {
+    await processEmail(deps, "gen-003");
+    const extractionId = latestExtraction(db, "gen-003")!.id;
+    expect(correctRecord(db, { emailId: "gen-003", extractionId, target: "iban", value: "DE89370400440532013000" })).toEqual({ ok: true });
+    expect(loadRecord(db, "gen-003").record?.output?.fields.iban.value).toBe("DE89370400440532013000");
+  });
+
+  it("refuses a correction made on an extraction that is no longer the latest", async () => {
+    await processEmail(deps, "gen-003");
+    const seen = latestExtraction(db, "gen-003")!.id;
+    await processEmail(deps, "gen-003");
+    expect(correctRecord(db, { emailId: "gen-003", extractionId: seen, target: "iban", value: "x" })).toMatchObject({ ok: false });
+  });
+
+  it("refuses a correction on a failed extraction or an email never extracted", async () => {
+    expect(correctRecord(db, { emailId: "gen-001", extractionId: 1, target: "iban", value: "x" })).toMatchObject({ ok: false });
+    const emptyDir = mkdtempSync(join(tmpdir(), "no-recordings-"));
+    await processEmail({ ...deps, provider: createReplayProvider(emptyDir) }, "gen-001");
+    const extractionId = latestExtraction(db, "gen-001")!.id;
+    expect(correctRecord(db, { emailId: "gen-001", extractionId, target: "iban", value: "x" })).toMatchObject({ ok: false });
+  });
+
+  it("still validates the value's shape (a count must be a number)", async () => {
+    await processEmail(deps, "gen-004");
+    const extractionId = latestExtraction(db, "gen-004")!.id;
+    expect(() => correctRecord(db, { emailId: "gen-004", extractionId, target: "team_size", value: "many" })).toThrow();
   });
 });

@@ -527,7 +527,9 @@ src/
     database/             SQLite connection, migrations
     llm/                  LlmProvider interface, AnthropicProvider, ReplayProvider, request fingerprint
   workflows/
-    process-email.ts      ingestion -> extraction -> validation -> record
+    process-email.ts      ingestion -> extraction -> validation -> record; corrections
+    inbox.ts              the inbox list, with each email's current status
+    app-context.ts        database, provider and model for the running app
   config/
     env.ts                environment variables, validated at startup
   scripts/                data and maintenance scripts (fill placeholders, record LLM responses, reset DB)

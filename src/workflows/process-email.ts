@@ -5,7 +5,8 @@ import type { Email } from "@/modules/email/email.schema";
 import { groundingText, ingest, type IngestedEmail, type IngestionIssue } from "@/modules/email/ingest";
 import { extract } from "@/modules/extraction/extract";
 import { buildRecord, type BuiltRecord } from "@/modules/record/record";
-import { latestExtraction, latestStatuses, listCorrections, saveExtraction } from "@/modules/record/record.repository";
+import type { CorrectionTarget } from "@/modules/record/record";
+import { addCorrection, latestExtraction, latestStatuses, listCorrections, saveExtraction } from "@/modules/record/record.repository";
 import { validateExtraction, type ValidationContext } from "@/modules/validation/validate-extraction";
 
 /*
@@ -25,6 +26,9 @@ export type PipelineDeps = { db: Db; provider: LlmProvider; model: string };
 /** What the operator sees for one email. */
 export type EmailRecord = {
   email: Email;
+  /** The new text of the email, and the earlier messages it quotes (null if none). */
+  latestMessage: string;
+  quotedHistory: string | null;
   /** Problems found in the email itself (e.g. an invalid sender address), before any LLM. */
   ingestionIssues: IngestionIssue[];
   /** The latest extraction with corrections applied; null if the email was never extracted. */
@@ -75,7 +79,32 @@ export function loadRecord(db: Db, emailId: string): EmailRecord {
   const ingested = ingest(loadEmail(db, emailId));
   const extraction = latestExtraction(db, emailId);
   const record = extraction ? buildRecord(extraction, listCorrections(db, extraction.id), validationContext(ingested)) : null;
-  return { email: ingested.email, ingestionIssues: ingested.issues, record };
+  return {
+    email: ingested.email,
+    latestMessage: ingested.latestMessage,
+    quotedHistory: ingested.quotedHistory,
+    ingestionIssues: ingested.issues,
+    record,
+  };
+}
+
+/**
+ * Saves an operator correction on the email's latest extraction. The caller says
+ * which extraction it saw: if the email was re-extracted meanwhile, the correction
+ * is refused rather than applied to an output the operator has not seen.
+ */
+export function correctRecord(
+  db: Db,
+  c: { emailId: string; extractionId: number; target: CorrectionTarget; value: unknown; note?: string | null },
+): { ok: true } | { ok: false; error: string } {
+  const extraction = latestExtraction(db, c.emailId);
+  if (!extraction) return { ok: false, error: "This email has no extraction to correct." };
+  if (extraction.id !== c.extractionId) {
+    return { ok: false, error: "The email was extracted again since this page was loaded. Reload it and correct the new extraction." };
+  }
+  if (extraction.output === null) return { ok: false, error: "The extraction failed: there is nothing to correct. Extract the email again." };
+  addCorrection(db, { extractionId: extraction.id, target: c.target, value: c.value, note: c.note });
+  return { ok: true };
 }
 
 /**
