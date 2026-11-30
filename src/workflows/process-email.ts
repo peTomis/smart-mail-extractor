@@ -5,6 +5,7 @@ import type { Email } from "@/modules/email/email.schema";
 import { groundingText, ingest, type IngestedEmail, type IngestionIssue } from "@/modules/email/ingest";
 import { extract } from "@/modules/extraction/extract";
 import { buildRecord, type BuiltRecord } from "@/modules/record/record";
+import { draftReply, type DraftReply } from "@/modules/reply/draft-reply";
 import type { CorrectionKind, CorrectionTarget } from "@/modules/record/record";
 import { addCorrection, latestExtraction, latestStatuses, listCorrections, saveExtraction } from "@/modules/record/record.repository";
 import { validateExtraction, type ValidationContext } from "@/modules/validation/validate-extraction";
@@ -33,6 +34,8 @@ export type EmailRecord = {
   ingestionIssues: IngestionIssue[];
   /** The latest extraction with corrections applied; null if the email was never extracted. */
   record: BuiltRecord | null;
+  /** Draft reply built from the record, so it follows the operator's edits. */
+  draft: DraftReply;
 };
 
 /** Validation checks values against the text the model saw: subject, sender and body. */
@@ -85,6 +88,7 @@ export function loadRecord(db: Db, emailId: string): EmailRecord {
     quotedHistory: ingested.quotedHistory,
     ingestionIssues: ingested.issues,
     record,
+    draft: draftReply(record, ingested.email),
   };
 }
 

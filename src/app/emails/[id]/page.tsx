@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { ModeBadge } from "@/components/molecules/mode-badge";
 import { EmailHeader } from "@/components/organisms/email-header";
+import { DraftReplyCard } from "@/components/organisms/draft-reply-card";
 import { EmailViewer } from "@/components/organisms/email-viewer";
 import { ExtractButton } from "@/components/organisms/extract-button";
 import { ExtractionFields, ExtractionOverview } from "@/components/organisms/extraction-panels";
@@ -45,7 +46,7 @@ async function EmailDetail({
   // Inside Suspense the response has already started, so an unknown id shows the
   // "not found" page with status 200 (a soft 404): acceptable for an internal tool.
   if (!getEmail(ctx.db, id)) notFound();
-  const { email, latestMessage, quotedHistory, ingestionIssues, record } = loadRecord(ctx.db, id);
+  const { email, latestMessage, quotedHistory, ingestionIssues, record, draft } = loadRecord(ctx.db, id);
 
   return (
     <AppShell aside={<ModeBadge mode={ctx.mode} />} fitScreen>
@@ -62,6 +63,10 @@ async function EmailDetail({
         left={
           <div className="space-y-6">
             <ExtractionOverview emailId={id} record={record} correctAction={correctAction} />
+            <section className="space-y-3">
+              <h2 className="text-xs font-medium tracking-wide text-fg-subtle uppercase">Draft reply</h2>
+              <DraftReplyCard draft={draft} />
+            </section>
             <EmailViewer latestMessage={latestMessage} quotedHistory={quotedHistory} />
           </div>
         }

@@ -65,6 +65,13 @@ describe("loadRecord", () => {
     expect(record?.validation?.fields.charge_date.status).toBe("valid");
   });
 
+  it("returns a draft reply that follows the operator's edits", async () => {
+    await processEmail(deps, "gen-005"); // cancellation without an account ID
+    expect(loadRecord(db, "gen-005").draft).toMatchObject({ kind: "draft", text: expect.stringContaining("Tallyo account ID") });
+    addCorrection(db, { extractionId: latestExtraction(db, "gen-005")!.id, target: "account_ids", value: ["ACC-12345"] });
+    expect(loadRecord(db, "gen-005").draft).toMatchObject({ kind: "draft", text: expect.not.stringContaining("Tallyo account ID") });
+  });
+
   it("starts a new extraction without the corrections made on the previous one", async () => {
     await processEmail(deps, "gen-003");
     addCorrection(db, { extractionId: latestExtraction(db, "gen-003")!.id, target: "charge_date", value: "2026-02-26" });

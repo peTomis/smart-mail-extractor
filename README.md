@@ -69,6 +69,11 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
   was, and **Restore the model's value** undoes earlier edits. A change is saved next to the model's answer, never over it, goes through
   the same checks as a model value, and the status updates at once, in the inbox
   too. Edited fields carry an **Edited** badge and show the model's original value.
+- **Draft reply**: under the summary, a suggested reply built from the record. It
+  states only values that passed the checks, asks for the required data that is
+  missing and asks to confirm values that are invalid or in unresolved conflict; it
+  updates when a field is edited. The operator can edit the text and copy it;
+  nothing is sent. Emails that need no reply (`no_action`) get none.
 - **Extract again** creates a new extraction (in LLM mode, a paid API call); edits
   stay with the previous one.
 
@@ -649,6 +654,12 @@ when missing; tests use an in-memory database.
   panel knows what an extracted field is), templates define page layouts. Pages
   stay in `app/`, because that is where Next.js routing lives.
 - **No catch-all `utils` module.** Helpers live in the module that owns them.
+- **The draft reply uses templates, not an LLM** (`modules/reply`). A fixed opening
+  per intent, then requests for missing required data and confirmations of invalid
+  or unresolved values, then a fixed closing. The text can only contain values that
+  passed validation, so it cannot state something the checks rejected or the email
+  does not say; the same record always gives the same text, which makes it testable
+  and free in Replay mode. The cost is a plainer tone (see Known limitations).
 - **Server Actions are passed to components as props.** The page imports its
   actions and hands them to the forms, so components never import from `app/`. Each
   action checks its input (`modules/record/correction-input.ts`, a pure tested
@@ -735,6 +746,11 @@ _TBD._
   server keeps its database connection open; deleting the file (`npm run db:reset`)
   or writing to it from another process while it runs can leave the server reading
   an outdated copy until it is restarted.
+- **The draft reply is plain and generic.** Templates give one opening per intent
+  and do not answer the substance of a question (e.g. how to configure a feature);
+  the operator completes the text. A natural next step is to have an LLM reword the
+  draft, constrained to the record's values and checked against them like the
+  extraction.
 - **No login.** The app assumes a single operator (see Assumptions); Server Actions
   validate their input but do not authenticate the caller.
 - **VAT numbers are checked for format only.** Verifying that a VAT number is
