@@ -5,6 +5,7 @@ import { applyCorrections, buildRecord, correctionValueSchema, type Correction, 
 const ctx = {
   sentAt: "2026-03-14T09:12:00+01:00",
   sourceText: "Customer account: ACC-58307\nInvoice: INV-2026-0941\nIBAN: DE89370400440532013001",
+  senderName: "Pieter Velskamp",
 };
 const missing = { value: null, source_quote: null, missing_reason: "not mentioned", alternatives: [] };
 

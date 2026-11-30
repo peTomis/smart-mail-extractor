@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { identifierIssues, isGrounded, quoteIssues } from "./grounding";
+import { valueInQuoteIssues, isGrounded, quoteIssues } from "./grounding";
 
 const email = "Hello,\nI paid  €49 yesterday.\nAccount ACC-73018.";
 
@@ -27,18 +27,18 @@ describe("grounding", () => {
   });
 });
 
-describe("identifierIssues", () => {
+describe("valueInQuoteIssues", () => {
   it("accepts an identifier that appears in its quote, ignoring case, spaces and punctuation", () => {
-    expect(identifierIssues("INV-2026-0941", "Invoice: INV-2026-0941")).toEqual([]);
-    expect(identifierIssues("ACC-58307", "customer account acc 58307")).toEqual([]);
-    expect(identifierIssues("IT60X0542811101000000123456", "IBAN: IT60 X054 2811 1010 0000 0123 456")).toEqual([]);
+    expect(valueInQuoteIssues("INV-2026-0941", "Invoice: INV-2026-0941")).toEqual([]);
+    expect(valueInQuoteIssues("ACC-58307", "customer account acc 58307")).toEqual([]);
+    expect(valueInQuoteIssues("IT60X0542811101000000123456", "IBAN: IT60 X054 2811 1010 0000 0123 456")).toEqual([]);
   });
 
   it("flags a value that differs from its genuine quote", () => {
-    expect(identifierIssues("INV-2026-0942", "Invoice: INV-2026-0941").map((i) => i.code)).toEqual(["value_not_in_quote"]);
+    expect(valueInQuoteIssues("INV-2026-0942", "Invoice: INV-2026-0941").map((i) => i.code)).toEqual(["value_not_in_quote"]);
   });
 
   it("leaves a value without a quote to the other checks", () => {
-    expect(identifierIssues("INV-2026-0942", null)).toEqual([]);
+    expect(valueInQuoteIssues("INV-2026-0942", null)).toEqual([]);
   });
 });

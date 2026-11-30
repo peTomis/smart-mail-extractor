@@ -111,6 +111,29 @@ describe("invented or altered values are caught", () => {
   });
 });
 
+describe("a genuine quote carrying an invented value is caught", () => {
+  beforeEach(() => {
+    insertEmails(db, [
+      {
+        id: "sim-name",
+        subject: "Question",
+        from_name: "Alice Verdane",
+        from_email: "alice.verdane@example.com",
+        sent_at: "2026-03-14T09:00:00+01:00",
+        format: "text",
+        body: "My name is Alice. How do I export my timesheets? Account ACC-11111: please cancel from 03/04/2026.",
+      },
+    ]);
+  });
+
+  it("a name that is neither in its quote nor in the sender's name: invalid, never used in the greeting", async () => {
+    const r = await run("sim-name", respond(answer("how_to_question", [entry("customer_name", "Invented Person", "My name is Alice.")])));
+    expect(codes(r, "customer_name")).toEqual(["value_not_in_quote"]);
+    expect(r.record?.status).toBe("needs_review");
+    expect(replyText(r)).toMatch(/^Hello Alice Verdane,/);
+  });
+});
+
 describe("missing and contradictory data stay visible", () => {
   it("a required value skipped without a reason: incomplete, with a warning", async () => {
     const r = await run("gen-205", respond(answer("refund_request", [gen205.invoice, gen205.amount])));

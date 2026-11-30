@@ -10,9 +10,9 @@ import {
   validatePlan,
   validateUpdateType,
 } from "./formats";
-import { identifierIssues, quoteIssues } from "./grounding";
+import { valueInQuoteIssues, quoteIssues } from "./grounding";
 import { validateIban } from "./iban";
-import { hasErrors, warning, type Issue } from "./issues";
+import { error, hasErrors, warning, type Issue } from "./issues";
 import { requirementsFor, type Requirement } from "./required-fields";
 import { validateVat } from "./vat";
 
@@ -46,12 +46,14 @@ export type ValidationContext = {
   sentAt: string;
   /** The full plain text of the email: every source quote must be found in it. */
   sourceText: string;
+  /** The sender's name from the headers: a customer name may be taken from it. */
+  senderName: string;
 };
 
 type Fields = ExtractionOutput["fields"];
 type SingleField = Exclude<FieldName, "account_ids">;
 
-/** Format checks for a single value, per field. Text fields have none. */
+/** Checks for a single value, per field: format, and for copied values that the value is in its quote. */
 function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): Issue[] {
   const f = fields[name];
   const value = f.value;
@@ -60,7 +62,7 @@ function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): 
 
   switch (name) {
     case "invoice_number":
-      return [...validateInvoiceNumber(value as string), ...identifierIssues(value as string, quote)];
+      return [...validateInvoiceNumber(value as string), ...valueInQuoteIssues(value as string, quote)];
     case "amount":
     case "refund_amount":
       return validateAmount(value as { amount: number; currency: string | null }, quote);
@@ -71,13 +73,13 @@ function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): 
     case "effective_date":
       return validateDate(value as string, quote, { sentAt: ctx.sentAt });
     case "vat_number":
-      return [...validateVat(value as string), ...identifierIssues(value as string, quote)];
+      return [...validateVat(value as string), ...valueInQuoteIssues(value as string, quote)];
     case "iban":
-      return [...validateIban(value as string), ...identifierIssues(value as string, quote)];
+      return [...validateIban(value as string), ...valueInQuoteIssues(value as string, quote)];
     case "current_plan":
     case "requested_plan":
     case "plan_of_interest":
-      return validatePlan(value as string);
+      return [...validatePlan(value as string), ...valueInQuoteIssues(value as string, quote)];
     case "billing_frequency":
       return validateBillingFrequency(value as string);
     case "seats":
@@ -86,13 +88,23 @@ function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): 
     case "update_type":
       return validateUpdateType(value as string);
     case "new_value": {
+      // An email address or company details are copied; for the other update types
+      // (payment method, preferences…) the value describes the change in the model's
+      // words, so it cannot be found in the quote.
       const type = fields.update_type.value;
-      return type === "billing_email" || type === "user_email" ? validateEmailAddress(value as string) : [];
+      const isEmail = type === "billing_email" || type === "user_email";
+      const copied = isEmail || type === "company_details";
+      return [...(isEmail ? validateEmailAddress(value as string) : []), ...(copied ? valueInQuoteIssues(value as string, quote) : [])];
     }
     case "customer_name":
+      // The model often completes a first name from a signature ("Rosa") with the
+      // sender's full name from the headers: both come from the email.
+      return valueInQuoteIssues(value as string, quote).length === 0 || valueInQuoteIssues(value as string, ctx.senderName).length === 0
+        ? []
+        : [error("value_not_in_quote", `"${value}" appears neither in its quoted text "${quote}" nor in the sender's name: the value may be invented.`)];
     case "company_name":
     case "error_message":
-      return [];
+      return valueInQuoteIssues(value as string, quote);
   }
 }
 
@@ -151,7 +163,7 @@ export function validateExtraction(output: ExtractionOutput, ctx: ValidationCont
       const { values, missing_reason } = output.fields.account_ids;
       const issues = values.flatMap((v) => [
         ...validateAccountId(v.value),
-        ...identifierIssues(v.value, v.source_quote),
+        ...valueInQuoteIssues(v.value, v.source_quote),
         ...evidenceIssues(v.value, v.source_quote, null),
         ...quoteIssues(v.source_quote, ctx.sourceText),
       ]);

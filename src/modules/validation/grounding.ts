@@ -32,13 +32,17 @@ export function quoteIssues(quote: string | null, sourceText: string): Issue[] {
 const compact = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 /**
- * For identifiers (account IDs, invoice numbers, IBANs, VAT numbers) the value must
- * also appear inside its own quote. Without this, a genuine quote could carry a
- * different value ("Invoice: INV-2026-0941" with value INV-2026-0942) and pass.
- * Case, spaces and punctuation are ignored, since the model may normalise them.
+ * For values copied from the email (identifiers, names, plans, error messages, new
+ * details) the value must also appear inside its own quote. Without this, a genuine
+ * quote could carry a different value ("Invoice: INV-2026-0941" with value
+ * INV-2026-0942, or "My name is Alice." with value "Invented Person") and pass.
+ * Case, spaces and punctuation are ignored, since the model may normalise them; a
+ * shorter value is fine ("Sophie" from "Sophie Delvane").
  * Dates and amounts are covered differently: they are read again from the quote.
+ * Interpreted values (billing frequency, update type, counts) are not checked this
+ * way, because the value legitimately differs from the text ("annual" → yearly).
  */
-export function identifierIssues(value: string, quote: string | null): Issue[] {
+export function valueInQuoteIssues(value: string, quote: string | null): Issue[] {
   if (!quote) return [];
   return compact(quote).includes(compact(value))
     ? []

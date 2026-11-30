@@ -13,7 +13,7 @@ const sourceText = [
   "Laura",
   "> one successful payment on 24/02/2026",
 ].join("\n");
-const ctx = { sentAt: "2026-03-14T09:12:00+01:00", sourceText };
+const ctx = { sentAt: "2026-03-14T09:12:00+01:00", sourceText, senderName: "Laura Benvenuti" };
 
 type Fields = ExtractionOutput["fields"];
 const missing = { value: null, source_quote: null, missing_reason: "not mentioned", alternatives: [] };
@@ -224,5 +224,63 @@ describe("conflicting alternatives", () => {
     expect(iban.issues.every((i) => i.severity === "warning")).toBe(true);
     const checksum = iban.issues.find((i) => i.code === "iban_checksum");
     expect(checksum?.message).toMatch(/^The alternative "DE89370400440532013001": /);
+  });
+});
+
+describe("copied values must appear in their own quote", () => {
+  const codes = (result: ReturnType<typeof validateExtraction>, field: keyof Fields) => result.fields[field].issues.map((i) => i.code);
+
+  it("rejects a name that is neither in its genuine quote nor in the sender's name", () => {
+    const result = validateExtraction(output("how_to_question", { customer_name: present("Invented Person", "Laura") }), ctx);
+    expect(codes(result, "customer_name")).toEqual(["value_not_in_quote"]);
+    expect(result.fields.customer_name.status).toBe("invalid");
+    expect(result.status).toBe("needs_review");
+  });
+
+  it("accepts a first name from the signature completed with the sender's full name", () => {
+    const result = validateExtraction(output("how_to_question", { customer_name: present("Laura Benvenuti", "Laura") }), ctx);
+    expect(result.fields.customer_name.issues).toEqual([]);
+  });
+
+  it("applies to company names, error messages and plans", () => {
+    const result = validateExtraction(
+      output("subscription_change", {
+        ...account,
+        company_name: present("Invented Ltd", "Account ACC-73018."),
+        error_message: present("Error 500", "We were charged 49 last week."),
+        requested_plan: present("Business", "Account ACC-73018."),
+      }),
+      ctx,
+    );
+    expect(codes(result, "company_name")).toEqual(["value_not_in_quote"]);
+    expect(codes(result, "error_message")).toEqual(["value_not_in_quote"]);
+    expect(codes(result, "requested_plan")).toEqual(["value_not_in_quote"]);
+  });
+
+  it("applies to new_value when it is copied (an email address), not when it describes the change", () => {
+    const copied = validateExtraction(
+      output("account_update", {
+        ...account,
+        update_type: present("billing_email", "Change where you send invoices"),
+        new_value: present("billing@invented.example", "Change where you send invoices"),
+      }),
+      ctx,
+    );
+    expect(codes(copied, "new_value")).toContain("value_not_in_quote");
+
+    const described = validateExtraction(
+      output("account_update", {
+        ...account,
+        update_type: present("communication_preferences", "Please update the bank account."),
+        new_value: present("Stop marketing emails", "Please update the bank account."),
+      }),
+      ctx,
+    );
+    expect(codes(described, "new_value")).toEqual([]);
+  });
+
+  it("does not apply to interpreted values (billing frequency)", () => {
+    const result = validateExtraction(output("subscription_change", { ...account, billing_frequency: present("yearly", "Account ACC-73018.") }), ctx);
+    expect(result.fields.billing_frequency.issues).toEqual([]);
   });
 });

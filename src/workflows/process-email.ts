@@ -45,7 +45,7 @@ export type EmailRecord = {
 
 /** Validation checks values against the text the model saw: subject, sender and body. */
 function validationContext(ingested: IngestedEmail): ValidationContext {
-  return { sentAt: ingested.email.sent_at, sourceText: groundingText(ingested) };
+  return { sentAt: ingested.email.sent_at, sourceText: groundingText(ingested), senderName: ingested.email.from_name };
 }
 
 function loadEmail(db: Db, emailId: string): Email {

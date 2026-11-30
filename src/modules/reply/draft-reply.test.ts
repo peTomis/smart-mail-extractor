@@ -27,7 +27,7 @@ const sourceText = [
   "It was the 26th of February, or maybe 24/02/2026.",
   "Sophie",
 ].join("\n");
-const ctx = { sentAt: email.sent_at, sourceText };
+const ctx = { sentAt: email.sent_at, sourceText, senderName: email.from_name };
 
 const missing = { value: null, source_quote: null, missing_reason: "not mentioned", alternatives: [] };
 const present = <T,>(value: T, source_quote: string) => ({ value, source_quote, missing_reason: null, alternatives: [] as { value: T; source_quote: string }[] });

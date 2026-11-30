@@ -516,11 +516,26 @@ but is not necessarily wrong), with a message written for the operator.
 **Grounding.** Every source quote, including those of alternatives, must appear in
 the email (subject, sender or body, as shown to the model); whitespace differences
 are ignored, nothing else is. A quote that cannot be found is an error: the value
-may be invented. Identifiers (account IDs, invoice numbers, IBANs, VAT numbers) must
-also appear inside their own quote, ignoring case, spaces and punctuation, so a
-genuine quote cannot carry a different value ("Invoice: INV-2026-0941" with value
-INV-2026-0942). A genuine quote does not prove the value is the right one, though
-(see Known limitations).
+may be invented.
+
+**Copied values must appear in their own quote**, ignoring case, spaces and
+punctuation, so a genuine quote cannot carry a different value ("Invoice:
+INV-2026-0941" with value INV-2026-0942, or "My name is Alice." with value
+"Invented Person"). Which fields this applies to is a policy, because some values
+legitimately differ from the text:
+
+| Fields | Policy |
+|---|---|
+| Account IDs, invoice numbers, IBANs, VAT numbers, company name, error message, plans | **Copied**: the value must be in its quote. A shorter value is fine ("Sophie" from "Sophie Delvane") |
+| Customer name | **Copied**, but it may also come from the sender's name in the headers: the model often completes a first name in the signature ("Rosa") with the full name of the sender. Both are in the email |
+| New value of an account update | **Copied** when it is an email address or company details; for a payment method or preferences it describes the change in the model's words, so it is not checked |
+| Dates and amounts | **Re-read** from the quote by code (below) |
+| Billing frequency, update type, seat and team counts | **Interpreted** ("annual" → yearly, "ten users" → 10): checked against the closed list or as a number only. The operator sees the quote |
+
+Measured on the 300 recorded answers, this policy gives no false alarm; applying
+the copy check to customer names without the sender's name flagged 57 correct
+names. A genuine quote does not prove the value is the right one, though (see
+Known limitations).
 
 Dates and amounts are not only checked for format: they are **read again from the
 source quote by code** and must match it. If the model returns `2026-02-26` but the
@@ -821,6 +836,7 @@ each one, from extraction to draft reply.
 |---|---|
 | A value whose quote is not in the email | `invalid`; never stated in the reply |
 | An identifier that differs from its genuine quote | `invalid` (`value_not_in_quote`) |
+| A name that is neither in its genuine quote nor in the sender's name ("My name is Alice." → "Invented Person") | `invalid`; the reply greets the sender by the name in the headers |
 | An amount or date that does not match its quote | `invalid` |
 | An IBAN copied correctly but with a wrong checksum | `invalid`; the reply asks the customer to confirm it |
 | A made-up value for a required field | record `incomplete`; the reply asks for the value and does not mention the invented one |
@@ -918,6 +934,11 @@ sign of a problem.
   prompt asks for the values of the sender's own request; picking the wrong entity
   remains a comprehension error that only operator review can catch. In production
   it would surface as corrections on that field.
+- **Interpreted values are not checked against their quote.** Billing frequency,
+  update type, seat counts and a new value that describes a change (a payment
+  method, preferences) are the model's reading of the text, so the copy check does
+  not apply to them; they are checked against their closed list or as numbers, and
+  the operator sees the quote.
 - **The fields of a second request can go unextracted.** The model fills in the
   fields of the intents it recognises: if it misses one of two requests in an
   email, the fields of that request are left empty (in the evaluation, a company-name change inside
