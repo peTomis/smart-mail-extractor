@@ -1,0 +1,96 @@
+import type { Db } from "@/infrastructure/database/connection";
+import type { LlmProvider } from "@/infrastructure/llm/types";
+import { getEmail, listEmails } from "@/modules/email/email.repository";
+import type { Email } from "@/modules/email/email.schema";
+import { groundingText, ingest, type IngestedEmail, type IngestionIssue } from "@/modules/email/ingest";
+import { extract } from "@/modules/extraction/extract";
+import { buildRecord, type BuiltRecord } from "@/modules/record/record";
+import { latestExtraction, latestStatuses, listCorrections, saveExtraction } from "@/modules/record/record.repository";
+import { validateExtraction, type ValidationContext } from "@/modules/validation/validate-extraction";
+
+/*
+ * The pipeline, top to bottom. This is the only place that knows every step:
+ *
+ *   email (database) → ingestion → extraction (LLM or replay) → validation → saved extraction
+ *
+ * and, to show it, saved extraction + operator corrections → record.
+ *
+ * The provider is passed in, so the same code runs in LLM mode, in Replay mode and
+ * in tests. Nothing here throws for a bad answer from the model: a failed
+ * extraction is saved like any other and shows up as a "failed" record.
+ */
+
+export type PipelineDeps = { db: Db; provider: LlmProvider; model: string };
+
+/** What the operator sees for one email. */
+export type EmailRecord = {
+  email: Email;
+  /** Problems found in the email itself (e.g. an invalid sender address), before any LLM. */
+  ingestionIssues: IngestionIssue[];
+  /** The latest extraction with corrections applied; null if the email was never extracted. */
+  record: BuiltRecord | null;
+};
+
+/** Validation checks values against the text the model saw: subject, sender and body. */
+function validationContext(ingested: IngestedEmail): ValidationContext {
+  return { sentAt: ingested.email.sent_at, sourceText: groundingText(ingested) };
+}
+
+function loadEmail(db: Db, emailId: string): Email {
+  const email = getEmail(db, emailId);
+  if (!email) throw new Error(`Unknown email "${emailId}".`);
+  return email;
+}
+
+/**
+ * Extracts one email and saves the result as a new extraction. Earlier extractions
+ * are kept; corrections belong to the extraction they were made on, so a new
+ * extraction starts without them.
+ */
+export async function processEmail(deps: PipelineDeps, emailId: string): Promise<EmailRecord> {
+  const { db, provider, model } = deps;
+  const ingested = ingest(loadEmail(db, emailId));
+
+  const attempt = await extract(ingested, provider, model);
+  const validation = attempt.output ? validateExtraction(attempt.output, validationContext(ingested)) : null;
+
+  saveExtraction(db, {
+    emailId,
+    provider: attempt.provider,
+    model: attempt.model,
+    fingerprint: attempt.fingerprint,
+    stopReason: attempt.stopReason,
+    rawOutput: attempt.rawOutput,
+    output: attempt.output,
+    error: attempt.error,
+    validation,
+    recordStatus: validation ? validation.status : "failed",
+  });
+
+  return loadRecord(db, emailId);
+}
+
+/** The email, its ingestion issues and its current record (latest extraction + corrections). */
+export function loadRecord(db: Db, emailId: string): EmailRecord {
+  const ingested = ingest(loadEmail(db, emailId));
+  const extraction = latestExtraction(db, emailId);
+  const record = extraction ? buildRecord(extraction, listCorrections(db, extraction.id), validationContext(ingested)) : null;
+  return { email: ingested.email, ingestionIssues: ingested.issues, record };
+}
+
+/**
+ * Extracts every email that has never been extracted, one at a time. In Replay mode
+ * this fills the inbox from the recordings in a moment; in LLM mode every email is
+ * a paid API call.
+ */
+export async function processUnprocessed(deps: PipelineDeps): Promise<{ processed: number; failed: number }> {
+  const done = latestStatuses(deps.db);
+  const pending = listEmails(deps.db).filter((email) => !done.has(email.id));
+
+  let failed = 0;
+  for (const email of pending) {
+    const { record } = await processEmail(deps, email.id);
+    if (record?.status === "failed") failed++;
+  }
+  return { processed: pending.length, failed };
+}

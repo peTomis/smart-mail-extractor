@@ -570,6 +570,18 @@ errors in production. A corrected value goes through the same format checks as a
 model value; only the source-quote warnings are skipped, since an operator value has
 no quote by design.
 
+**Corrections belong to the extraction they were made on.** Re-extracting an email
+(e.g. after a prompt change) creates a new extraction that starts without
+corrections: an operator's fix answered the previous model output, and carrying it
+over could silently hide what the new one says. The earlier extraction and its
+corrections stay in the database.
+
+**The pipeline** (`workflows/process-email.ts`) reads the email, runs ingestion,
+extraction and validation, and saves the result as a new extraction; a failed
+extraction is saved too, as a `failed` record. On first start in Replay mode, every
+sample email is extracted from the recordings (`processUnprocessed`), which takes
+under a second.
+
 The schema is versioned with SQLite's `PRAGMA user_version` and an ordered list of
 migrations (`infrastructure/database/migrations.ts`), applied on startup. The
 database file (`data/app.db`) is git-ignored and recreated with the sample emails

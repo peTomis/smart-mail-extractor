@@ -1,0 +1,75 @@
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { beforeEach, describe, expect, it } from "vitest";
+import { DEFAULT_MODEL, RECORDINGS_DIR } from "@/config/env";
+import { openDatabase, type Db } from "@/infrastructure/database/connection";
+import { createReplayProvider } from "@/infrastructure/llm/replay.provider";
+import { seedEmails } from "@/modules/email/email.repository";
+import { addCorrection, latestExtraction } from "@/modules/record/record.repository";
+import { loadRecord, processEmail, processUnprocessed, type PipelineDeps } from "./process-email";
+
+let db: Db;
+let deps: PipelineDeps;
+beforeEach(() => {
+  db = openDatabase(":memory:");
+  seedEmails(db);
+  deps = { db, provider: createReplayProvider(RECORDINGS_DIR), model: DEFAULT_MODEL };
+});
+
+describe("processEmail (Replay mode, recorded answers)", () => {
+  it("runs the whole pipeline and saves the extraction (gen-003: duplicate payment, corrected date)", async () => {
+    const { record } = await processEmail(deps, "gen-003");
+    expect(record?.output?.intent.primary).toBe("refund_request");
+    expect(record?.output?.fields.charge_date.value).toBe("2026-02-26");
+    expect(record?.validation?.fields.charge_date.status).toBe("contradictory");
+    expect(latestExtraction(db, "gen-003")).toMatchObject({ provider: "replay", model: DEFAULT_MODEL, error: null });
+  });
+
+  it("reports problems of the email itself, found before the LLM (gen-006: invalid sender)", async () => {
+    const { ingestionIssues } = await processEmail(deps, "gen-006");
+    expect(ingestionIssues.map((i) => i.code)).toEqual(["invalid_sender_address"]);
+  });
+
+  it("saves a failed extraction instead of throwing, and shows it as a failed record", async () => {
+    const emptyDir = mkdtempSync(join(tmpdir(), "no-recordings-"));
+    const { record } = await processEmail({ ...deps, provider: createReplayProvider(emptyDir) }, "gen-001");
+    expect(record?.status).toBe("failed");
+    expect(record?.extraction.error).toMatch(/No recorded answer/);
+    expect(latestExtraction(db, "gen-001")?.output).toBeNull();
+  });
+
+  it("rejects an email id that does not exist", async () => {
+    await expect(processEmail(deps, "gen-999")).rejects.toThrow(/Unknown email "gen-999"/);
+  });
+});
+
+describe("loadRecord", () => {
+  it("has no record for an email never extracted", () => {
+    expect(loadRecord(db, "gen-001").record).toBeNull();
+  });
+
+  it("applies the operator's corrections on top of the latest extraction", async () => {
+    await processEmail(deps, "gen-003");
+    const extraction = latestExtraction(db, "gen-003")!;
+    addCorrection(db, { extractionId: extraction.id, target: "charge_date", value: "2026-02-26" });
+
+    const { record } = loadRecord(db, "gen-003");
+    expect(record?.origins.charge_date).toBe("operator");
+    expect(record?.validation?.fields.charge_date.status).toBe("valid");
+  });
+
+  it("starts a new extraction without the corrections made on the previous one", async () => {
+    await processEmail(deps, "gen-003");
+    addCorrection(db, { extractionId: latestExtraction(db, "gen-003")!.id, target: "charge_date", value: "2026-02-26" });
+    const { record } = await processEmail(deps, "gen-003");
+    expect(record?.origins).toEqual({});
+  });
+});
+
+describe("processUnprocessed", () => {
+  it("extracts every sample email from the recordings once, with no failures", async () => {
+    expect(await processUnprocessed(deps)).toEqual({ processed: 300, failed: 0 });
+    expect(await processUnprocessed(deps)).toEqual({ processed: 0, failed: 0 });
+  });
+});
