@@ -452,6 +452,12 @@ date whose day and month could be swapped (03/04/2026) gets a warning, since the
 European reading is an assumption. A quote the code cannot read gets a warning
 ("check manually") rather than being trusted.
 
+**Missing values need a reason only where they matter.** A missing value without a
+reason gets a warning, but only for fields relevant to the email's intents (common
+fields plus those of the primary and secondary intents, as listed above). The model
+explains what is missing for the request at hand and skips the rest: an IBAN absent
+from a login problem is normal and gets no warning.
+
 Each field gets a status:
 
 | Status | Meaning |

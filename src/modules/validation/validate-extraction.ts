@@ -1,4 +1,4 @@
-import type { ExtractionOutput, FieldName } from "@/modules/extraction/extraction.schema";
+import { COMMON_FIELDS, FIELDS_BY_INTENT, type ExtractionOutput, type FieldName } from "@/modules/extraction/extraction.schema";
 import { validateAmount } from "./amounts";
 import { validateDate } from "./dates";
 import {
@@ -97,9 +97,19 @@ function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): 
 }
 
 /** Warnings about missing evidence: a value without a quote, a null without a reason. */
-function evidenceIssues(value: unknown, quote: string | null, missingReason: string | null): Issue[] {
+/**
+ * Fields that matter for the email's intents (primary and secondary). Only for
+ * these does a missing value need a reason: an IBAN absent from a login problem
+ * is normal, not something to explain.
+ */
+function relevantFields(output: ExtractionOutput): Set<FieldName> {
+  const { primary, secondary } = output.intent;
+  return new Set<FieldName>([...COMMON_FIELDS, ...[primary, ...secondary].flatMap((intent) => FIELDS_BY_INTENT[intent])]);
+}
+
+function evidenceIssues(value: unknown, quote: string | null, missingReason: string | null, relevant = true): Issue[] {
   if (value === null) {
-    return missingReason ? [] : [warning("missing_without_reason", "The value is missing and no reason was given.")];
+    return missingReason || !relevant ? [] : [warning("missing_without_reason", "The value is missing and no reason was given.")];
   }
   return quote ? [] : [warning("quote_missing", "No source quote was given, so the value cannot be traced to the email.")];
 }
@@ -120,6 +130,7 @@ function intentIssues(output: ExtractionOutput): Issue[] {
 
 export function validateExtraction(output: ExtractionOutput, ctx: ValidationContext): ValidationResult {
   const fields = {} as Record<FieldName, FieldResult>;
+  const relevant = relevantFields(output);
 
   for (const name of Object.keys(output.fields) as FieldName[]) {
     if (name === "account_ids") {
@@ -137,7 +148,7 @@ export function validateExtraction(output: ExtractionOutput, ctx: ValidationCont
     const f = output.fields[name];
     const issues = [
       ...checkValue(name, output.fields, ctx),
-      ...evidenceIssues(f.value, f.source_quote, f.missing_reason),
+      ...evidenceIssues(f.value, f.source_quote, f.missing_reason, relevant.has(name)),
       ...quoteIssues(f.source_quote, ctx.sourceText),
       ...f.alternatives.flatMap((a) => quoteIssues(a.source_quote, ctx.sourceText)),
     ];

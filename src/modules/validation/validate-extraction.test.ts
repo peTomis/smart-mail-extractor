@@ -188,4 +188,18 @@ describe("validateExtraction", () => {
     expect(result.fields.company_name.issues.map((i) => i.code)).toEqual(["missing_without_reason"]);
     expect(result.status).toBe("needs_review");
   });
+
+  it("asks for a missing reason only on fields relevant to the email's intents", () => {
+    const noReason = { value: null, source_quote: null, missing_reason: null, alternatives: [] };
+    const result = validateExtraction(output("account_access", { iban: noReason, deadline: noReason }), ctx);
+    // iban means nothing for a login problem; deadline is common to every intent
+    expect(result.fields.iban.issues).toEqual([]);
+    expect(result.fields.deadline.issues.map((i) => i.code)).toEqual(["missing_without_reason"]);
+  });
+
+  it("counts secondary intents as relevant too", () => {
+    const noReason = { value: null, source_quote: null, missing_reason: null, alternatives: [] };
+    const result = validateExtraction(output("cancellation", { iban: noReason }, ["refund_request"]), ctx);
+    expect(result.fields.iban.issues.map((i) => i.code)).toEqual(["missing_without_reason"]);
+  });
 });
