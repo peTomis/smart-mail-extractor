@@ -32,4 +32,14 @@ describe("loadConfig", () => {
   it("uses the configured model", () => {
     expect(loadConfig({ ANTHROPIC_MODEL: "claude-haiku-5-5" }).model).toBe("claude-haiku-5-5");
   });
+
+  it("caches the system prompt for 5 minutes unless configured otherwise", () => {
+    expect(loadConfig({}).cacheTtl).toBe("5m");
+    expect(loadConfig({ ANTHROPIC_CACHE_TTL: "" }).cacheTtl).toBe("5m");
+    expect(loadConfig({ ANTHROPIC_CACHE_TTL: "1h" }).cacheTtl).toBe("1h");
+  });
+
+  it("rejects a cache duration the API does not offer", () => {
+    expect(() => loadConfig({ ANTHROPIC_CACHE_TTL: "30m" })).toThrow(/ANTHROPIC_CACHE_TTL/);
+  });
 });

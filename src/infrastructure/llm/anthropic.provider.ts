@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import type { CacheTtl } from "@/config/env";
 import { LlmError, type LlmProvider, type LlmRequest, type LlmResponse } from "./types";
 
 /*
@@ -10,13 +11,21 @@ import { LlmError, type LlmProvider, type LlmRequest, type LlmResponse } from ".
  * - Server-side fallback (`fallbacks: "default"`): if the model declines a
  *   request, the API retries it on a fallback model within the same call. The
  *   model that actually answered is returned in `LlmResponse.model`.
+ * - Prompt caching: the system prompt is the same for every email, so it is
+ *   marked for caching. Later calls within the cache lifetime (cacheTtl: 5
+ *   minutes or 1 hour) read it at a fraction of the input price. The answer does
+ *   not change.
  * - No sampling parameters: this model does not accept `temperature`, which is
  *   one reason the answer is not reproducible and Replay mode exists.
  */
 
 const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 
-export function createAnthropicProvider(apiKey: string, client: Anthropic = new Anthropic({ apiKey })): LlmProvider {
+export function createAnthropicProvider(
+  apiKey: string,
+  cacheTtl: CacheTtl = "5m",
+  client: Anthropic = new Anthropic({ apiKey }),
+): LlmProvider {
   return {
     name: "anthropic",
     async complete(request: LlmRequest): Promise<LlmResponse> {
@@ -24,7 +33,7 @@ export function createAnthropicProvider(apiKey: string, client: Anthropic = new 
         const message = await client.beta.messages.create({
           model: request.model,
           max_tokens: request.maxTokens,
-          system: request.system,
+          system: [{ type: "text", text: request.system, cache_control: { type: "ephemeral", ttl: cacheTtl } }],
           messages: [{ role: "user", content: request.userMessage }],
           output_config: { format: { type: "json_schema", schema: request.outputSchema } },
           betas: [FALLBACK_BETA],
@@ -38,7 +47,12 @@ export function createAnthropicProvider(apiKey: string, client: Anthropic = new 
           text: text === "" ? null : text,
           stopReason: message.stop_reason,
           model: message.model,
-          usage: { inputTokens: message.usage.input_tokens, outputTokens: message.usage.output_tokens },
+          usage: {
+            inputTokens: message.usage.input_tokens,
+            outputTokens: message.usage.output_tokens,
+            cacheReadTokens: message.usage.cache_read_input_tokens ?? 0,
+            cacheWriteTokens: message.usage.cache_creation_input_tokens ?? 0,
+          },
         };
       } catch (err) {
         if (err instanceof Anthropic.APIError) {

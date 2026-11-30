@@ -22,7 +22,9 @@ const RecordingSchema = z.object({
     text: z.string().nullable(),
     stopReason: z.string().nullable(),
     model: z.string(),
-    usage: z.object({ inputTokens: z.number(), outputTokens: z.number() }).nullable(),
+    usage: z
+      .object({ inputTokens: z.number(), outputTokens: z.number(), cacheReadTokens: z.number(), cacheWriteTokens: z.number() })
+      .nullable(),
   }),
 });
 export type Recording = z.infer<typeof RecordingSchema>;

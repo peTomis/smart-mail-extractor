@@ -25,12 +25,14 @@ import { EmailListSchema } from "@/modules/email/email.schema";
 import { ingest } from "@/modules/email/ingest";
 import { buildRequest, extract } from "@/modules/extraction/extract";
 
-/** List prices in USD per million tokens (input, output), for the cost estimate only. */
-const PRICES: Record<string, [number, number]> = {
-  "claude-sonnet-5-5": [2, 10],
-  "claude-opus-5-5": [4, 20],
-  "claude-haiku-5-5": [0.1, 0.5],
+/** List prices in USD per million tokens (input, output, cache read), for the cost estimate only. */
+const PRICES: Record<string, [number, number, number]> = {
+  "claude-sonnet-5-5": [2, 10, 0.1],
+  "claude-opus-5-5": [4, 20, 0.2],
+  "claude-haiku-5-5": [0.1, 0.5, 0.01],
 };
+/** A cache write costs a multiple of the input price, depending on how long the cache lasts. */
+const CACHE_WRITE_FACTOR = { "5m": 1.25, "1h": 2 } as const;
 const CONCURRENCY = 4;
 
 const { values: args } = parseArgs({
@@ -49,8 +51,8 @@ if (!config.apiKey) {
 }
 
 // Count the tokens of every live call, for the final report.
-const usage = { input: 0, output: 0, calls: 0 };
-const live = createAnthropicProvider(config.apiKey);
+const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, calls: 0 };
+const live = createAnthropicProvider(config.apiKey, config.cacheTtl);
 const counting: LlmProvider = {
   name: live.name,
   async complete(request, meta) {
@@ -58,6 +60,8 @@ const counting: LlmProvider = {
     usage.calls++;
     usage.input += response.usage?.inputTokens ?? 0;
     usage.output += response.usage?.outputTokens ?? 0;
+    usage.cacheRead += response.usage?.cacheReadTokens ?? 0;
+    usage.cacheWrite += response.usage?.cacheWriteTokens ?? 0;
     return response;
   },
 };
@@ -97,13 +101,19 @@ async function worker(queue: typeof todo) {
     console.log(`[${done}/${todo.length}] ${item.email.id} ${attempt.error ? `FAILED – ${attempt.error}` : `ok (${attempt.output?.intent.primary})`}`);
   }
 }
+// The first email goes alone: its call writes the prompt cache, so the calls that
+// follow (in parallel) read it instead of each writing their own copy.
 const queue = [...todo];
+await worker(queue.splice(0, 1));
+if (callErrors.length > 0) queue.length = 0;
 await Promise.all(Array.from({ length: CONCURRENCY }, () => worker(queue)));
 
 const price = PRICES[config.model];
-const cost = price ? (usage.input * price[0] + usage.output * price[1]) / 1e6 : null;
+const cost = price
+  ? (usage.input * price[0] + usage.output * price[1] + usage.cacheRead * price[2] + usage.cacheWrite * price[0] * CACHE_WRITE_FACTOR[config.cacheTtl]) / 1e6
+  : null;
 console.log(
-  `\nDone: ${usage.calls} calls, ${usage.input} input and ${usage.output} output tokens` +
+  `\nDone: ${usage.calls} calls, ${usage.input} input, ${usage.cacheRead} cached, ${usage.cacheWrite} written to cache and ${usage.output} output tokens` +
     (cost === null ? "." : `, about $${cost.toFixed(2)} at list prices.`),
 );
 if (unusable.length > 0) {

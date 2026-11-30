@@ -23,7 +23,11 @@ export type LlmResponse = {
   stopReason: string | null;
   /** The model that actually answered (may differ from the requested one after a fallback). */
   model: string;
-  usage: { inputTokens: number; outputTokens: number } | null;
+  /**
+   * Token counts, for the cost estimate. inputTokens excludes the tokens read from
+   * or written to the prompt cache, which are billed at different prices.
+   */
+  usage: { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number } | null;
 };
 
 export interface LlmProvider {

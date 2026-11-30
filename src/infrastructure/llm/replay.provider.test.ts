@@ -7,7 +7,7 @@ import { createRecordingProvider, createReplayProvider } from "./replay.provider
 import { LlmError, type LlmProvider, type LlmRequest, type LlmResponse } from "./types";
 
 const request: LlmRequest = { model: "m", system: "s", userMessage: "u", outputSchema: {}, maxTokens: 100 };
-const answer: LlmResponse = { text: '{"ok":true}', stopReason: "end_turn", model: "m", usage: { inputTokens: 10, outputTokens: 5 } };
+const answer: LlmResponse = { text: '{"ok":true}', stopReason: "end_turn", model: "m", usage: { inputTokens: 10, outputTokens: 5, cacheReadTokens: 0, cacheWriteTokens: 0 } };
 
 const live: LlmProvider = { name: "anthropic", complete: async () => answer };
 const tempDir = () => mkdtempSync(join(tmpdir(), "recordings-"));

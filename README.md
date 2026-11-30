@@ -33,6 +33,7 @@ cp .env.example .env.local   # then set ANTHROPIC_API_KEY in .env.local
 | `ANTHROPIC_API_KEY` | _(empty)_ | Anthropic API key. When set, LLM mode is used. |
 | `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | Model used in LLM mode. |
 | `EXTRACTOR_MODE` | _(automatic)_ | Force `llm` or `replay`. |
+| `ANTHROPIC_CACHE_TTL` | `5m` | How long the API caches the system prompt: `5m` or `1h`. See [Prompt caching](#llm-claude-sonnet-55). |
 
 `.env.local` is git-ignored, so the key never ends up in the repository.
 
@@ -167,6 +168,27 @@ Picking the model with the best cost/benefit ratio is deliberately left for afte
 `v1.0-minimum`: it should be a measured decision (same sample emails, compared on
 accuracy, invented values, cost and latency), not an upfront guess. The model id is
 configurable via environment variable, so switching does not require code changes.
+
+**Prompt caching.** The system prompt (instructions, intents, fields) is the same
+for every email and makes up most of the input, about 4,000 of 4,400 tokens. It is
+marked for caching, so calls made within a few minutes of each other read it at 5%
+of the input price. The answer does not change. Recording the 300 sample emails cost
+about $2.10 instead of about $4.40 without caching; most of what remains is
+the output (about 600 tokens per email), which caching does not reduce.
+
+The cache lasts 5 minutes, renewed by every call that reads it, or 1 hour
+(`ANTHROPIC_CACHE_TTL`). Writing it costs 1.25× the input price for 5 minutes and 2×
+for 1 hour; reading it costs 0.05×. The right duration depends on the traffic:
+
+| Traffic | Duration | Why |
+|---|---|---|
+| Calls in quick succession (recording, a backlog) | `5m` (default) | The cache never expires between calls, and writing it is cheaper |
+| Steady but sparse, e.g. one email every 5 minutes | `1h` | A 5-minute cache would keep expiring: every call would write it again at 1.25×, costing more than no cache at all. With 1 hour, one write serves about 11 reads |
+| Rare, gaps over an hour | either | Almost every call writes the cache; the extra cost is small |
+
+A further option for production, not implemented: emails rarely need an answer
+within seconds, so collecting them and sending them through the Message Batches
+API halves the price of everything, output included, at the cost of a delay.
 
 Two consequences of using an LLM, regardless of the model:
 
