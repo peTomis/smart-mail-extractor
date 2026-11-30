@@ -39,15 +39,18 @@ export type FieldGroups = {
 };
 
 /**
- * Sorts the fields shown for an email by what they need from the operator. Shown:
- * the fields of the email's intents, plus any other field the model found.
+ * Sorts the fields shown for an email by what they need from the operator, and
+ * alphabetically by label within each group. Shown: the fields of the email's
+ * intents, plus any other field the model found.
  */
 export function groupFields(record: BuiltRecord & { output: ExtractionOutput }): FieldGroups {
   const { output, validation } = record;
   const { primary, secondary } = output.intent;
   const relevant = new Set<FieldName>([...COMMON_FIELDS, ...[primary, ...secondary].flatMap((i) => FIELDS_BY_INTENT[i])]);
   const required = new Set<FieldName>(validation!.unmetRequirements.flatMap((r) => r.anyOf));
-  const shown = (Object.keys(output.fields) as FieldName[]).filter((n) => relevant.has(n) || validation!.fields[n].status !== "missing");
+  const shown = (Object.keys(output.fields) as FieldName[])
+    .filter((n) => relevant.has(n) || validation!.fields[n].status !== "missing")
+    .sort((a, b) => fieldLabel(a).localeCompare(fieldLabel(b)));
 
   const groups: FieldGroups = { attention: [], found: [], notFound: [], required };
   for (const name of shown) {

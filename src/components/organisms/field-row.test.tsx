@@ -86,6 +86,18 @@ describe("groupFields", () => {
     expect(g5.required.has("account_ids")).toBe(true);
     expect(g5.notFound).not.toContain("account_ids");
   });
+
+  it("sorts each group alphabetically by label", async () => {
+    const db = openDatabase(":memory:");
+    seedEmails(db);
+    await processEmail({ db, provider: createReplayProvider(RECORDINGS_DIR), model: DEFAULT_MODEL }, "gen-003");
+    const r = loadRecord(db, "gen-003").record!;
+    const groups = groupFields({ ...r, output: r.output! });
+    for (const group of [groups.attention, groups.found, groups.notFound]) {
+      const labels = group.map(fieldLabel);
+      expect(labels).toEqual([...labels].sort((a, b) => a.localeCompare(b)));
+    }
+  });
 });
 
 describe("fieldLabel", () => {
