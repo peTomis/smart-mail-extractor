@@ -26,19 +26,18 @@ export function InboxTable({ rows, linkQuery = "" }: { rows: readonly InboxRow[]
     <table className="w-full table-fixed text-left text-sm">
       <thead className="border-b border-line text-xs text-fg-subtle uppercase">
         <tr>
-          <th className="w-36 py-2 pr-3 font-medium">Status</th>
+          <th className="w-20 py-2 pr-3 font-medium">ID</th>
           <th className="w-48 py-2 pr-3 font-medium">From</th>
           <th className="py-2 pr-3 font-medium">Subject</th>
           <th className="w-40 py-2 pr-3 font-medium">Intent</th>
-          <th className="w-36 py-2 font-medium">Sent</th>
+          <th className="w-36 py-2 pr-3 font-medium">Sent</th>
+          <th className="w-36 py-2 font-medium">Status</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-line">
         {rows.map((row) => (
           <tr key={row.id} className="relative cursor-pointer hover:bg-hover">
-            <td className="py-2 pr-3">
-              <RecordStatusBadge status={row.status} />
-            </td>
+            <td className="py-2 pr-3 font-mono text-xs text-fg-subtle">{row.id}</td>
             <td className="truncate py-2 pr-3" title={row.fromEmail}>
               {row.fromName}
             </td>
@@ -49,7 +48,10 @@ export function InboxTable({ rows, linkQuery = "" }: { rows: readonly InboxRow[]
               {row.summary && <span className="block truncate text-xs text-fg-subtle">{row.summary}</span>}
             </td>
             <td className="truncate py-2 pr-3 text-fg-muted">{row.primaryIntent ?? "—"}</td>
-            <td className="py-2 text-fg-subtle">{formatSentAt(row.sentAt)}</td>
+            <td className="py-2 pr-3 text-fg-subtle">{formatSentAt(row.sentAt)}</td>
+            <td className="py-2">
+              <RecordStatusBadge status={row.status} />
+            </td>
           </tr>
         ))}
       </tbody>

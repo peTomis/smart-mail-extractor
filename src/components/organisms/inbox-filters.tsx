@@ -91,7 +91,7 @@ export function InboxFilters({
             typed.current = true;
             setFilters({ ...filters, query: e.target.value });
           }}
-          placeholder="Search sender, subject, text…"
+          placeholder="Search ID, sender, subject, text…"
           aria-label="Search"
           className="w-72"
         />

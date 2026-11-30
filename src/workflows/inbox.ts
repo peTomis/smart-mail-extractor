@@ -30,7 +30,7 @@ export type InboxItem = {
 
 /**
  * Each list allows any of its values; an empty or missing list means "all".
- * `query`: every word must appear in the sender, subject, summary or text (case-insensitive).
+ * `query`: every word must appear in the id, sender, subject, summary or text (case-insensitive).
  */
 export type InboxFilter = { query?: string; statuses?: readonly InboxStatus[]; intents?: readonly Intent[] };
 
@@ -66,7 +66,7 @@ export function filterInbox(items: readonly InboxItem[], filter: InboxFilter): I
     if (statuses.length > 0 && !statuses.includes(item.status)) return false;
     if (intents.length > 0 && (item.primaryIntent === null || !intents.includes(item.primaryIntent))) return false;
     if (words.length === 0) return true;
-    const haystack = [item.fromName, item.fromEmail, item.subject, item.summary ?? "", item.text].join("\n").toLowerCase();
+    const haystack = [item.id, item.fromName, item.fromEmail, item.subject, item.summary ?? "", item.text].join("\n").toLowerCase();
     return words.every((w) => haystack.includes(w));
   });
 }

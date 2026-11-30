@@ -46,6 +46,7 @@ describe("loadInbox", () => {
 
   it("searches sender, subject and text; every word must match, in any case", async () => {
     const all = await loadInbox({ ...deps, mode: "replay" });
+    expect(filterInbox(all, { query: "gen-205" }).map((i) => i.id)).toEqual(["gen-205"]); // id
     expect(filterInbox(all, { query: "delvane" }).map((i) => i.id)).toContain("gen-003"); // sender name
     expect(filterInbox(all, { query: "example.net" }).length).toBeGreaterThan(0); // sender address
     expect(filterInbox(all, { query: "INV-2026-0042" }).map((i) => i.id)).toContain("gen-001"); // subject

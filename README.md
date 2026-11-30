@@ -43,9 +43,9 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
 
 ## Using the app
 
-- **Inbox** (`/`): every email with its record status (`Checks passed`, `Needs review`,
+- **Inbox** (`/`): every email with its id, record status (`Checks passed`, `Needs review`,
   `Incomplete`, `Failed`, `Not extracted`), primary intent and one-line summary.
-  A search box looks in the sender, subject, summary and text (every word must
+  A search box looks in the id, sender, subject, summary and text (every word must
   match); status and intent filters take several values, shown as removable chips.
   Results update as you type or tick, 10 rows per page by default (10, 25, 50 or
   100). Search, filters and page are kept in the URL, so a view can be reloaded or
@@ -83,8 +83,8 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
 
 A five-minute tour in Replay mode (no API key): `npm run dev`, open
 [http://localhost:8924](http://localhost:8924). Every email is extracted from the
-recordings on the first visit. Each step shows one behaviour; open the email
-from the inbox with the search box (e.g. type `STOP CHARGING`).
+recordings on the first visit. Each step shows one behaviour; to open an email,
+type its id in the inbox search box (e.g. `gen-005`).
 
 | # | Email | What to look at |
 |---|---|---|
