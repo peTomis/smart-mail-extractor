@@ -168,6 +168,50 @@ describe("missing and contradictory data stay visible", () => {
   });
 });
 
+describe("emails with more than one request (gen-001: reissue an invoice, and a new company name)", () => {
+  const billing = [
+    entry("account_ids", "ACC-58321", "Account ID: ACC-58321."),
+    entry("invoice_number", "INV-2026-0042", "reissue invoice INV-2026-0042"),
+  ];
+  const companyChange = (newValue: string) => [
+    entry("update_type", "company_details", "Our registered company name has changed"),
+    entry("new_value", newValue, "Our registered company name has changed from Velmora Studio to Velmora Digital S.r.l."),
+  ];
+  const twoRequests = (fields: Entry[]): string => {
+    const output = JSON.parse(answer("billing_issue", fields)) as ModelOutput;
+    output.intent.secondary = ["account_update"];
+    return JSON.stringify(output);
+  };
+
+  it("checks the fields of the secondary request too, and the reply acknowledges it", async () => {
+    const r = await run("gen-001", respond(twoRequests([...billing, ...companyChange("Velmora Digital S.r.l.")])));
+    expect(r.record?.validation?.fields.new_value.status).toBe("valid");
+    expect(r.record?.status).toBe("ready");
+    expect(replyText(r)).toContain("We have also noted your request about an update to your account details.");
+  });
+
+  it("catches an invented value in the secondary request, and the reply never states it", async () => {
+    const r = await run("gen-001", respond(twoRequests([...billing, ...companyChange("Velmora Holding S.p.A.")])));
+    expect(codes(r, "new_value")).toEqual(["value_not_in_quote"]);
+    expect(r.record?.status).toBe("needs_review");
+    expect(replyText(r)).not.toContain("Velmora Holding");
+  });
+
+  it("a secondary request whose fields were missed adds no requirement: only a warning shows the gap", async () => {
+    const r = await run("gen-001", respond(twoRequests(billing)));
+    expect(r.record?.validation?.unmetRequirements).toEqual([]);
+    expect(codes(r, "new_value")).toEqual(["missing_without_reason"]);
+    expect(replyText(r)).not.toContain("could you please send us");
+  });
+
+  it("when the second request is not recognised at all, nothing flags it (known limitation)", async () => {
+    const r = await run("gen-001", respond(answer("billing_issue", billing)));
+    expect(r.record?.validation?.fields.new_value.issues).toEqual([]);
+    expect(r.record?.status).toBe("ready");
+    expect(replyText(r)).not.toContain("account details");
+  });
+});
+
 describe("unusable answers never break the pipeline: they become failed records", () => {
   const failures: [string, LlmProvider, RegExp][] = [
     ["a refusal", respond(null, "refusal"), /declined/],
