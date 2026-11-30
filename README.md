@@ -529,7 +529,7 @@ legitimately differ from the text:
 | Customer name | **Copied**, but it may also come from the sender's name in the headers: the model often completes a first name in the signature ("Rosa") with the full name of the sender. Both are in the email |
 | New value of an account update | **Copied** when it is an email address or company details; for a payment method or preferences it describes the change in the model's words, so it is not checked |
 | Dates and amounts | **Re-read** from the quote by code (below) |
-| Seat and team counts | **Written** in the quote, in digits or in words ("15 seats", "fifteen users") |
+| Seat and team counts | **Written** in the quote, in digits or in words ("15 seats", "fifteen users"), compared as whole numbers: 6 is not in "sixteen", 5 is not in "twenty-five" |
 | Billing frequency | **Interpreted** ("annual" → yearly), but the quote must contain a word that supports it (month, monthly / year, yearly, annual) |
 | Update type | **Interpreted**: a category, checked against the closed list only. The operator sees the quote |
 

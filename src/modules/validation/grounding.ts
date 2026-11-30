@@ -55,23 +55,40 @@ const NUMBER_WORDS = [
 ];
 const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 
-/** How a number up to 99 is written in English words ("fifteen", "twenty-five"). */
-function inWords(n: number): string | null {
-  if (!Number.isInteger(n) || n < 0 || n > 99) return null;
-  if (n < 20) return NUMBER_WORDS[n];
-  return TENS[Math.floor(n / 10)] + (n % 10 ? `-${NUMBER_WORDS[n % 10]}` : "");
+/**
+ * Whole numbers written in English words, as complete expressions: "twenty-five" is
+ * 25 (never 20 and 5), "sixteen" is 16 (never 6). Word boundaries on both sides, and
+ * the compound form is tried first.
+ */
+const WORD_NUMBER = new RegExp(
+  `\\b(?:(${TENS.slice(2).join("|")})(?:[\\s-]+(${NUMBER_WORDS.slice(1, 10).join("|")}))?|(${NUMBER_WORDS.join("|")}))\\b`,
+  "gi",
+);
+
+/** Every whole number written in a piece of text, in digits or in words. */
+export function findCounts(text: string): number[] {
+  const found: number[] = [];
+  // Thousands separators first: "1.200" and "1,200" are 1200.
+  const plain = text.replace(/(\d)[.,\s](?=\d{3}(?!\d))/g, "$1");
+  // Whole digit groups only: not part of a decimal, an identifier or a date ("ACC-58307", "12/03").
+  for (const m of plain.matchAll(/(?<![\p{L}\d\-/.,])\d+(?:[.,]\d+)?(?![\d\p{L}\-/])/gu)) {
+    if (!/[.,]/.test(m[0])) found.push(Number(m[0]));
+  }
+  for (const m of text.matchAll(WORD_NUMBER)) {
+    const [, tens, ones, single] = m.map((g) => g?.toLowerCase());
+    found.push(single !== undefined ? NUMBER_WORDS.indexOf(single) : TENS.indexOf(tens) * 10 + (ones ? NUMBER_WORDS.indexOf(ones) : 0));
+  }
+  return found;
 }
 
 /**
  * A count (seats, team size) must be written in its quote, in digits ("15 seats",
- * "1,200 people") or in words ("fifteen users", "twenty five").
+ * "1,200 people") or in words ("fifteen users", "twenty-five"): the whole number,
+ * compared by value.
  */
 export function countInQuoteIssues(value: number, quote: string | null): Issue[] {
   if (!quote) return [];
-  const digits = quote.replace(/(\d)[.,\s](?=\d{3}\b)/g, "$1");
-  const words = inWords(value);
-  const asWords = words !== null && quote.toLowerCase().replace(/\s+/g, "-").includes(words);
-  return new RegExp(`(?<![\\d.,])${value}(?![\\d])`).test(digits) || asWords
+  return findCounts(quote).includes(value)
     ? []
     : [error("value_not_in_quote", `${value} is not written in its quoted text "${quote}": the value may be invented.`)];
 }
