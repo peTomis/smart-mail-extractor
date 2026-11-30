@@ -5,7 +5,6 @@ import {
   type FieldName,
 } from "@/modules/extraction/extraction.schema";
 import {
-  recordStatus,
   validateExtraction,
   type RecordStatus as ValidationStatus,
   type ValidationContext,
@@ -114,9 +113,6 @@ export function applyCorrections(output: ExtractionOutput, corrections: readonly
   return { output: result, origins };
 }
 
-/** Evidence warnings make sense for model values only: an operator value has no quote by design. */
-const MODEL_ONLY_ISSUES = new Set(["quote_missing", "missing_without_reason"]);
-
 export function buildRecord(
   extraction: StoredExtraction,
   corrections: readonly Correction[],
@@ -126,13 +122,9 @@ export function buildRecord(
     return { extraction, output: null, origins: {}, validation: null, status: "failed" };
   }
   const { output, origins } = applyCorrections(extraction.output, corrections);
-  const validation = validateExtraction(output, ctx);
-
-  for (const [name, field] of Object.entries(validation.fields) as [FieldName, ValidationResult["fields"][FieldName]][]) {
-    if (origins[name] === "operator") field.issues = field.issues.filter((i) => !MODEL_ONLY_ISSUES.has(i.code));
-  }
-  // Recompute the record status after dropping those warnings.
-  validation.status = recordStatus(validation.fields, validation.issues, validation.unmetRequirements);
+  // Operator values have no quote by design: validation skips the evidence checks for them.
+  const operatorFields = new Set((Object.keys(origins) as FieldName[]).filter((n) => origins[n] === "operator"));
+  const validation = validateExtraction(output, { ...ctx, operatorFields });
 
   return { extraction, output, origins, validation, status: validation.status };
 }

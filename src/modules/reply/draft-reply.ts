@@ -28,6 +28,9 @@ export type DraftReply =
   /** No reply is suggested; `reason` says why. */
   | { kind: "none"; reason: string };
 
+/** Issues that mean the model got the value wrong: never put to the customer as theirs. */
+const MODEL_ERRORS = new Set(["quote_not_in_email", "value_not_in_quote", "quote_missing"]);
+
 const SIGNATURE = "Kind regards,\nTallyo Support";
 
 /** How each field is asked for, in plain language. */
@@ -221,7 +224,7 @@ function whatToAsk(record: BuiltRecord, output: ExtractionOutput): { requests: s
   // not the customer's: the reply does not ask them to confirm such a value. If the
   // field is required it is asked for as missing; otherwise the operator fixes it.
   const modelError = (name: FieldName) =>
-    validation.fields[name].issues.some((i) => i.code === "quote_not_in_email" || i.code === "value_not_in_quote");
+    validation.fields[name].issues.some((i) => MODEL_ERRORS.has(i.code));
 
   const confirmation = (name: FieldName): string | null => {
     const { status } = validation.fields[name];

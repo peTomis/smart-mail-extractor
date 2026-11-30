@@ -513,7 +513,9 @@ but is not necessarily wrong), with a message written for the operator.
 **Grounding.** Every source quote, including those of alternatives, must appear in
 the email (subject, sender or body, as shown to the model); whitespace differences
 are ignored, nothing else is. A quote that cannot be found is an error: the value
-may be invented.
+may be invented. So is a value with no quote at all: it cannot be traced to the
+email, so it never satisfies a required field. (Values set by the operator have no
+quote by design and skip this check.)
 
 **Copied values must appear in their own quote**, ignoring case, spaces and
 punctuation, so a genuine quote cannot carry a different value ("Invoice:
@@ -800,7 +802,7 @@ ones Replay mode uses. Database tests use an in-memory SQLite database.
 
 ### What is tested
 
-The suite has about 370 tests, grouped by layer. Validation has the most because
+The suite has about 380 tests, grouped by layer. Validation has the most because
 the reliability guarantees live there, and it is tested without any LLM.
 
 | Layer | What the tests check |
@@ -826,6 +828,7 @@ each one, from extraction to draft reply.
 | A name that is neither in its genuine quote nor in the sender's name ("My name is Alice." → "Invented Person") | `invalid`; the reply greets the sender by the name in the headers |
 | A date whose day and month could be swapped | warning; the reply asks which reading is right instead of stating it |
 | An amount or date that does not match its quote | `invalid` |
+| A value with an empty quote (an IBAN, an account ID) | `invalid`; an account ID without a quote does not satisfy the required field, and the reply asks for it |
 | An IBAN copied correctly but with a wrong checksum | `invalid`; the reply asks the customer to confirm it |
 | A made-up value for a required field | record `incomplete`; the reply asks for the value and does not mention the invented one |
 | A required field skipped without a reason | record `incomplete`, with a warning |

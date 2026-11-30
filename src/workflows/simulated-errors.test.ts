@@ -145,6 +145,29 @@ describe("a genuine quote carrying an invented value is caught", () => {
   });
 });
 
+describe("reported in review: invented values behind genuine or empty quotes (gen-205)", () => {
+  it("a name the quote does not contain: invalid, and the reply greets the sender instead", async () => {
+    const name = entry("customer_name", "Mario Bianchi", "Customer account: ACC-58307");
+    const missing = gen205Missing.filter((m) => m.field !== "customer_name");
+    const r = await run("gen-205", respond(answer("refund_request", [...Object.values(gen205), name], missing)));
+    expect(codes(r, "customer_name")).toEqual(["value_not_in_quote"]);
+    expect(replyText(r)).not.toContain("Mario Bianchi");
+  });
+
+  it("an IBAN with an empty quote: invalid, not just a warning", async () => {
+    const r = await run("gen-205", respond(gen205Answer({ iban: entry("iban", "IT60X0542811101000000123456", "") })));
+    expect(codes(r, "iban")).toEqual(["quote_missing"]);
+    expect(r.record?.validation?.fields.iban.status).toBe("invalid");
+  });
+
+  it("an account ID with an empty quote does not satisfy the required field: the reply asks for it", async () => {
+    const r = await run("gen-205", respond(answer("cancellation", [entry("account_ids", "ACC-99999", "")])));
+    expect(r.record?.status).toBe("incomplete");
+    expect(replyText(r)).toContain("- your Tallyo account ID");
+    expect(replyText(r)).not.toContain("ACC-99999");
+  });
+});
+
 describe("missing and contradictory data stay visible", () => {
   it("a required value skipped without a reason: incomplete, with a warning", async () => {
     const r = await run("gen-205", respond(answer("refund_request", [gen205.invoice, gen205.amount])));

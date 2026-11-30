@@ -48,6 +48,11 @@ export type ValidationContext = {
   sourceText: string;
   /** The sender's name from the headers: a customer name may be taken from it. */
   senderName: string;
+  /**
+   * Fields whose value was set by the operator. They have no quote by design, so the
+   * evidence checks (quote present, reason for a missing value) do not apply.
+   */
+  operatorFields?: ReadonlySet<FieldName>;
 };
 
 type Fields = ExtractionOutput["fields"];
@@ -133,11 +138,15 @@ function relevantFields(output: ExtractionOutput): Set<FieldName> {
   return new Set<FieldName>([...COMMON_FIELDS, ...[primary, ...secondary].flatMap((intent) => FIELDS_BY_INTENT[intent])]);
 }
 
+/**
+ * A value without a quote is an error, not a warning: it cannot be traced to the
+ * email, so it may be invented, and it must not satisfy a required field.
+ */
 function evidenceIssues(value: unknown, quote: string | null, missingReason: string | null, relevant = true): Issue[] {
   if (value === null) {
     return missingReason || !relevant ? [] : [warning("missing_without_reason", "The value is missing and no reason was given.")];
   }
-  return quote ? [] : [warning("quote_missing", "No source quote was given, so the value cannot be traced to the email.")];
+  return quote ? [] : [error("quote_missing", "No source quote was given: the value cannot be traced to the email and may be invented.")];
 }
 
 function statusOf(present: boolean, issues: Issue[], hasAlternatives: boolean): FieldStatus {
@@ -157,6 +166,7 @@ function intentIssues(output: ExtractionOutput): Issue[] {
 export function validateExtraction(output: ExtractionOutput, ctx: ValidationContext): ValidationResult {
   const fields = {} as Record<FieldName, FieldResult>;
   const relevant = relevantFields(output);
+  const byOperator = (name: FieldName) => ctx.operatorFields?.has(name) ?? false;
 
   for (const name of Object.keys(output.fields) as FieldName[]) {
     if (name === "account_ids") {
@@ -164,10 +174,10 @@ export function validateExtraction(output: ExtractionOutput, ctx: ValidationCont
       const issues = values.flatMap((v) => [
         ...validateAccountId(v.value),
         ...valueInQuoteIssues(v.value, v.source_quote),
-        ...evidenceIssues(v.value, v.source_quote, null),
+        ...(byOperator(name) ? [] : evidenceIssues(v.value, v.source_quote, null)),
         ...quoteIssues(v.source_quote, ctx.sourceText),
       ]);
-      if (values.length === 0) issues.push(...evidenceIssues(null, null, missing_reason));
+      if (values.length === 0 && !byOperator(name)) issues.push(...evidenceIssues(null, null, missing_reason));
       fields[name] = { status: statusOf(values.length > 0, issues, false), issues };
       continue;
     }
@@ -175,7 +185,7 @@ export function validateExtraction(output: ExtractionOutput, ctx: ValidationCont
     const f = output.fields[name];
     const issues = [
       ...checkValue(name, output.fields, ctx),
-      ...evidenceIssues(f.value, f.source_quote, f.missing_reason, relevant.has(name)),
+      ...(byOperator(name) ? [] : evidenceIssues(f.value, f.source_quote, f.missing_reason, relevant.has(name))),
       ...quoteIssues(f.source_quote, ctx.sourceText),
       ...f.alternatives.flatMap((a) => quoteIssues(a.source_quote, ctx.sourceText)),
       ...alternativeIssues(name, output.fields, ctx),
