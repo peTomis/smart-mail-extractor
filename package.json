@@ -10,8 +10,8 @@
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "data:fill-placeholders": "node scripts/fill-placeholders.mts",
-    "db:reset": "node scripts/db-reset.mts"
+    "data:fill-placeholders": "node src/scripts/fill-placeholders.mts",
+    "db:reset": "node src/scripts/db-reset.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

@@ -24,7 +24,7 @@ fictional. Emails carry no labels; the intent classification is in
 | `placeholder-values.json` | Every substitution: email, placeholder, value and, for IBANs and VAT numbers, whether the value is valid and why not |
 
 `incoming-email.json` and `placeholder-values.json` are produced by
-`npm run data:fill-placeholders` ([scripts/fill-placeholders.mts](../../scripts/fill-placeholders.mts))
+`npm run data:fill-placeholders` ([src/scripts/fill-placeholders.mts](../../src/scripts/fill-placeholders.mts))
 and must not be edited by hand.
 
 **Why placeholders.** Round 3 asked the generator to leave sensitive values as

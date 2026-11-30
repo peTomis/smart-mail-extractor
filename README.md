@@ -467,7 +467,7 @@ src/
     process-email.ts      ingestion -> extraction -> validation -> record
   config/
     env.ts                environment variables, validated at startup
-scripts/                  data and maintenance scripts (fill placeholders, record LLM responses, reset DB)
+  scripts/                data and maintenance scripts (fill placeholders, record LLM responses, reset DB)
 data/
   generated/              the 300 generated emails
   llm-recordings/         recorded LLM responses for Replay mode
