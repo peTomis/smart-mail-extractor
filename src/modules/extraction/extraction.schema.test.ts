@@ -5,6 +5,7 @@ import {
   ExtractionOutputSchema,
   FIELDS_BY_INTENT,
   INTENTS,
+  ModelOutputSchema,
   type ExtractionOutput,
   type FieldName,
 } from "./extraction.schema";
@@ -69,9 +70,34 @@ describe("ExtractionOutputSchema", () => {
   });
 });
 
+describe("ModelOutputSchema", () => {
+  const base = { intent: sampleOutput().intent, summary: "s", fields: [], missing: [] };
+
+  it("accepts an answer with no values found", () => {
+    expect(ModelOutputSchema.safeParse(base).success).toBe(true);
+  });
+
+  it("rejects a field name that does not exist", () => {
+    const entry = { field: "colour", value: "red", currency: null, source_quote: "red", current: true };
+    expect(ModelOutputSchema.safeParse({ ...base, fields: [entry] }).success).toBe(false);
+    expect(ModelOutputSchema.safeParse({ ...base, missing: [{ field: "colour", reason: "not mentioned" }] }).success).toBe(false);
+  });
+});
+
 describe("JSON schema sent to the API", () => {
-  const { schema } = zodOutputFormat(ExtractionOutputSchema);
+  const { schema } = zodOutputFormat(ModelOutputSchema);
   const all = nodes(schema);
+
+  // The API rejects large schemas ("compiled grammar is too large"); the limit
+  // is not documented. Measured on claude-sonnet-5-5: the domain shape (about
+  // 12 KB, 62 union types) and even 10 fields with a typed list each are
+  // rejected; the flat list is accepted. These guards catch a schema that grows
+  // back towards what was rejected. See extraction.schema.ts.
+  it("stays small: one entry shape, few union types", () => {
+    const unions = all.filter((n) => Array.isArray(n.anyOf) || Array.isArray(n.type));
+    expect(unions.length).toBeLessThanOrEqual(2);
+    expect(all.filter((n) => n.type === "object").length).toBeLessThanOrEqual(5);
+  });
 
   it("closes every object with additionalProperties: false", () => {
     const objects = all.filter((n) => n.type === "object");

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { IngestedEmail } from "@/modules/email/ingest";
-import { INTENT_DEFINITIONS, INTENTS } from "./extraction.schema";
+import { FIELD_DESCRIPTIONS, INTENT_DEFINITIONS, INTENTS } from "./extraction.schema";
 
 /*
  * The prompt. It is part of the request fingerprint: any change here makes the
@@ -11,6 +11,7 @@ import { INTENT_DEFINITIONS, INTENTS } from "./extraction.schema";
  */
 
 const intentList = INTENTS.map((intent) => `- ${intent}: the sender ${INTENT_DEFINITIONS[intent]}`).join("\n");
+const fieldList = Object.entries(FIELD_DESCRIPTIONS).map(([name, description]) => `- ${name}: ${description}`).join("\n");
 
 export const SYSTEM_PROMPT = `You extract structured data from emails received by the shared customer inbox of Tallyo, a SaaS company selling time-tracking and invoicing software to European businesses (plans: Starter, Pro, Business; billed monthly or yearly in euro; account IDs like ACC-12345; invoice numbers like INV-2026-0042).
 
@@ -34,14 +35,22 @@ Choosing intents:
 
 ## Fields
 
-- Extract only what the email states. If a value is not in the email, set value to null and explain why in missing_reason (e.g. "not mentioned"). Never estimate or invent a value.
+Use only these field names:
+
+${fieldList}
+
+Extracting fields:
+- Return every value the email gives as an entry of fields: the field name, the value, its source_quote and current. A single value is one entry with current set to true.
+- Extract only what the email states. If a value is not in the email, add no entry for that field and add an entry to missing with the field name and why (e.g. "not mentioned"). Never estimate or invent a value.
 - source_quote must be an exact, contiguous excerpt of the email, copied character for character, that directly supports the value. It may show the value as originally written ("yesterday", "1.234,50 €", "pro").
 - Extract the values that belong to the sender's own request. Ignore identifiers and amounts that belong to other customers, other accounts or unrelated transactions.
 - The latest message is what the sender is asking now. Earlier quoted messages are context: use them only to complete information the latest message refers to.
-- Conflicts: if the email gives different values for the same field and the same role (e.g. two dates for the same charge), put the value the sender currently asserts in value and every other one in alternatives, each with its own quote. If no value is clearly established as current or correct, set value to null, put every candidate in alternatives and explain the ambiguity in missing_reason. Never choose silently.
-- Values with different roles are not conflicts: a current plan, a previous plan and a requested plan are different fields or not relevant, never alternatives.
-- Dates: return YYYY-MM-DD. Numeric dates are written day first (03/04/2026 is 3 April 2026). Resolve relative dates ("yesterday", "last Tuesday") from the date the email was sent, never from today, and quote the relative words. A day and month without a year take the year of the sending date. Do not invent other missing parts: if a date cannot be resolved to a single day ("last month", "sometime in March", "the 15th"), set value to null and explain why.
-- Amounts: return the number, and the ISO 4217 code of the currency written in the email (€ or euro → EUR, £ → GBP, $ → USD). If no currency is written, set currency to null: never infer it from the context. Never convert currencies.
+- Conflicts: if the email gives different values for the same field and the same role (e.g. two dates for the same charge), add an entry for each one, each with its own quote, and set current to true only for the value the sender currently asserts. If no value is clearly established as current or correct, set current to false for all of them and explain the ambiguity in missing. Never choose silently.
+- Values with different roles are not conflicts: a current plan, a previous plan and a requested plan are different fields or not relevant, never conflicting entries of the same field. A previous value and a new value (an old and a new company name, IBAN or plan) are different roles, not conflicts.
+- account_ids: one entry, with current set to true, for each Tallyo account ID that belongs to the sender's request.
+- Dates: return YYYY-MM-DD. Numeric dates are written day first (03/04/2026 is 3 April 2026). Resolve relative dates ("yesterday", "last Tuesday") from the date the email was sent, never from today, and quote the relative words. A day and month without a year take the year of the sending date. Do not invent other missing parts: if a date cannot be resolved to a single day ("last month", "sometime in March", "the 15th"), add no entry and explain why in missing.
+- Amounts: return the number in value (1234.5 for "1.234,50 €"), and in currency the ISO 4217 code of the currency written in the email (€ or euro → EUR, £ → GBP, $ → USD). If no currency is written, set currency to null: never infer it from the context. Never convert currencies. For every field other than amount and refund_amount, currency is null.
+- Counts (seats, team_size): a whole number in value. If the email gives no exact number ("about 20", "a few"), add no entry and explain why in missing.
 - IBANs and VAT numbers: copy them as written, without correcting them. A new IBAN or VAT number for an account update goes in iban or vat_number, not in new_value.
 - Plans and billing frequencies: use Starter, Pro, Business and monthly, yearly; if the sender names something else, copy it as written.
 - summary: one line for the operator's inbox list, containing no information that is not in the email.`;

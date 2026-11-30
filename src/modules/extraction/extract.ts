@@ -2,7 +2,8 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { fingerprint } from "@/infrastructure/llm/fingerprint";
 import { LlmError, type LlmProvider, type LlmRequest } from "@/infrastructure/llm/types";
 import type { IngestedEmail } from "@/modules/email/ingest";
-import { ExtractionOutputSchema, type ExtractionOutput } from "./extraction.schema";
+import { ModelOutputSchema, type ExtractionOutput } from "./extraction.schema";
+import { fromModelOutput } from "./from-model-output";
 import { SYSTEM_PROMPT, buildUserMessage } from "./prompt";
 
 /*
@@ -17,7 +18,8 @@ import { SYSTEM_PROMPT, buildUserMessage } from "./prompt";
 /** Generous: the answer is a few hundred tokens, but thinking tokens count too. */
 const MAX_TOKENS = 16000;
 
-const OUTPUT_SCHEMA = zodOutputFormat(ExtractionOutputSchema).schema;
+/** The model answers in ModelOutputSchema (candidate lists); see extraction.schema.ts for why. */
+const OUTPUT_SCHEMA = zodOutputFormat(ModelOutputSchema).schema;
 
 export type ExtractionAttempt = {
   provider: LlmProvider["name"];
@@ -25,7 +27,9 @@ export type ExtractionAttempt = {
   model: string;
   fingerprint: string;
   stopReason: string | null;
+  /** The answer exactly as received, in the model's shape (ModelOutputSchema). */
   rawOutput: string | null;
+  /** The answer turned into the extraction shape used by the rest of the app. */
   output: ExtractionOutput | null;
   error: string | null;
 };
@@ -70,10 +74,10 @@ export async function extract(ingested: IngestedEmail, provider: LlmProvider, mo
   } catch {
     return { ...attempt, error: "The answer is not valid JSON." };
   }
-  const parsed = ExtractionOutputSchema.safeParse(json);
+  const parsed = ModelOutputSchema.safeParse(json);
   if (!parsed.success) {
     const issues = parsed.error.issues.slice(0, 3).map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
     return { ...attempt, error: `The answer does not match the expected schema (${issues}).` };
   }
-  return { ...attempt, output: parsed.data, error: null };
+  return { ...attempt, output: fromModelOutput(parsed.data), error: null };
 }

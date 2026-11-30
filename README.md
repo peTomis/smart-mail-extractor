@@ -189,6 +189,8 @@ plain `node`.
 One schema per record type serves three purposes: it defines the output expected
 from the LLM (the SDK accepts it for structured outputs), validates that output at
 runtime, and provides the TypeScript types. Shape and types cannot drift apart.
+The extraction has two schemas, the model's answer and the shape used by the app,
+for a reason explained in [Extracted fields](#extracted-fields).
 
 ### Tests: Vitest
 
@@ -291,7 +293,8 @@ showed legal requests unrelated to privacy, so the intent first drafted as
 Every field is optional: a value that is not in the email stays `null` with a
 reason, and is never estimated.
 
-**Shape of each extracted field.** The model returns every field as:
+**Shape of each extracted field.** In the app (validation, record, database, UI)
+every field is:
 
 | Part | Content |
 |---|---|
@@ -308,6 +311,28 @@ and the others in `alternatives`; when no value is clearly current ("either 12 o
 November"), `value` stays `null` and all candidates go in `alternatives`. Values with
 different roles (current plan, requested plan) are separate fields, never
 alternatives. The field's status is then computed by code, not by the model.
+
+**What the model returns is shaped differently.** Structured outputs reject
+schemas whose compiled grammar is too large; the limit is not documented. The
+shape above, repeated for 21 fields, is rejected, and so is a version with a typed
+list per field, even with only 10 fields (measured on `claude-sonnet-5-5`). So the
+model answers in a shape with the same content whose parts are defined once
+(`ModelOutputSchema`):
+
+- **one flat list of entries** `{field, value, currency, source_quote, current}`:
+  no entry when the email does not give the value, one entry marked `current` for a
+  plain value, several for a conflict, with `current` on the value the sender
+  currently asserts (none when no value is clearly current);
+- **one list of reasons** for missing values, `missing: [{field, reason}]`.
+
+A small pure function (`fromModelOutput`, in `modules/extraction`) turns this into
+the shape above, so validation and everything after it never see the model's shape.
+It only moves and converts data: exactly one current entry becomes the value,
+anything else leaves the value `null` with every entry as an alternative, and a
+reason the model did not give stays `null` (validation flags it). Values arrive as
+text: amounts and counts are converted to numbers, and one that is not a plain
+number ("about 90") is dropped with a reason saying so, never guessed. The model's
+answer is stored as received (`raw_output`), next to the converted one.
 
 **The model's output schema checks shape, not content.** Values with a format
 (account IDs, IBANs, dates, plans) are plain strings in the schema sent to the API
@@ -569,6 +594,13 @@ Alternatives considered:
 
 - `AGENTS.md` starts with a block managed by Next.js (`nextjs-agent-rules`):
   `next dev` re-adds it whenever an AI coding agent is detected. It is kept as is.
+- **The model's answer and the app's extraction have different shapes**, joined by
+  one pure function (`fromModelOutput`). The API's limit on schema size forced a
+  single flat list as the answer, but the app keeps the explicit
+  `{value, source_quote, missing_reason, alternatives}` shape, which is easier to
+  validate, store and show. Keeping the conversion in `modules/extraction` means
+  validation stays unaware of how the model is asked. Details in
+  [Extracted fields](#extracted-fields).
 
 _More to come._
 

@@ -3,7 +3,7 @@ import { fingerprint } from "@/infrastructure/llm/fingerprint";
 import { LlmError, type LlmProvider, type LlmResponse } from "@/infrastructure/llm/types";
 import { ingest } from "@/modules/email/ingest";
 import { buildRequest, extract } from "./extract";
-import { ExtractionOutputSchema, type ExtractionOutput } from "./extraction.schema";
+import { ExtractionOutputSchema, type ExtractionOutput, type ModelOutput } from "./extraction.schema";
 
 const email = ingest({
   id: "gen-002",
@@ -15,10 +15,21 @@ const email = ingest({
   body: "Password reset doesn't work. Tried twice. Can someone help?",
 });
 
-const missing = { value: null, source_quote: null, missing_reason: "not mentioned", alternatives: [] };
-const validOutput: ExtractionOutput = {
+const fieldNames = Object.keys(ExtractionOutputSchema.shape.fields.shape) as ModelOutput["missing"][number]["field"][];
+
+/** The answer as the model returns it: no value found, a reason for each field. */
+const validOutput: ModelOutput = {
   intent: { primary: "account_access", secondary: [], rationale: "Cannot log in." },
   summary: "Password reset does not work.",
+  fields: [],
+  missing: fieldNames.map((field) => ({ field, reason: "not mentioned" })),
+};
+
+/** The same answer in the extraction shape used by the rest of the app. */
+const missing = { value: null, source_quote: null, missing_reason: "not mentioned", alternatives: [] };
+const expectedOutput: ExtractionOutput = {
+  intent: validOutput.intent,
+  summary: validOutput.summary,
   fields: {
     ...(Object.fromEntries(Object.keys(ExtractionOutputSchema.shape.fields.shape).map((n) => [n, missing])) as unknown as ExtractionOutput["fields"]),
     account_ids: { values: [], missing_reason: "not mentioned" },
@@ -31,9 +42,10 @@ const respond = (response: Partial<LlmResponse>): LlmProvider => ({
 });
 
 describe("extract", () => {
-  it("returns the parsed output for a valid answer", async () => {
-    const attempt = await extract(email, respond({ text: JSON.stringify(validOutput) }), "claude-sonnet-5-5");
-    expect(attempt).toMatchObject({ provider: "replay", output: validOutput, error: null, stopReason: "end_turn" });
+  it("returns a valid answer in the extraction shape, keeping the raw answer as received", async () => {
+    const raw = JSON.stringify(validOutput);
+    const attempt = await extract(email, respond({ text: raw }), "claude-sonnet-5-5");
+    expect(attempt).toMatchObject({ provider: "replay", output: expectedOutput, rawOutput: raw, error: null, stopReason: "end_turn" });
     expect(attempt.fingerprint).toBe(fingerprint(buildRequest(email, "claude-sonnet-5-5")));
   });
 
