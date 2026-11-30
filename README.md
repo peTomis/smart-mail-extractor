@@ -3,8 +3,6 @@
 Analyzes simulated emails and turns them into structured records an operator can
 act on: intent classification, field extraction, draft reply and manual review.
 
-> Status: initial scaffold (Next.js). Features are in development.
-
 ## Requirements
 
 - Node.js 26 (current LTS, pinned in `.nvmrc` — run `nvm use`). The minimum is
@@ -82,6 +80,28 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
   nothing is sent. Emails that need no reply (`no_action`) get none.
 - **Extract again** creates a new extraction (in LLM mode, a paid API call); edits
   stay with the previous one.
+
+## Demo
+
+A five-minute tour in Replay mode (no API key): `npm run dev`, open
+[http://localhost:8924](http://localhost:8924). Every email is extracted from the
+recordings on the first visit. Each step shows one behaviour; open the email
+from the inbox with the search box (e.g. type `STOP CHARGING`).
+
+| # | Email | What to look at |
+|---|---|---|
+| 1 | Inbox | 300 emails: 230 `Ready`, 35 `Needs review`, 35 `Incomplete`. Tick the `Incomplete` status filter, then the `Needs review` one |
+| 2 | gen-205 "Refund to replacement bank account" | `Ready`: every value has its quote from the email, the IBAN passes the checksum, the draft reply states only checked values |
+| 3 | gen-005 "STOP CHARGING ME" | `Incomplete`: the account ID is required for a cancellation and the email does not give one. It stays empty (not guessed), a red alert says so, and the draft reply asks the customer for it |
+| 4 | gen-038 "Re: Outstanding balance reminder" | Contradictory data in an HTML thread: two amounts (240.00 and 204.00 EUR) and two charge dates. Both fields are `contradictory`, with every candidate and its quote; the draft reply asks the customer which one is right |
+| 5 | gen-296 "Request for payment certificate for public funding" | An IBAN with the wrong length for its country (planted on purpose): `invalid`, listed under "Needs attention", never stated in the reply |
+| 6 | gen-061 "Unexpected renewal after trial" | The sender address is invalid (a space in it): flagged at ingestion, kept as received. The charge date the model gave cannot be read back from its quote ("this morning I received an invoice"), so it is flagged for a manual check instead of trusted |
+| 7 | gen-010 "Collaboration opportunity" | An unsolicited offer: intent `no_action`, no draft reply |
+| 8 | Back to gen-005 | **Operator correction.** Click "Edit" on the account ID and enter `ACC-12345`: the field gets an "Edited" badge with the model's value below it, the record becomes `Ready` and the draft reply stops asking for the ID. "Restore the model's value" undoes it. Edit the draft reply too: your text is kept, and if a later correction changes the generated draft, a notice offers the new version |
+
+Failed extractions do not appear in the demo, because every recorded answer is
+usable. How each kind of failure is handled is shown by the tests (see
+[Simulated model errors](#simulated-model-errors)).
 
 ## Run modes: LLM mode and Replay mode
 
@@ -269,6 +289,20 @@ versions depend on vulnerable versions of `glob` and `minimatch` (moderate
 severity, reported by `npm audit`). Forcing fixed versions with npm `overrides` left
 an inconsistent dependency tree, and the fix suggested by `npm audit` is a
 downgrade. Vitest installs with no vulnerabilities and no deprecation warnings.
+
+## Sample data
+
+All data is fictional and committed, so the app and the tests work right after
+`npm install`.
+
+| Folder | Content |
+|---|---|
+| [`data/generated/`](data/generated/README.md) | 300 synthetic support emails for the fictional SaaS company "Tallyo" (plain text and HTML, single messages and threads), generated in three rounds: two to define and check the intents, one for sensitive data. IBANs and VAT numbers are filled in by a script with fictional values, a third of them invalid on purpose; anomalies from the generation (invalid sender addresses, odd text) are kept as test cases. How they were made is in [data/generated/README.md](data/generated/README.md) |
+| `data/llm-recordings/` | The model's raw answers to the 300 emails, one file per request fingerprint, used by Replay mode and by the tests (see [Run modes](#run-modes-llm-mode-and-replay-mode)) |
+| `data/expected/` | The expected intent and fields of 42 emails, and the evaluation report generated from them (see [Tests](#tests)) |
+
+The local database (`data/app.db`) is not committed: it is created with the sample
+emails on first start.
 
 ## Assumptions
 
@@ -709,17 +743,45 @@ Alternatives considered:
 
 ## Architectural decisions
 
-- `AGENTS.md` starts with a block managed by Next.js (`nextjs-agent-rules`):
-  `next dev` re-adds it whenever an AI coding agent is detected. It is kept as is.
+The main decisions, each explained in full in the section linked.
+
+- **Model output is never trusted.** Every value carries an exact quote from the
+  email; code checks that the quote is in the email, re-reads dates and amounts
+  from it, and checks formats (IBAN and VAT checksums). The validation module never
+  imports extraction or LLM code, so it is tested without a model.
+  [Validation results](#validation-results), [Dependency rules](#dependency-rules).
+- **Missing stays missing.** A value the email does not give is `null` with the
+  model's reason; a value that cannot be parsed is dropped with a reason, never
+  guessed. Conflicting values are kept as alternatives and the operator decides.
+  [Extracted fields](#extracted-fields).
 - **The model's answer and the app's extraction have different shapes**, joined by
   one pure function (`fromModelOutput`). The API's limit on schema size forced a
   single flat list as the answer, but the app keeps the explicit
   `{value, source_quote, missing_reason, alternatives}` shape, which is easier to
   validate, store and show. Keeping the conversion in `modules/extraction` means
-  validation stays unaware of how the model is asked. Details in
+  validation stays unaware of how the model is asked.
   [Extracted fields](#extracted-fields).
-
-_More to come._
+- **Record & Replay for the demo and the tests.** The model's raw answers to the
+  sample emails are recorded once, keyed by a fingerprint of the request, and
+  replayed through the same parsing and validation as a live call. A prompt or
+  schema change invalidates the recordings instead of replaying stale answers.
+  [Run modes](#run-modes-llm-mode-and-replay-mode).
+- **Nothing is overwritten.** Emails, extractions, corrections and reply edits are
+  append-only; the record the operator sees is computed from the latest extraction
+  plus its corrections. The model's answer always stays next to the operator's
+  changes, which is what makes errors measurable in production.
+  [Data model](#data-model).
+- **The draft reply comes from templates, not an LLM.** It can only state values
+  that passed validation, and asks for missing or doubtful ones; the same record
+  always gives the same text. [Why this structure](#why-this-structure).
+- **Prompt caching, with a configurable duration.** The system prompt is most of
+  the input and the same for every email; caching it halved the cost of recording
+  the sample emails. [LLM: Claude Sonnet 5.5](#llm-claude-sonnet-55).
+- **Domain modules, isolated infrastructure, atomic design.** Code is grouped by
+  concept; database and LLM sit behind small interfaces; components never import
+  from `app/`. [Architecture](#architecture).
+- `AGENTS.md` starts with a block managed by Next.js (`nextjs-agent-rules`):
+  `next dev` re-adds it whenever an AI coding agent is detected. It is kept as is.
 
 ## Tests
 
@@ -889,5 +951,3 @@ sign of a problem.
 - **VAT numbers are checked for format only.** Verifying that a VAT number is
   actually registered requires the EU VIES online service: an external call that
   would break the reproducible, offline demo.
-
-_More to come._
