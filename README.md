@@ -43,6 +43,35 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
 `@parcel/watcher` (Tailwind), `fsevents` (Vitest watch mode on macOS) and `esbuild`
 (used by `tsx`), which are also prebuilt or installed as platform-specific packages.
 
+## Using the app
+
+- **Inbox** (`/`): every email with its record status (`Ready`, `Needs review`,
+  `Incomplete`, `Failed`, `Not extracted`), primary intent and one-line summary.
+  A search box looks in the sender, subject, summary and text (every word must
+  match); status and intent filters take several values, shown as removable chips.
+  Results update as you type or tick, 10 rows per page by default (10, 25, 50 or
+  100). Search, filters and page are kept in the URL, so a view can be reloaded or
+  shared. The whole row opens the email; "← Inbox" returns to the same search,
+  filters, page and page size.
+  In Replay mode the first visit extracts every email from the recordings, in
+  under a second; in LLM mode nothing is extracted automatically, since each
+  extraction is a paid call.
+- **Email** (`/emails/<id>`): the subject as title, with sender, date, record
+  status, any problem found in the email itself (e.g. an invalid sender address)
+  and, top right, **Extract** / **Extract again**. Below, two columns that scroll
+  independently, so the message stays in view while checking the fields: on the
+  left the intent with its rationale, the summary with any missing required data,
+  and the message (latest message, quoted history folded); on the right every field
+  with its value, source quote, conflicting values, missing reason and checks.
+- **Editing**: each field and the intent have an **Edit** button that switches the
+  card to a form. The operator can type a value, pick one of the conflicting values
+  found in the email, or mark the value as not in the email; Cancel leaves it as it
+  was, and **Restore the model's value** undoes earlier edits. A change is saved next to the model's answer, never over it, goes through
+  the same checks as a model value, and the status updates at once, in the inbox
+  too. Edited fields carry an **Edited** badge and show the model's original value.
+- **Extract again** creates a new extraction (in LLM mode, a paid API call); edits
+  stay with the previous one.
+
 ## Run modes: LLM mode and Replay mode
 
 To guarantee a reproducible demo that works without an API key, the app has two
@@ -511,7 +540,7 @@ parallel branches diverge and every fix has to be applied twice.
 
 ```
 src/
-  app/                    routing only: pages and API routes, kept thin
+  app/                    routing only: pages and their Server Actions, kept thin
   components/             UI, organised with atomic design
     atoms/                generic building blocks (button, badge, input)
     molecules/            small compositions (a field row: value + status + source quote)
@@ -620,6 +649,23 @@ when missing; tests use an in-memory database.
   panel knows what an extracted field is), templates define page layouts. Pages
   stay in `app/`, because that is where Next.js routing lives.
 - **No catch-all `utils` module.** Helpers live in the module that owns them.
+- **Server Actions are passed to components as props.** The page imports its
+  actions and hands them to the forms, so components never import from `app/`. Each
+  action checks its input (`modules/record/correction-input.ts`, a pure tested
+  function) before calling a workflow: an action is a public POST endpoint.
+- **Colour tokens for light and dark mode.** Components use named colours
+  (`bg-surface`, `text-fg-muted`, `border-line`, `text-danger`…) defined once in
+  `app/globals.css` with a light and a dark value; dark mode follows the operating
+  system. No component hard-codes a grey.
+- **State in the URL, little client code.** Search, filters and page live in the
+  URL; the inbox filter bar and page-size selector are small client components that
+  only update it, and the server renders the matching page. Corrections are HTML
+  forms posting to Server Actions; the correction forms are client components only
+  to show the action's error message.
+- **Database reads happen at request time.** `better-sqlite3` is synchronous, and
+  with Cache Components (Next.js 16) synchronous work is prerendered at build time.
+  Pages call `connection()` before reading, inside `<Suspense>`, so they always show
+  the current data.
 
 Alternatives considered:
 
@@ -678,6 +724,19 @@ _TBD._
   tries to steer the model can still influence it. The impact is limited by design:
   the model has no tools and triggers no action, so the worst outcome is a wrong
   extraction, which then goes through validation and operator review.
+- **The inbox computes every record on each request.** Statuses come from the
+  records (latest extraction plus corrections), so they are always current; this
+  takes milliseconds for the 300 sample emails but would need stored statuses and
+  pagination for tens of thousands.
+- **An unknown email id shows the "not found" page with status 200.** The page
+  streams inside `<Suspense>`, so the status is already sent when the id turns out
+  not to exist (a "soft 404"). Harmless for an internal tool.
+- **Stop the app before touching `data/app.db` from outside it.** The running
+  server keeps its database connection open; deleting the file (`npm run db:reset`)
+  or writing to it from another process while it runs can leave the server reading
+  an outdated copy until it is restarted.
+- **No login.** The app assumes a single operator (see Assumptions); Server Actions
+  validate their input but do not authenticate the caller.
 - **VAT numbers are checked for format only.** Verifying that a VAT number is
   actually registered requires the EU VIES online service: an external call that
   would break the reproducible, offline demo.
