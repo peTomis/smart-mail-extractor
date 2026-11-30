@@ -27,5 +27,7 @@ export function getEmail(db: Db, id: string): Email | null {
 export function seedEmails(db: Db, path: string = DATASET_PATH): number {
   const count = db.prepare("SELECT COUNT(*) AS n FROM emails").get() as { n: number };
   if (count.n > 0) return 0;
-  return insertEmails(db, EmailListSchema.parse(JSON.parse(readFileSync(path, "utf8"))));
+  // The path is a parameter, so the bundler cannot tell which file it is and would
+  // trace the whole project into the server build; the dataset is read at runtime.
+  return insertEmails(db, EmailListSchema.parse(JSON.parse(readFileSync(/*turbopackIgnore: true*/ path, "utf8"))));
 }
