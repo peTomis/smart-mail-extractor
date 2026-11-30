@@ -43,7 +43,7 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
 
 ## Using the app
 
-- **Inbox** (`/`): every email with its record status (`Ready`, `Needs review`,
+- **Inbox** (`/`): every email with its record status (`Checks passed`, `Needs review`,
   `Incomplete`, `Failed`, `Not extracted`), primary intent and one-line summary.
   A search box looks in the sender, subject, summary and text (every word must
   match); status and intent filters take several values, shown as removable chips.
@@ -91,14 +91,14 @@ from the inbox with the search box (e.g. type `STOP CHARGING`).
 
 | # | Email | What to look at |
 |---|---|---|
-| 1 | Inbox | 300 emails: 231 `Ready`, 34 `Needs review`, 35 `Incomplete`. Tick the `Incomplete` status filter, then the `Needs review` one |
-| 2 | gen-205 "Refund to replacement bank account" | `Ready`: every value has its quote from the email, the IBAN passes the checksum, the draft reply states only checked values |
+| 1 | Inbox | 300 emails: 231 `Checks passed`, 34 `Needs review`, 35 `Incomplete`. Tick the `Incomplete` status filter, then the `Needs review` one |
+| 2 | gen-205 "Refund to replacement bank account" | `Checks passed`: every value has its quote from the email, the IBAN passes the checksum, the draft reply states only checked values |
 | 3 | gen-005 "STOP CHARGING ME" | `Incomplete`: the account ID is required for a cancellation and the email does not give one. It stays empty (not guessed), a red alert says so, and the draft reply asks the customer for it |
 | 4 | gen-038 "Re: Outstanding balance reminder" | Contradictory data in an HTML thread: two amounts (240.00 and 204.00 EUR) and two charge dates. Both fields are `contradictory`, with every candidate and its quote; the draft reply asks the customer which one is right |
 | 5 | gen-296 "Request for payment certificate for public funding" | An IBAN with the wrong length for its country (planted on purpose): `invalid`, listed under "Needs attention", never stated in the reply |
 | 6 | gen-061 "Unexpected renewal after trial" | The sender address is invalid (a space in it): flagged at ingestion, kept as received. The charge date the model gave cannot be read back from its quote ("this morning I received an invoice"), so it is flagged for a manual check instead of trusted |
 | 7 | gen-010 "Collaboration opportunity" | An unsolicited offer: intent `no_action`, no draft reply |
-| 8 | Back to gen-005 | **Operator correction.** Click "Edit" on the account ID and enter `ACC-12345`: the field gets an "Edited" badge with the model's value below it, the record becomes `Ready` and the draft reply stops asking for the ID. "Restore the model's value" undoes it. Edit the draft reply too: your text is kept, and if a later correction changes the generated draft, a notice offers the new version |
+| 8 | Back to gen-005 | **Operator correction.** Click "Edit" on the account ID and enter `ACC-12345`: the field gets an "Edited" badge with the model's value below it, the record becomes `Checks passed` and the draft reply stops asking for the ID. "Restore the model's value" undoes it. Edit the draft reply too: your text is kept, and if a later correction changes the generated draft, a notice offers the new version |
 
 Failed extractions do not appear in the demo, because every recorded answer is
 usable. How each kind of failure is handled is shown by the tests (see
@@ -569,11 +569,13 @@ Each record gets a status:
 | `failed` | the extraction produced no usable output (API error, refusal, response not matching the schema); nothing to validate |
 | `incomplete` | a required field is missing or invalid: the draft reply must ask for it |
 | `needs_review` | all required data is there, but some value has an error, a conflict or a warning |
-| `ready` | no issue found by the deterministic checks |
+| `ready` | no issue found by the deterministic checks; shown as **Checks passed** in the UI |
 
 `ready` means "no check failed", not "certainly correct": comprehension errors (a
 wrong intent, a value attributed to the wrong person) are invisible to these
-checks and are left to operator review. Required fields are checked for the
+checks and are left to operator review. For this reason the UI says **Checks passed**
+rather than "Ready": it must not suggest that an operator has already reviewed the
+record. Required fields are checked for the
 **primary** intent only; secondary intents are shown to the operator but add no
 requirements.
 

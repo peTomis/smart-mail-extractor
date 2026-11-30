@@ -5,7 +5,9 @@ import type { RecordStatus } from "@/modules/record/record";
 export type InboxStatus = RecordStatus | "not_extracted";
 
 const STATUS: Record<InboxStatus, { tone: BadgeTone; label: string; help: string }> = {
-  ready: { tone: "green", label: "Ready", help: "No issue found by the automatic checks" },
+  // "Checks passed", not "Ready": the automatic checks cannot see comprehension
+  // errors (a value from the wrong person, a wrong intent), and nobody has reviewed it yet.
+  ready: { tone: "green", label: "Checks passed", help: "Every automatic check passed. Not reviewed by an operator yet" },
   needs_review: { tone: "amber", label: "Needs review", help: "Some value has an error, a conflict or a warning" },
   incomplete: { tone: "red", label: "Incomplete", help: "A required value is missing or invalid" },
   failed: { tone: "red", label: "Failed", help: "The extraction produced no usable output" },
