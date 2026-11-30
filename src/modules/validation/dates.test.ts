@@ -71,6 +71,13 @@ describe("validateDate", () => {
     expect(codes("2026-04-03", "effective 03/04/2026")).toEqual(["date_ambiguous"]);
   });
 
+  it("does not warn when the other reading is impossible: a charge after the email was sent", () => {
+    // 05/03/2026 as month/day is 3 May, after the email (14 March): only 5 March is possible.
+    expect(codes("2026-03-05", "charged on 05/03/2026", true)).toEqual([]);
+    // As month/day 02/03/2026 is 3 February, before the email: still ambiguous.
+    expect(codes("2026-03-02", "charged on 02/03/2026", true)).toEqual(["date_ambiguous"]);
+  });
+
   it("warns when an event date is later than the email", () => {
     expect(codes("2026-03-20", "charged on 20/03/2026", true)).toEqual(["date_after_email"]);
     expect(codes("2026-03-20", "effective 20/03/2026", false)).toEqual([]);

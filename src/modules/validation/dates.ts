@@ -105,7 +105,11 @@ export function validateDate(value: string, quote: string | null, { sentAt, past
   } else if (quote && !match) {
     issues.push(error("date_not_in_quote", `${value} does not match the date in the quoted text "${quote}".`));
   }
-  if (match?.ambiguous) {
+  // The other reading (month/day) only counts if it is possible: a charge cannot
+  // have happened after the email was sent.
+  const otherReading = toIso(y, d, m);
+  const otherPossible = otherReading !== null && otherReading !== value && !(pastEvent && otherReading > localDate(sentAt));
+  if (match?.ambiguous && otherPossible) {
     issues.push(warning("date_ambiguous", `"${quote}" was read as day/month (European order); it could also mean month/day.`));
   }
   if (pastEvent && value > localDate(sentAt)) {
