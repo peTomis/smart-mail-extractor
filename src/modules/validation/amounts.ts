@@ -45,22 +45,24 @@ export function findAmounts(text: string): AmountMention[] {
   return found;
 }
 
-export function validateAmount(value: { amount: number; currency: string }, quote: string | null): Issue[] {
+export function validateAmount(value: { amount: number; currency: string | null }, quote: string | null): Issue[] {
   const issues: Issue[] = [];
-  const currency = value.currency.trim().toUpperCase();
+  const currency = value.currency?.trim().toUpperCase() ?? null;
 
   if (!(value.amount > 0)) {
     issues.push(error("amount_not_positive", `The amount must be greater than zero (got ${value.amount}).`));
   }
-  if (currency !== "EUR") {
+  if (currency === null) {
+    issues.push(warning("amount_currency_missing", "No currency is written next to the amount: it was not assumed, check it manually."));
+  } else if (currency !== "EUR") {
     issues.push(warning("amount_currency", `The amount is in ${currency}: only euro is supported, so it is reported as is and not converted.`));
   }
 
   if (quote) {
     const match = findAmounts(quote).find((m) => Math.abs(m.amount - value.amount) < 0.005);
     if (!match) {
-      issues.push(error("amount_not_in_quote", `${value.amount} ${currency} does not match any amount in the quoted text "${quote}".`));
-    } else if (match.currency && match.currency !== currency) {
+      issues.push(error("amount_not_in_quote", `${value.amount} ${currency ?? ""} does not match any amount in the quoted text "${quote}".`));
+    } else if (match.currency && currency && match.currency !== currency) {
       issues.push(error("amount_currency_mismatch", `The quoted text says ${match.currency}, not ${currency}.`));
     }
   }

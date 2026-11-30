@@ -10,6 +10,7 @@ import {
   validatePlan,
   validateUpdateType,
 } from "./formats";
+import { quoteIssues } from "./grounding";
 import { validateIban } from "./iban";
 import { hasErrors, warning, type Issue } from "./issues";
 import { requirementsFor, type Requirement } from "./required-fields";
@@ -34,6 +35,8 @@ export type RecordStatus =
 
 export type ValidationResult = {
   fields: Record<FieldName, FieldResult>;
+  /** Issues about the record as a whole (e.g. the intents), not about one field. */
+  issues: Issue[];
   unmetRequirements: Requirement[];
   status: RecordStatus;
 };
@@ -41,6 +44,8 @@ export type ValidationResult = {
 export type ValidationContext = {
   /** When the email was sent (ISO datetime): reference for relative dates. */
   sentAt: string;
+  /** The full plain text of the email: every source quote must be found in it. */
+  sourceText: string;
 };
 
 type Fields = ExtractionOutput["fields"];
@@ -58,7 +63,7 @@ function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): 
       return validateInvoiceNumber(value as string);
     case "amount":
     case "refund_amount":
-      return validateAmount(value as { amount: number; currency: string }, quote);
+      return validateAmount(value as { amount: number; currency: string | null }, quote);
     case "charge_date":
     case "occurred_at":
       return validateDate(value as string, quote, { sentAt: ctx.sentAt, pastEvent: true });
@@ -91,6 +96,7 @@ function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): 
   }
 }
 
+/** Warnings about missing evidence: a value without a quote, a null without a reason. */
 function evidenceIssues(value: unknown, quote: string | null, missingReason: string | null): Issue[] {
   if (value === null) {
     return missingReason ? [] : [warning("missing_without_reason", "The value is missing and no reason was given.")];
@@ -99,10 +105,17 @@ function evidenceIssues(value: unknown, quote: string | null, missingReason: str
 }
 
 function statusOf(present: boolean, issues: Issue[], hasAlternatives: boolean): FieldStatus {
-  if (!present) return "missing";
   if (hasErrors(issues)) return "invalid";
+  // Conflicting candidates without a chosen value are still a conflict, not a gap.
   if (hasAlternatives) return "contradictory";
-  return "valid";
+  return present ? "valid" : "missing";
+}
+
+function intentIssues(output: ExtractionOutput): Issue[] {
+  const { primary, secondary } = output.intent;
+  return secondary.includes(primary)
+    ? [warning("intent_repeated", `The primary intent ${primary} is also listed among the secondary intents.`)]
+    : [];
 }
 
 export function validateExtraction(output: ExtractionOutput, ctx: ValidationContext): ValidationResult {
@@ -111,29 +124,52 @@ export function validateExtraction(output: ExtractionOutput, ctx: ValidationCont
   for (const name of Object.keys(output.fields) as FieldName[]) {
     if (name === "account_ids") {
       const { values, missing_reason } = output.fields.account_ids;
-      const issues = values.flatMap((v) => [...validateAccountId(v.value), ...evidenceIssues(v.value, v.source_quote, null)]);
+      const issues = values.flatMap((v) => [
+        ...validateAccountId(v.value),
+        ...evidenceIssues(v.value, v.source_quote, null),
+        ...quoteIssues(v.source_quote, ctx.sourceText),
+      ]);
       if (values.length === 0) issues.push(...evidenceIssues(null, null, missing_reason));
       fields[name] = { status: statusOf(values.length > 0, issues, false), issues };
       continue;
     }
+
     const f = output.fields[name];
-    const issues = [...checkValue(name, output.fields, ctx), ...evidenceIssues(f.value, f.source_quote, f.missing_reason)];
+    const issues = [
+      ...checkValue(name, output.fields, ctx),
+      ...evidenceIssues(f.value, f.source_quote, f.missing_reason),
+      ...quoteIssues(f.source_quote, ctx.sourceText),
+      ...f.alternatives.flatMap((a) => quoteIssues(a.source_quote, ctx.sourceText)),
+    ];
     if (f.alternatives.length > 0) {
       const others = f.alternatives.map((a) => JSON.stringify(a.value)).join(", ");
-      issues.push(warning("contradictory", `The email also mentions ${others} for this field: the operator must decide.`));
+      issues.push(
+        f.value === null
+          ? warning("contradictory", `The email gives conflicting values (${others}) and none is clearly current: the operator must decide.`)
+          : warning("contradictory", `The email also mentions ${others} for this field: the operator must decide.`),
+      );
     }
     fields[name] = { status: statusOf(f.value !== null, issues, f.alternatives.length > 0), issues };
   }
 
-  const usable = (name: FieldName) => fields[name].status === "valid" || fields[name].status === "contradictory";
+  // A requirement needs an actual value that passed the checks: a conflict without
+  // a chosen value, or an invalid value, does not satisfy it.
+  const hasValue = (name: FieldName) =>
+    name === "account_ids" ? output.fields.account_ids.values.length > 0 : output.fields[name].value !== null;
+  const usable = (name: FieldName) => hasValue(name) && fields[name].status !== "invalid";
   const unmetRequirements = requirementsFor(output).filter((req) => !req.anyOf.some(usable));
+  const issues = intentIssues(output);
 
-  return { fields, unmetRequirements, status: recordStatus(fields, unmetRequirements) };
+  return { fields, issues, unmetRequirements, status: recordStatus(fields, issues, unmetRequirements) };
 }
 
 /** Incomplete beats needs_review: a missing required value is the first thing to fix. */
-export function recordStatus(fields: Record<FieldName, FieldResult>, unmetRequirements: readonly Requirement[]): RecordStatus {
+export function recordStatus(
+  fields: Record<FieldName, FieldResult>,
+  recordIssues: readonly Issue[],
+  unmetRequirements: readonly Requirement[],
+): RecordStatus {
   if (unmetRequirements.length > 0) return "incomplete";
-  const anyIssue = Object.values(fields).some((f) => f.status !== "missing" && f.issues.length > 0);
+  const anyIssue = recordIssues.length > 0 || Object.values(fields).some((f) => f.issues.length > 0 && f.status !== "missing");
   return anyIssue ? "needs_review" : "ready";
 }

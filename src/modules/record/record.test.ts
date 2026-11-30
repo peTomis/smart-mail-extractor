@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { ExtractionOutputSchema, type ExtractionOutput } from "@/modules/extraction/extraction.schema";
 import { applyCorrections, buildRecord, correctionValueSchema, type Correction, type StoredExtraction } from "./record";
 
-const sentAt = "2026-03-14T09:12:00+01:00";
+const ctx = {
+  sentAt: "2026-03-14T09:12:00+01:00",
+  sourceText: "Customer account: ACC-58307\nInvoice: INV-2026-0941\nIBAN: DE89370400440532013001",
+};
 const missing = { value: null, source_quote: null, missing_reason: "not mentioned", alternatives: [] };
 
 function output(): ExtractionOutput {
@@ -74,23 +77,23 @@ describe("applyCorrections", () => {
 
 describe("buildRecord", () => {
   it("is failed when the extraction has no output", () => {
-    expect(buildRecord(extraction(null), [], sentAt)).toMatchObject({ status: "failed", output: null, validation: null });
+    expect(buildRecord(extraction(null), [], ctx)).toMatchObject({ status: "failed", output: null, validation: null });
   });
 
   it("revalidates after a correction: fixing the IBAN makes the record ready", () => {
-    expect(buildRecord(extraction(output()), [], sentAt).status).toBe("needs_review");
-    const fixed = buildRecord(extraction(output()), [correction("iban", "DE89370400440532013000")], sentAt);
+    expect(buildRecord(extraction(output()), [], ctx).status).toBe("needs_review");
+    const fixed = buildRecord(extraction(output()), [correction("iban", "DE89370400440532013000")], ctx);
     expect(fixed.validation?.fields.iban.status).toBe("valid");
     expect(fixed.status).toBe("ready");
   });
 
   it("does not ask an operator value for a source quote", () => {
-    const record = buildRecord(extraction(output()), [correction("customer_name", "Velskamp Research")], sentAt);
+    const record = buildRecord(extraction(output()), [correction("customer_name", "Velskamp Research")], ctx);
     expect(record.validation?.fields.customer_name.issues).toEqual([]);
   });
 
   it("still applies format checks to operator values", () => {
-    const record = buildRecord(extraction(output()), [correction("iban", "not an iban")], sentAt);
+    const record = buildRecord(extraction(output()), [correction("iban", "not an iban")], ctx);
     expect(record.validation?.fields.iban.status).toBe("invalid");
   });
 });

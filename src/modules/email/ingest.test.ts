@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { EmailListSchema, type Email } from "./email.schema";
-import { ingest } from "./ingest";
+import { groundingText, ingest } from "./ingest";
 
 const emails = EmailListSchema.parse(JSON.parse(readFileSync("data/generated/incoming-email.json", "utf8")));
 const ingested = emails.map(ingest);
@@ -67,5 +67,14 @@ describe("ingest on the dataset", () => {
 
   it("keeps HTML table columns readable (gen-025)", () => {
     expect(byId("gen-025").text).toContain("Funding code | Dropdown | Yes");
+  });
+});
+
+describe("groundingText", () => {
+  it("contains the subject, the sender and the body, as shown to the model", () => {
+    const text = groundingText(ingest({ ...base, subject: "Invoice INV-2026-0042", body: "Please reissue it." }));
+    expect(text).toContain("Subject: Invoice INV-2026-0042");
+    expect(text).toContain("From: A <a@example.com>");
+    expect(text).toContain("Please reissue it.");
   });
 });

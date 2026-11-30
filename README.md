@@ -381,6 +381,12 @@ Validation (`src/modules/validation/`) runs without any LLM. Every problem it fi
 is an **error** (the value is wrong) or a **warning** (the value needs a human look
 but is not necessarily wrong), with a message written for the operator.
 
+**Grounding.** Every source quote, including those of alternatives, must appear in
+the email (subject, sender or body, as shown to the model); whitespace differences
+are ignored, nothing else is. A quote that cannot be found is an error: the value
+may be invented. A genuine quote does not prove the value is the right one, though
+(see Known limitations).
+
 Dates and amounts are not only checked for format: they are **read again from the
 source quote by code** and must match it. If the model returns `2026-02-26` but the
 quote says "24/02/2026", that is an error. Relative dates ("yesterday", "last
@@ -395,7 +401,7 @@ Each field gets a status:
 |---|---|
 | `missing` | no value (with the model's reason) |
 | `invalid` | at least one error |
-| `contradictory` | the email contains conflicting values for the field; the operator decides |
+| `contradictory` | the email contains conflicting values for the field, with or without one marked as current; the operator decides. A conflict without a current value does not satisfy a required field |
 | `valid` | no error and no conflict |
 
 Each record gets a status:
@@ -576,6 +582,18 @@ _TBD._
   message, which is the safe default (nothing is hidden from extraction).
   Signatures are not removed. Forwarded content is kept in the latest message on
   purpose: it is material the sender is sharing.
+- **Grounding proves a value comes from the email, not that it is the right
+  value.** "My colleague has ACC-12345, mine is ACC-67890" contains both IDs: if the
+  model picks the colleague's, the quote is genuine and every check passes. The
+  prompt asks for the values of the sender's own request; picking the wrong entity
+  remains a comprehension error that only operator review can catch. In production
+  it would surface as corrections on that field.
+- **Prompt injection is mitigated, not prevented.** The prompt tells the model the
+  email is data, and the email is wrapped in tags whose name is derived from a hash
+  of its content, so a sender cannot close them by writing `</email>`. Text that
+  tries to steer the model can still influence it. The impact is limited by design:
+  the model has no tools and triggers no action, so the worst outcome is a wrong
+  extraction, which then goes through validation and operator review.
 - **VAT numbers are checked for format only.** Verifying that a VAT number is
   actually registered requires the EU VIES online service: an external call that
   would break the reproducible, offline demo.

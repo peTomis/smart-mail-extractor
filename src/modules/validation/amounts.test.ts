@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { findAmounts, parseNumber, validateAmount } from "./amounts";
 
-const codes = (amount: number, currency: string, quote: string | null) =>
+const codes = (amount: number, currency: string | null, quote: string | null) =>
   validateAmount({ amount, currency }, quote).map((i) => i.code);
 
 describe("parseNumber", () => {
@@ -45,6 +45,10 @@ describe("validateAmount", () => {
 
   it("rejects a currency different from the one in the quote", () => {
     expect(codes(350, "EUR", "starts at $350")).toEqual(["amount_currency_mismatch"]);
+  });
+
+  it("warns when no currency is written, instead of assuming euro", () => {
+    expect(codes(49, null, "We were charged 49")).toEqual(["amount_currency_missing"]);
   });
 
   it("rejects zero or negative amounts", () => {

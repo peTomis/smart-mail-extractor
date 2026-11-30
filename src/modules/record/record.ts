@@ -8,6 +8,7 @@ import {
   recordStatus,
   validateExtraction,
   type RecordStatus as ValidationStatus,
+  type ValidationContext,
   type ValidationResult,
 } from "@/modules/validation/validate-extraction";
 import { z } from "zod";
@@ -105,19 +106,19 @@ const MODEL_ONLY_ISSUES = new Set(["quote_missing", "missing_without_reason"]);
 export function buildRecord(
   extraction: StoredExtraction,
   corrections: readonly Correction[],
-  sentAt: string,
+  ctx: ValidationContext,
 ): BuiltRecord {
   if (extraction.output === null) {
     return { extraction, output: null, origins: {}, validation: null, status: "failed" };
   }
   const { output, origins } = applyCorrections(extraction.output, corrections);
-  const validation = validateExtraction(output, { sentAt });
+  const validation = validateExtraction(output, ctx);
 
   for (const [name, field] of Object.entries(validation.fields) as [FieldName, ValidationResult["fields"][FieldName]][]) {
     if (origins[name] === "operator") field.issues = field.issues.filter((i) => !MODEL_ONLY_ISSUES.has(i.code));
   }
   // Recompute the record status after dropping those warnings.
-  validation.status = recordStatus(validation.fields, validation.unmetRequirements);
+  validation.status = recordStatus(validation.fields, validation.issues, validation.unmetRequirements);
 
   return { extraction, output, origins, validation, status: validation.status };
 }

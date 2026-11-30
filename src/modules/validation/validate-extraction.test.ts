@@ -2,7 +2,18 @@ import { describe, expect, it } from "vitest";
 import { ExtractionOutputSchema, type ExtractionOutput, type Intent } from "@/modules/extraction/extraction.schema";
 import { validateExtraction } from "./validate-extraction";
 
-const sentAt = "2026-03-14T09:12:00+01:00";
+/** The email every quote below comes from. */
+const sourceText = [
+  "Hello, it was definitely the 26th of February, not the 24th.",
+  "Both transactions were for 89,00 EUR. Please refund invoice INV-2026-0318.",
+  "Account ACC-73018. IBAN: DE89370400440532013001.",
+  "Please update the bank account. Change where you send invoices to amministrazione@example.",
+  "I believe the payment was made on either 12 November or 13 November.",
+  "We were charged 49 last week.",
+  "Laura",
+  "> one successful payment on 24/02/2026",
+].join("\n");
+const ctx = { sentAt: "2026-03-14T09:12:00+01:00", sourceText };
 
 type Fields = ExtractionOutput["fields"];
 const missing = { value: null, source_quote: null, missing_reason: "not mentioned", alternatives: [] };
@@ -14,10 +25,10 @@ const present = <T>(value: T, source_quote: string, alternatives: { value: T; so
 });
 
 /** An output where every field is missing, with the given intent and fields filled in. */
-function output(primary: Intent, filled: Partial<Fields> = {}): ExtractionOutput {
+function output(primary: Intent, filled: Partial<Fields> = {}, secondary: Intent[] = []): ExtractionOutput {
   const empty = Object.fromEntries(Object.keys(ExtractionOutputSchema.shape.fields.shape).map((n) => [n, missing]));
   return {
-    intent: { primary, secondary: [], rationale: "test" },
+    intent: { primary, secondary, rationale: "test" },
     summary: "test",
     fields: { ...(empty as unknown as Fields), account_ids: { values: [], missing_reason: "not mentioned" }, ...filled },
   };
@@ -29,7 +40,7 @@ describe("validateExtraction", () => {
   it("is ready when required fields are present and every check passes", () => {
     const result = validateExtraction(
       output("refund_request", { ...account, refund_amount: present({ amount: 89, currency: "EUR" }, "89,00 EUR") }),
-      { sentAt },
+      ctx,
     );
     expect(result.status).toBe("ready");
     expect(result.fields.refund_amount.status).toBe("valid");
@@ -37,15 +48,15 @@ describe("validateExtraction", () => {
   });
 
   it("is incomplete when a required field is missing, and names the requirement", () => {
-    const result = validateExtraction(output("refund_request", account), { sentAt });
+    const result = validateExtraction(output("refund_request", account), ctx);
     expect(result.status).toBe("incomplete");
     expect(result.unmetRequirements).toEqual([{ anyOf: ["invoice_number", "refund_amount"] }]);
   });
 
   it("does not count an invalid value as satisfying a requirement", () => {
     const result = validateExtraction(
-      output("cancellation", { account_ids: { values: [{ value: "73018", source_quote: "account 73018" }], missing_reason: null } }),
-      { sentAt },
+      output("cancellation", { account_ids: { values: [{ value: "73018", source_quote: "ACC-73018" }], missing_reason: null } }),
+      ctx,
     );
     expect(result.fields.account_ids.status).toBe("invalid");
     expect(result.status).toBe("incomplete");
@@ -56,26 +67,81 @@ describe("validateExtraction", () => {
       output("refund_request", {
         ...account,
         invoice_number: present("INV-2026-0318", "refund invoice INV-2026-0318"),
-        charge_date: present("2026-02-26", "It was definitely the 26th of February", [
+        charge_date: present("2026-02-26", "it was definitely the 26th of February", [
           { value: "2026-02-24", source_quote: "one successful payment on 24/02/2026" },
         ]),
       }),
-      { sentAt },
+      ctx,
     );
     expect(result.fields.charge_date.status).toBe("contradictory");
     expect(result.status).toBe("needs_review");
+  });
+
+  it("keeps a conflict without a chosen value as contradictory, and does not let it satisfy a requirement", () => {
+    const result = validateExtraction(
+      output("refund_request", {
+        invoice_number: present("INV-2026-0318", "refund invoice INV-2026-0318"),
+        charge_date: {
+          value: null,
+          source_quote: null,
+          missing_reason: "the sender is unsure between two dates",
+          alternatives: [
+            { value: "2025-11-12", source_quote: "either 12 November" },
+            { value: "2025-11-13", source_quote: "13 November" },
+          ],
+        },
+      }),
+      ctx,
+    );
+    expect(result.fields.charge_date.status).toBe("contradictory");
+  });
+
+  it("marks a value whose quote is not in the email as invalid: it may be invented", () => {
+    const result = validateExtraction(
+      output("refund_request", { ...account, invoice_number: present("INV-2026-0999", "Invoice INV-2026-0999") }),
+      ctx,
+    );
+    expect(result.fields.invoice_number).toMatchObject({ status: "invalid", issues: [{ code: "quote_not_in_email" }] });
+    expect(result.status).toBe("incomplete");
+  });
+
+  it("tolerates whitespace differences in quotes, but not other changes", () => {
+    const ok = validateExtraction(output("refund_request", { ...account, refund_amount: present({ amount: 89, currency: "EUR" }, "Both  transactions\nwere for 89,00 EUR") }), ctx);
+    expect(ok.fields.refund_amount.status).toBe("valid");
+    const changed = validateExtraction(output("refund_request", { ...account, refund_amount: present({ amount: 89, currency: "EUR" }, "both transactions were for 89,00 EUR") }), ctx);
+    expect(changed.fields.refund_amount.status).toBe("invalid");
+  });
+
+  it("checks the quotes of alternatives too", () => {
+    const result = validateExtraction(
+      output("refund_request", {
+        ...account,
+        invoice_number: present("INV-2026-0318", "refund invoice INV-2026-0318", [{ value: "INV-2026-0319", source_quote: "invoice INV-2026-0319" }]),
+      }),
+      ctx,
+    );
+    expect(result.fields.invoice_number.status).toBe("invalid");
   });
 
   it("marks an IBAN with a wrong checksum as invalid", () => {
     const result = validateExtraction(
       output("refund_request", {
         ...account,
-        invoice_number: present("INV-2026-0941", "Invoice: INV-2026-0941"),
+        invoice_number: present("INV-2026-0318", "refund invoice INV-2026-0318"),
         iban: present("DE89370400440532013001", "IBAN: DE89370400440532013001"),
       }),
-      { sentAt },
+      ctx,
     );
     expect(result.fields.iban).toMatchObject({ status: "invalid", issues: [{ code: "iban_checksum" }] });
+    expect(result.status).toBe("needs_review");
+  });
+
+  it("warns, and does not assume euro, when an amount has no currency", () => {
+    const result = validateExtraction(
+      output("billing_issue", { ...account, amount: present({ amount: 49, currency: null }, "We were charged 49 last week.") }),
+      ctx,
+    );
+    expect(result.fields.amount.issues.map((i) => i.code)).toEqual(["amount_currency_missing"]);
     expect(result.status).toBe("needs_review");
   });
 
@@ -83,10 +149,10 @@ describe("validateExtraction", () => {
     const result = validateExtraction(
       output("account_update", {
         ...account,
-        update_type: present("bank_account", "update the bank account"),
-        new_value: present("see attached", "see attached"),
+        update_type: present("bank_account", "Please update the bank account."),
+        new_value: present("see below", "Please update the bank account."),
       }),
-      { sentAt },
+      ctx,
     );
     expect(result.unmetRequirements).toEqual([{ anyOf: ["iban"] }]);
   });
@@ -95,13 +161,19 @@ describe("validateExtraction", () => {
     const result = validateExtraction(
       output("account_update", {
         ...account,
-        update_type: present("billing_email", "change where you send invoices"),
+        update_type: present("billing_email", "Change where you send invoices"),
         new_value: present("amministrazione@example", "to amministrazione@example"),
       }),
-      { sentAt },
+      ctx,
     );
     expect(result.fields.new_value.status).toBe("invalid");
     expect(result.status).toBe("incomplete");
+  });
+
+  it("warns when the primary intent is repeated among the secondary ones", () => {
+    const result = validateExtraction(output("how_to_question", {}, ["how_to_question", "feature_request"]), ctx);
+    expect(result.issues.map((i) => i.code)).toEqual(["intent_repeated"]);
+    expect(result.status).toBe("needs_review");
   });
 
   it("warns when a value has no source quote, or a missing value has no reason", () => {
@@ -110,7 +182,7 @@ describe("validateExtraction", () => {
         customer_name: { value: "Laura", source_quote: null, missing_reason: null, alternatives: [] },
         company_name: { value: null, source_quote: null, missing_reason: null, alternatives: [] },
       }),
-      { sentAt },
+      ctx,
     );
     expect(result.fields.customer_name.issues.map((i) => i.code)).toEqual(["quote_missing"]);
     expect(result.fields.company_name.issues.map((i) => i.code)).toEqual(["missing_without_reason"]);

@@ -43,3 +43,13 @@ export function ingest(email: Email): IngestedEmail {
 
   return { email, text, latestMessage, quotedHistory, issues };
 }
+
+/**
+ * The text source quotes are checked against: everything the model is shown
+ * about the email (subject, sender and body), so that a quote taken from the
+ * subject line is not mistaken for an invented one.
+ */
+export function groundingText(ingested: IngestedEmail): string {
+  const { email, text } = ingested;
+  return [`Subject: ${email.subject}`, `From: ${email.from_name} <${email.from_email}>`, text].join("\n");
+}
