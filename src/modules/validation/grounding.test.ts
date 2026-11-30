@@ -70,3 +70,20 @@ describe("countInQuoteIssues", () => {
     expect(countInQuoteIssues(150, "We need 150 seats.")).toEqual([]);
   });
 });
+
+describe("valueInQuoteIssues matches whole words only", () => {
+  const codes = (value: string, quote: string) => valueInQuoteIssues(value, quote).map((i) => i.code);
+
+  it("rejects a value found only inside another word", () => {
+    expect(codes("Pro", "approved refund of 237,50 EUR")).toEqual(["value_not_in_quote"]);
+    expect(codes("Pro", "I have a problem with the Business plan")).toEqual(["value_not_in_quote"]);
+    expect(codes("Ref", "approved refund of 237,50 EUR")).toEqual(["value_not_in_quote"]);
+    expect(codes("ACC-5830", "Customer account: ACC-58307")).toEqual(["value_not_in_quote"]);
+  });
+
+  it("still ignores case, spaces and punctuation across words", () => {
+    expect(codes("Pro", "move us to the pro plan")).toEqual([]);
+    expect(codes("Velmora Digital S.r.l.", "changed to Velmora Digital S.r.l. last month")).toEqual([]);
+    expect(codes("IT60X0542811101000000123456", "IBAN: IT60 X054 2811 1010 0000 0123 456")).toEqual([]);
+  });
+});

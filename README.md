@@ -517,15 +517,15 @@ may be invented. So is a value with no quote at all: it cannot be traced to the
 email, so it never satisfies a required field. (Values set by the operator have no
 quote by design and skip this check.)
 
-**Copied values must appear in their own quote**, ignoring case, spaces and
-punctuation, so a genuine quote cannot carry a different value ("Invoice:
+**Copied values must appear in their own quote**, as whole words (ignoring case,
+spaces and punctuation), so a genuine quote cannot carry a different value ("Invoice:
 INV-2026-0941" with value INV-2026-0942, or "My name is Alice." with value
 "Invented Person"). Which fields this applies to is a policy, because some values
 legitimately differ from the text:
 
 | Fields | Policy |
 |---|---|
-| Account IDs, invoice numbers, IBANs, VAT numbers, company name, error message, plans | **Copied**: the value must be in its quote. A shorter value is fine ("Sophie" from "Sophie Delvane") |
+| Account IDs, invoice numbers, IBANs, VAT numbers, company name, error message, plans | **Copied**: the value must be in its quote as whole words. A shorter value is fine ("Sophie" from "Sophie Delvane"), part of a word is not ("Pro" inside "approved") |
 | Customer name | **Copied**, but it may also come from the sender's name in the headers: the model often completes a first name in the signature ("Rosa") with the full name of the sender. Both are in the email |
 | New value of an account update | **Copied** when it is an email address or company details; for a payment method or preferences it describes the change in the model's words, so it is not checked |
 | Dates and amounts | **Re-read** from the quote by code (below) |
@@ -809,7 +809,7 @@ ones Replay mode uses. Database tests use an in-memory SQLite database.
 
 ### What is tested
 
-The suite has about 380 tests, grouped by layer. Validation has the most because
+The suite has about 385 tests, grouped by layer. Validation has the most because
 the reliability guarantees live there, and it is tested without any LLM.
 
 | Layer | What the tests check |

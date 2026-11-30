@@ -32,19 +32,38 @@ export function quoteIssues(quote: string | null, sourceText: string): Issue[] {
 const compact = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 /**
+ * Whether `value` matches whole words of `text`: its letters and digits must equal a
+ * run of consecutive words, ignoring case, spaces and punctuation. "IT60 X054 2811"
+ * matches IT60X0542811 and "Sophie Delvane" matches Sophie, but "approved" does not
+ * match Pro: a value never matches part of a word.
+ */
+function inWholeWords(value: string, text: string): boolean {
+  const target = compact(value);
+  if (target === "") return true;
+  const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  for (let start = 0; start < words.length; start++) {
+    let joined = "";
+    for (let end = start; end < words.length && joined.length < target.length; end++) {
+      joined += words[end];
+      if (joined === target) return true;
+    }
+  }
+  return false;
+}
+
+/**
  * For values copied from the email (identifiers, names, plans, error messages, new
- * details) the value must also appear inside its own quote. Without this, a genuine
- * quote could carry a different value ("Invoice: INV-2026-0941" with value
- * INV-2026-0942, or "My name is Alice." with value "Invented Person") and pass.
+ * details) the value must also appear inside its own quote, as whole words. Without
+ * this, a genuine quote could carry a different value ("Invoice: INV-2026-0941" with
+ * value INV-2026-0942, or "My name is Alice." with value "Invented Person") and pass.
  * Case, spaces and punctuation are ignored, since the model may normalise them; a
  * shorter value is fine ("Sophie" from "Sophie Delvane").
- * Dates and amounts are covered differently: they are read again from the quote.
- * Interpreted values (billing frequency, update type, counts) are not checked this
- * way, because the value legitimately differs from the text ("annual" → yearly).
+ * Dates and amounts are covered differently: they are read again from the quote;
+ * counts and billing frequencies have their own checks below.
  */
 export function valueInQuoteIssues(value: string, quote: string | null): Issue[] {
   if (!quote) return [];
-  return compact(quote).includes(compact(value))
+  return inWholeWords(value, quote)
     ? []
     : [error("value_not_in_quote", `"${value}" does not appear in its quoted text "${quote}": the value may have been changed.`)];
 }
