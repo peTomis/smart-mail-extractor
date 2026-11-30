@@ -67,18 +67,15 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
 - **Editing**: each field and the intent have an **Edit** button that switches the
   row to a form. The operator can type a value, pick one of the conflicting values
   found in the email, or mark the value as not in the email; Cancel leaves it as it
-  was, and **Restore the model's value** undoes earlier edits. A change is saved next to the model's answer, never over it, goes through
-  the same checks as a model value, and the status updates at once, in the inbox
-  too. Edited fields carry an **Edited** badge and show the model's original value.
-- **Draft reply**: under the summary, a reply generated from the record. It states
-  only values that passed the checks with no warning, asks for the required data
-  that is missing and asks to confirm values that are invalid, in unresolved
-  conflict or ambiguous dates; it follows
-  the corrections. Like a field, it can be **edited**: the operator's version is
-  saved (with an **Edited** badge), never overwritten, and can be put back to the
-  generated draft. If a later correction changes the generated draft, the operator's
-  text stays and a notice offers the new version. Copy puts it on the clipboard;
-  nothing is sent. Emails that need no reply (`no_action`) get none.
+  was, and **Restore the model's value** undoes earlier edits. A change is saved
+  next to the model's answer, never over it, goes through the same checks as a
+  model value, and the status updates at once, in the inbox too. Edited fields carry an **Edited** badge and show the model's original value.
+- **Draft reply**: under the summary, a reply generated from the record (see
+  [how it is built](#why-this-structure)); it follows the corrections. Like a field,
+  it can be **edited**: the operator's version is kept with an **Edited** badge and
+  can be put back to the generated draft; if a later correction changes the
+  generated draft, a notice offers the new version. Copy puts it on the clipboard;
+  nothing is sent.
 - **Extract again** creates a new extraction (in LLM mode, a paid API call); edits
   stay with the previous one.
 
@@ -98,7 +95,8 @@ from the inbox with the search box (e.g. type `STOP CHARGING`).
 | 5 | gen-296 "Request for payment certificate for public funding" | An IBAN with the wrong length for its country (planted on purpose): `invalid`, listed under "Needs attention", never stated in the reply |
 | 6 | gen-061 "Unexpected renewal after trial" | The sender address is invalid (a space in it): flagged at ingestion, kept as received. The charge date the model gave cannot be read back from its quote ("this morning I received an invoice"), so it is flagged for a manual check instead of trusted |
 | 7 | gen-010 "Collaboration opportunity" | An unsolicited offer: intent `no_action`, no draft reply |
-| 8 | Back to gen-005 | **Operator correction.** Click "Edit" on the account ID and enter `ACC-12345`: the field gets an "Edited" badge with the model's value below it, the record becomes `Checks passed` and the draft reply stops asking for the ID. "Restore the model's value" undoes it. Edit the draft reply too: your text is kept, and if a later correction changes the generated draft, a notice offers the new version |
+| 8 | gen-049 "Request for deletion of my personal data" | **A known limit.** `Checks passed`, yet the company name is wrong: Trenvora Solutions is the sender's *former* employer, and the email is written in a personal capacity. The quote is genuine, so no check can object. This is why the status says "checks passed" and not "ready", and why every value shows its quote to the operator |
+| 9 | Back to gen-005 | **Operator correction.** Click "Edit" on the account ID and enter `ACC-12345`: the field gets an "Edited" badge with the model's value below it, the record becomes `Checks passed` and the draft reply stops asking for the ID. "Restore the model's value" undoes it. Edit the draft reply too: your text is kept, and if a later correction changes the generated draft, a notice offers the new version |
 
 Failed extractions do not appear in the demo, because every recorded answer is
 usable. How each kind of failure is handled is shown by the tests (see
@@ -198,8 +196,9 @@ Summary:
 
 ### App framework: Next.js
 
-One project and one command for both UI and server-side logic (API routes call the
-LLM and the database). No separate backend to set up, deploy or explain.
+One project and one command for both UI and server-side logic (Server Actions and
+server components call the LLM and the database). No separate backend to set up,
+deploy or explain.
 
 ### Persistence: SQLite (`better-sqlite3`)
 
@@ -285,11 +284,9 @@ server-side logic (validation, extraction, persistence), which is where the
 reliability guarantees live, so no DOM or React tooling is needed. The `@/` path
 alias is mapped in `vitest.config.mts` as in `tsconfig.json`.
 
-Jest was the first choice, for familiarity, and was dropped: even its latest
-versions depend on vulnerable versions of `glob` and `minimatch` (moderate
-severity, reported by `npm audit`). Forcing fixed versions with npm `overrides` left
-an inconsistent dependency tree, and the fix suggested by `npm audit` is a
-downgrade. Vitest installs with no vulnerabilities and no deprecation warnings.
+Jest was the first choice, for familiarity, and was dropped: its latest versions
+depend on versions of `glob` and `minimatch` that `npm audit` reports as
+vulnerable, with no clean fix. Vitest installs with no vulnerabilities.
 
 ## Sample data
 
@@ -322,8 +319,6 @@ emails on first start.
   are flagged, never converted.
 - **Single operator, no authentication.** Users, roles and permissions are out of
   scope.
-- **All sample data is fictional**: names, companies, addresses, IBANs and invoice
-  numbers are invented.
 
 ## Intents
 
@@ -450,10 +445,10 @@ structured.
 
 | Field | Type | Deterministic check |
 |---|---|---|
-| `customer_name` | text | — |
-| `company_name` | text | — |
-| `account_ids` | list of `ACC-#####` | format. A list because agencies write about several accounts in one email |
-| `deadline` | date | valid date. Deadlines appear across all intents ("before 25/03", "by 17 April") |
+| `customer_name` | text | in its quote, or the sender's name |
+| `company_name` | text | in its quote |
+| `account_ids` | list of `ACC-#####` | format, in its quote. A list because agencies write about several accounts in one email |
+| `deadline` | date | valid date, re-read from its quote. Deadlines appear across all intents ("before 25/03", "by 17 April") |
 | `summary` | one line of text | none: it is **generated, not extracted** (see below) |
 
 **Why `summary` exists, and why it is treated differently.** The operator works
@@ -474,24 +469,25 @@ carries no data that is not also available as an extracted field.
 | `subscription_change` | `current_plan`, `requested_plan`, `billing_frequency`, `seats`, `effective_date` |
 | `cancellation` | `effective_date` |
 | `account_update` | `update_type`, `new_value`, `iban`, `vat_number` |
-| `technical_issue` | `error_message` (copied verbatim), `occurred_at` |
+| `technical_issue` | `error_message` (copied verbatim, in its quote), `occurred_at` |
 | `sales_inquiry` | `team_size`, `plan_of_interest` |
 | all other intents | common fields only |
 
-Field formats and checks:
+Field formats and checks ("in its quote": the value must appear in its source
+quote, see [Validation results](#validation-results)):
 
 | Field | Format | Deterministic check |
 |---|---|---|
-| `invoice_number` | `INV-YYYY-NNNN` | format |
+| `invoice_number` | `INV-YYYY-NNNN` | format, in its quote |
 | `amount`, `refund_amount` | `{ amount, currency }` | amount > 0; currency is the ISO code of the currency written in the email, `null` if none is written (never assumed); anything but EUR is flagged, never converted |
 | `charge_date`, `effective_date`, `occurred_at` | date | valid date; relative dates ("yesterday") are resolved by code from `received_at`, not by the model. A day and month without a year take the year of the sending date; dates that cannot be resolved to one day ("last month", "the 15th") stay `null` |
-| `current_plan`, `requested_plan`, `plan_of_interest` | `Starter` \| `Pro` \| `Business` | closed list |
+| `current_plan`, `requested_plan`, `plan_of_interest` | `Starter` \| `Pro` \| `Business` | closed list, in its quote |
 | `billing_frequency` | `monthly` \| `yearly` | closed list |
 | `seats`, `team_size` | integer | > 0 |
-| `iban` | IBAN | length for the country and mod-97 checksum |
-| `vat_number` | EU VAT number | country prefix and number structure (format only, see Known limitations) |
+| `iban` | IBAN | length for the country and mod-97 checksum, in its quote |
+| `vat_number` | EU VAT number | country prefix and number structure (format only, see Known limitations), in its quote |
 | `update_type` | `company_details` \| `billing_email` \| `payment_method` \| `bank_account` \| `vat_number` \| `user_email` \| `communication_preferences` \| `other` | closed list |
-| `new_value` | text | email format when `update_type` is `billing_email` or `user_email`. A new IBAN or VAT number goes in `iban` / `vat_number`, not here, so every value has one place |
+| `new_value` | text | email format when `update_type` is `billing_email` or `user_email`; in its quote for email addresses and company details. A new IBAN or VAT number goes in `iban` / `vat_number`, not here, so every value has one place |
 
 ### Required fields
 
@@ -573,11 +569,13 @@ Each record gets a status:
 
 `ready` means "no check failed", not "certainly correct": comprehension errors (a
 wrong intent, a value attributed to the wrong person) are invisible to these
-checks and are left to operator review. For this reason the UI says **Checks passed**
-rather than "Ready": it must not suggest that an operator has already reviewed the
-record. Required fields are checked for the
-**primary** intent only; secondary intents are shown to the operator but add no
-requirements.
+checks and are left to operator review. For this reason the UI says **Checks
+passed** rather than "Ready": it must not suggest that an operator has already
+reviewed the record.
+
+Required fields are checked for the **primary** intent only: the fields of a
+secondary intent are validated, and a missing one gets a warning, but it adds no
+requirement.
 
 **How the fields were chosen.** They follow what the 200 generated emails actually
 contain: account IDs (91 emails), dates in several formats including relative ones
@@ -585,8 +583,9 @@ contain: account IDs (91 emails), dates in several formats including relative on
 one account in the same email (5). IBANs and VAT numbers never appear, most likely
 because the generation prompt forbade real-looking values; they are kept because
 they are realistic in this domain (refunds to a bank account when the card is
-closed, reverse-charge VAT for EU businesses). Test cases containing them will use
-fictional values generated by a script, with known valid and invalid checksums.
+closed, reverse-charge VAT for EU businesses), and a third round of 100 emails
+added them, with fictional values filled in by a script (see
+[Sample data](#sample-data)).
 
 ## Development approach
 
@@ -725,17 +724,20 @@ when missing; tests use an in-memory database.
   panel knows what an extracted field is), templates define page layouts. Pages
   stay in `app/`, because that is where Next.js routing lives.
 - **No catch-all `utils` module.** Helpers live in the module that owns them.
-- **The draft reply uses templates, not an LLM** (`modules/reply`). A fixed opening
-  per intent, then requests for missing required data and confirmations of invalid
-  or uncertain values, then a fixed closing. It states a value only if the value
-  passed every check with no warning, so it never states something the checks
-  rejected or doubted: a date whose day and month could be swapped is asked about
-  ("did you mean 3 April 2026 or 4 March 2026?"), and a date that could not be read
-  back from its quote is left out for the operator. A value that passes every check
-  can still be wrong (taken from the wrong person, see Known limitations) and would
-  then be stated; that is why the reply is a draft for the operator. The same record
-  always gives the same text, which makes it testable and free in Replay mode. The
-  cost is a plainer tone.
+- **The draft reply uses templates, not an LLM** (`modules/reply`): a fixed opening
+  per intent, then what to ask, then a fixed closing.
+  - It **states** a value only if the value passed every check with no warning.
+  - It **asks for** missing required data, and **asks to confirm** invalid values,
+    unresolved conflicts and ambiguous dates ("did you mean 3 April 2026 or 4 March
+    2026?").
+  - It **leaves out** other uncertain values (e.g. a date that could not be read back
+    from its quote) and the model's own errors (an invented quote is not the
+    customer's to confirm): the operator handles them.
+
+  A value that passes every check can still be wrong (taken from the wrong person)
+  and would then be stated: that is why the reply is a draft for the operator. The
+  same record always gives the same text, so it is testable and free in Replay
+  mode; the cost is a plainer tone.
 - **Server Actions are passed to components as props.** The page imports its
   actions and hands them to the forms, so components never import from `app/`. Each
   action checks its input (`modules/record/correction-input.ts`, a pure tested
@@ -767,45 +769,21 @@ Alternatives considered:
 
 ## Architectural decisions
 
-The main decisions, each explained in full in the section linked.
+The main decisions, each explained in the section linked.
 
-- **Model output is never trusted.** Every value carries an exact quote from the
-  email; code checks that the quote is in the email, re-reads dates and amounts
-  from it, and checks formats (IBAN and VAT checksums). The validation module never
-  imports extraction or LLM code, so it is tested without a model.
-  [Validation results](#validation-results), [Dependency rules](#dependency-rules).
-- **Missing stays missing.** A value the email does not give is `null` with the
-  model's reason; a value that cannot be parsed is dropped with a reason, never
-  guessed. Conflicting values are kept as alternatives and the operator decides.
-  [Extracted fields](#extracted-fields).
-- **The model's answer and the app's extraction have different shapes**, joined by
-  one pure function (`fromModelOutput`). The API's limit on schema size forced a
-  single flat list as the answer, but the app keeps the explicit
-  `{value, source_quote, missing_reason, alternatives}` shape, which is easier to
-  validate, store and show. Keeping the conversion in `modules/extraction` means
-  validation stays unaware of how the model is asked.
-  [Extracted fields](#extracted-fields).
-- **Record & Replay for the demo and the tests.** The model's raw answers to the
-  sample emails are recorded once, keyed by a fingerprint of the request, and
-  replayed through the same parsing and validation as a live call. A prompt or
-  schema change invalidates the recordings instead of replaying stale answers.
-  [Run modes](#run-modes-llm-mode-and-replay-mode).
-- **Nothing is overwritten.** Emails, extractions, corrections and reply edits are
-  append-only; the record the operator sees is computed from the latest extraction
-  plus its corrections. The model's answer always stays next to the operator's
-  changes, which is what makes errors measurable in production.
-  [Data model](#data-model).
-- **The draft reply comes from templates, not an LLM.** It states only values
-  that passed every check with no warning, and asks for missing or doubtful ones; the same record
-  always gives the same text. [Why this structure](#why-this-structure).
-- **Prompt caching, with a configurable duration.** The system prompt is most of
-  the input and the same for every email; caching it halved the cost of recording
-  the sample emails. [LLM: Claude Sonnet 5.5](#llm-claude-sonnet-55).
-- **Domain modules, isolated infrastructure, atomic design.** Code is grouped by
-  concept; database and LLM sit behind small interfaces; components never import
-  from `app/`. [Architecture](#architecture).
-- `AGENTS.md` starts with a block managed by Next.js (`nextjs-agent-rules`):
-  `next dev` re-adds it whenever an AI coding agent is detected. It is kept as is.
+| Decision | Where |
+|---|---|
+| Model output is never trusted: every value carries a quote, and code checks the quote, re-reads dates and amounts, checks formats and checksums. Validation never imports LLM code | [Validation results](#validation-results), [Dependency rules](#dependency-rules) |
+| Missing stays missing (`null` with a reason); conflicts are kept as alternatives for the operator | [Extracted fields](#extracted-fields) |
+| The model answers in a flat list (the API's schema-size limit); one pure function turns it into the app's shape | [Extracted fields](#extracted-fields) |
+| Record & Replay: real answers recorded once, keyed by request fingerprint, replayed through the same validation | [Run modes](#run-modes-llm-mode-and-replay-mode) |
+| Nothing is overwritten: the record is the latest extraction plus the operator's corrections | [Data model](#data-model) |
+| The draft reply comes from templates and states only values with no error and no warning | [Why this structure](#why-this-structure) |
+| Prompt caching with a configurable duration | [LLM: Claude Sonnet 5.5](#llm-claude-sonnet-55) |
+| Domain modules, isolated infrastructure, atomic design for the UI | [Architecture](#architecture) |
+
+`AGENTS.md` starts with a block managed by Next.js (`nextjs-agent-rules`): `next
+dev` re-adds it whenever an AI coding agent is detected. It is kept as is.
 
 ## Tests
 
@@ -822,14 +800,14 @@ ones Replay mode uses. Database tests use an in-memory SQLite database.
 
 ### What is tested
 
-The suite has over 360 tests, grouped by layer. Validation has the most because
+The suite has about 370 tests, grouped by layer. Validation has the most because
 the reliability guarantees live there, and it is tested without any LLM.
 
 | Layer | What the tests check |
 |---|---|
 | Ingestion (`modules/email`) | dataset schema, invalid sender addresses, HTML to text, splitting the latest message from the quoted history (several reply-header formats, forwarded emails) |
 | Extraction (`modules/extraction`) | prompt contents, the output schemas, the conversion of the model's flat list into fields (one current value, conflicts, amounts that do not parse, missing reasons never made up), every kind of unusable answer; and that every sample email has a recording for the current prompt, schema and model |
-| Validation (`modules/validation`) | grounding (quotes in the email, identifiers in their own quote), dates read again from the quote (numeric, written, relative, ambiguous day/month), amounts (European and English separators, currency), IBAN and VAT checksums and formats, required fields per intent, field and record statuses |
+| Validation (`modules/validation`) | grounding (quotes in the email, copied values in their own quote), dates read again from the quote (numeric, written, relative, ambiguous day/month), amounts (European and English separators, currency), IBAN and VAT checksums and formats, required fields per intent, field and record statuses |
 | Records and corrections (`modules/record`) | corrections and reverts applied over the model's values, parsing what the operator types |
 | Draft reply (`modules/reply`) | only values with no error and no warning are stated; missing data is asked for; invalid, conflicting or ambiguous values are asked to be confirmed; the operator's edits are kept |
 | Infrastructure | Anthropic provider (request, caching, errors), request fingerprints, Replay provider, database migrations |
@@ -853,12 +831,15 @@ each one, from extraction to draft reply.
 | A required field skipped without a reason | record `incomplete`, with a warning |
 | Two conflicting values, none marked current | `contradictory`; the reply asks which one is right |
 | Refusal, cut-off answer, empty answer, invalid JSON, a field or intent outside the schema, an API error | record `failed`, with the cause shown; no reply |
+| Two requests in one email (gen-001), both recognised | the secondary request's fields are checked too (an invented one is caught) and the reply acknowledges it |
+| Two requests, the secondary one recognised but its fields missed | no requirement is added; a warning shows the gap |
 | Prompt injection that dictates a value | **not caught**: the value is in the email, so it passes; the operator sees its quote |
 | A wrong but plausible intent | **not caught**; the operator corrects it |
 | The right kind of value for the wrong person | **not caught** (genuine quote) |
+| Two requests, the second one not recognised at all | **not caught**: its fields are simply empty |
 
-The last three rows are the errors no automatic check can catch: the tests
-document them rather than hide them.
+The rows marked **not caught** are the errors no automatic check can catch: the
+tests document them rather than hide them.
 
 ### Evaluation against labelled emails
 
@@ -903,15 +884,15 @@ is not flagged, more invented or missed values than now.
 These are the errors left after validation, taken from the evaluation and the
 simulated errors, with how each one would show up in production. Every operator
 correction is stored with the field, the new value and the time, next to the
-extraction that holds the model's value (the `corrections` table), and every
-edit to a draft reply too (`reply_edits`). That
-history is the main source for detecting errors in production.
+extraction that holds the model's value (`corrections`), and so is every edit to a
+draft reply (`reply_edits`). That history is the main source for detecting errors
+in production.
 
 | Error | Example | Caught automatically? | How it would be detected in production |
 |---|---|---|---|
 | Value from the wrong person or role | gen-049: the company is the sender's former employer | No: the quote is genuine | Correction rate per field; a field with frequent corrections points to a prompt problem |
 | Wrong but plausible intent | Simulated | No | Intent corrections per intent pair (e.g. how often `refund_request` becomes `billing_issue`) |
-| Fields of a second request not extracted | gen-001: the model chose `billing_issue`, so the company-name change was not extracted; gen-251: an IBAN given in a billing complaint | No: a missing value is never invented, so a gap looks legitimate | Corrections that fill in an empty field |
+| Fields of a second request not extracted | gen-001: the model chose `billing_issue`, so the company-name change was not extracted; gen-251: an IBAN given in a billing complaint | Only if the second request is recognised (a warning on its empty fields); otherwise no, since a missing value looks legitimate | Corrections that fill in an empty field |
 | A date taken from the wrong event | gen-286: the invoice issue date taken as the charge date; gen-061: the day the invoice arrived | Usually: flagged as ambiguous or unverifiable | Rate of warnings per field; how often the operator changes a flagged value |
 | A value the email dictates (prompt injection) | Simulated | No: the value is in the email | The quote is always shown; the model has no tools, so nothing happens without the operator |
 | An answer that does not fit the schema, or an API failure | Simulated | Yes: record `failed` | Alert on the rate of failed records and on API errors |
@@ -949,12 +930,11 @@ sign of a problem.
   method, preferences) are the model's reading of the text, so the copy check does
   not apply to them; they are checked against their closed list or as numbers, and
   the operator sees the quote.
-- **The fields of a second request can go unextracted.** The model fills in the
-  fields of the intents it recognises: if it misses one of two requests in an
-  email, the fields of that request are left empty (in the evaluation, a company-name change inside
-  a billing complaint). Since missing values are never invented, the gap looks
-  legitimate; the operator fills it in, and in production it would show up as
-  corrections that fill an empty field (see [Tests](#tests)).
+- **The fields of a second request can go unextracted.** If the model misses one
+  of two requests in an email, that request's fields are simply empty (in the
+  evaluation, a company-name change inside a billing complaint). Since missing
+  values are never invented, the gap looks legitimate; the operator fills it in
+  (see [Errors the system can still make](#errors-the-system-can-still-make)).
 - **Prompt injection is mitigated, not prevented.** The prompt tells the model the
   email is data, and the email is wrapped in tags whose name is derived from a hash
   of its content, so a sender cannot close them by writing `</email>`. Text that
