@@ -10,7 +10,7 @@ import {
   validatePlan,
   validateUpdateType,
 } from "./formats";
-import { quoteIssues } from "./grounding";
+import { identifierIssues, quoteIssues } from "./grounding";
 import { validateIban } from "./iban";
 import { hasErrors, warning, type Issue } from "./issues";
 import { requirementsFor, type Requirement } from "./required-fields";
@@ -60,7 +60,7 @@ function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): 
 
   switch (name) {
     case "invoice_number":
-      return validateInvoiceNumber(value as string);
+      return [...validateInvoiceNumber(value as string), ...identifierIssues(value as string, quote)];
     case "amount":
     case "refund_amount":
       return validateAmount(value as { amount: number; currency: string | null }, quote);
@@ -71,9 +71,9 @@ function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): 
     case "effective_date":
       return validateDate(value as string, quote, { sentAt: ctx.sentAt });
     case "vat_number":
-      return validateVat(value as string);
+      return [...validateVat(value as string), ...identifierIssues(value as string, quote)];
     case "iban":
-      return validateIban(value as string);
+      return [...validateIban(value as string), ...identifierIssues(value as string, quote)];
     case "current_plan":
     case "requested_plan":
     case "plan_of_interest":
@@ -137,6 +137,7 @@ export function validateExtraction(output: ExtractionOutput, ctx: ValidationCont
       const { values, missing_reason } = output.fields.account_ids;
       const issues = values.flatMap((v) => [
         ...validateAccountId(v.value),
+        ...identifierIssues(v.value, v.source_quote),
         ...evidenceIssues(v.value, v.source_quote, null),
         ...quoteIssues(v.source_quote, ctx.sourceText),
       ]);

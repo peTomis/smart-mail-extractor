@@ -481,7 +481,10 @@ but is not necessarily wrong), with a message written for the operator.
 **Grounding.** Every source quote, including those of alternatives, must appear in
 the email (subject, sender or body, as shown to the model); whitespace differences
 are ignored, nothing else is. A quote that cannot be found is an error: the value
-may be invented. A genuine quote does not prove the value is the right one, though
+may be invented. Identifiers (account IDs, invoice numbers, IBANs, VAT numbers) must
+also appear inside their own quote, ignoring case, spaces and punctuation, so a
+genuine quote cannot carry a different value ("Invoice: INV-2026-0941" with value
+INV-2026-0942). A genuine quote does not prove the value is the right one, though
 (see Known limitations).
 
 Dates and amounts are not only checked for format: they are **read again from the

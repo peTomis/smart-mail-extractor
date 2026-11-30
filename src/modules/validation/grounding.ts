@@ -27,3 +27,20 @@ export function quoteIssues(quote: string | null, sourceText: string): Issue[] {
     ? []
     : [error("quote_not_in_email", `The quoted text "${quote}" does not appear in the email: the value may be invented.`)];
 }
+
+/** Letters and digits only, lowercase: "IT60 X054-2811" and "it60x0542811" compare equal. */
+const compact = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+/**
+ * For identifiers (account IDs, invoice numbers, IBANs, VAT numbers) the value must
+ * also appear inside its own quote. Without this, a genuine quote could carry a
+ * different value ("Invoice: INV-2026-0941" with value INV-2026-0942) and pass.
+ * Case, spaces and punctuation are ignored, since the model may normalise them.
+ * Dates and amounts are covered differently: they are read again from the quote.
+ */
+export function identifierIssues(value: string, quote: string | null): Issue[] {
+  if (!quote) return [];
+  return compact(quote).includes(compact(value))
+    ? []
+    : [error("value_not_in_quote", `"${value}" does not appear in its quoted text "${quote}": the value may have been changed.`)];
+}
