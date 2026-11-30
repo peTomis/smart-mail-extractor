@@ -723,7 +723,116 @@ _More to come._
 
 ## Tests
 
-_TBD._
+```bash
+npm test             # the whole suite: no API key, no network, about 2 seconds
+npm run typecheck
+npm run lint
+npm run eval         # measure the recorded answers against the labelled emails
+```
+
+Everything runs offline. Tests that need the model use either a fake provider
+written in the test or the **recordings** in `data/llm-recordings/`, the same
+ones Replay mode uses. Database tests use an in-memory SQLite database.
+
+### What is tested
+
+The suite has about 350 tests, grouped by layer. Validation has the most because
+the reliability guarantees live there, and it is tested without any LLM.
+
+| Layer | What the tests check |
+|---|---|
+| Ingestion (`modules/email`) | dataset schema, invalid sender addresses, HTML to text, splitting the latest message from the quoted history (several reply-header formats, forwarded emails) |
+| Extraction (`modules/extraction`) | prompt contents, the output schemas, the conversion of the model's flat list into fields (one current value, conflicts, amounts that do not parse, missing reasons never made up), every kind of unusable answer; and that every sample email has a recording for the current prompt, schema and model |
+| Validation (`modules/validation`) | grounding (quotes in the email, identifiers in their own quote), dates read again from the quote (numeric, written, relative, ambiguous day/month), amounts (European and English separators, currency), IBAN and VAT checksums and formats, required fields per intent, field and record statuses |
+| Records and corrections (`modules/record`) | corrections and reverts applied over the model's values, parsing what the operator types |
+| Draft reply (`modules/reply`) | only checked values are stated; missing data is asked for; invalid or conflicting values are asked to be confirmed; the operator's edits are kept |
+| Infrastructure | Anthropic provider (request, caching, errors), request fingerprints, Replay provider, database migrations |
+| Workflows and UI | the whole pipeline, corrections refused on a stale page, inbox search, filters and pagination, Server Actions, and three components with logic (field row, draft reply, inbox URL) |
+
+### Simulated model errors
+
+`src/workflows/simulated-errors.test.ts` gives the pipeline answers that are
+wrong on purpose, about real sample emails, and checks what the system does with
+each one, from extraction to draft reply.
+
+| Simulated error | What the system does |
+|---|---|
+| A value whose quote is not in the email | `invalid`; never stated in the reply |
+| An identifier that differs from its genuine quote | `invalid` (`value_not_in_quote`) |
+| An amount or date that does not match its quote | `invalid` |
+| An IBAN copied correctly but with a wrong checksum | `invalid`; the reply asks the customer to confirm it |
+| A made-up value for a required field | record `incomplete`; the reply asks for the value and does not mention the invented one |
+| A required field skipped without a reason | record `incomplete`, with a warning |
+| Two conflicting values, none marked current | `contradictory`; the reply asks which one is right |
+| Refusal, cut-off answer, empty answer, invalid JSON, a field or intent outside the schema, an API error | record `failed`, with the cause shown; no reply |
+| Prompt injection that dictates a value | **not caught**: the value is in the email, so it passes; the operator sees its quote |
+| A wrong but plausible intent | **not caught**; the operator corrects it |
+| The right kind of value for the wrong person | **not caught** (genuine quote) |
+
+The last three rows are the errors no automatic check can catch: the tests
+document them rather than hide them.
+
+### Evaluation against labelled emails
+
+`data/expected/expected-extractions.json` holds the expected intent and fields of
+42 sample emails, chosen to cover all 14 intents and every planted anomaly
+(invalid IBANs and VAT numbers, invalid senders, conflicts, HTML, forwarded
+emails, relative dates, bounces, auto-replies). Where an email can be read in
+two ways, the labels list every acceptable intent, and debatable fields are
+excluded with `ignore`. `npm run eval` compares the recorded answers with the
+labels and writes [data/expected/evaluation.md](data/expected/evaluation.md).
+For each wrong or invented value it also records whether validation flagged it,
+because an error the operator is warned about does much less harm than one that
+looks fine.
+
+Results with `claude-sonnet-5-5`:
+
+| Measure | Result |
+|---|---|
+| Extractions failed | 0 of 42 |
+| Primary intent acceptable | 42 of 42 |
+| Fields scored | 252: 118 correct, 128 correctly empty |
+| Wrong values | 0 |
+| Invented values | 3, of which 2 flagged by validation |
+| Missed values | 3 |
+| Planted invalid IBAN / VAT numbers flagged | 7 of 8 (the 8th is not extracted) |
+
+A regression test (`modules/evaluation/evaluate.test.ts`) runs the same
+measure and fails if it gets worse: any failed extraction, any wrong value that
+is not flagged, more invented or missed values than now.
+
+**Read these numbers with care.**
+- 42 emails is a small sample, and each email was recorded once: run again,
+  the model may answer differently.
+- The labels were drafted by Claude, a model of the same family as the extractor,
+  and then reviewed. An independent human labelling would be a stronger
+  reference.
+- The intent score depends on which intents were accepted as reasonable for
+  ambiguous emails.
+
+### Errors the system can still make
+
+These are the errors left after validation, taken from the evaluation and the
+simulated errors, with how each one would show up in production. Every operator
+correction is stored with the field, the new value and the time, next to the
+extraction that holds the model's value (the `corrections` table), and every
+edit to a draft reply too (`reply_edits`). That
+history is the main source for detecting errors in production.
+
+| Error | Example | Caught automatically? | How it would be detected in production |
+|---|---|---|---|
+| Value from the wrong person or role | gen-049: the company is the sender's former employer | No: the quote is genuine | Correction rate per field; a field with frequent corrections points to a prompt problem |
+| Wrong but plausible intent | Simulated | No | Intent corrections per intent pair (e.g. how often `refund_request` becomes `billing_issue`) |
+| Fields of a second request not extracted | gen-001: the model chose `billing_issue`, so the company-name change was not extracted; gen-251: an IBAN given in a billing complaint | No: a missing value is never invented, so a gap looks legitimate | Corrections that fill in an empty field |
+| A date taken from the wrong event | gen-286: the invoice issue date taken as the charge date; gen-061: the day the invoice arrived | Usually: flagged as ambiguous or unverifiable | Rate of warnings per field; how often the operator changes a flagged value |
+| A value the email dictates (prompt injection) | Simulated | No: the value is in the email | The quote is always shown; the model has no tools, so nothing happens without the operator |
+| An answer that does not fit the schema, or an API failure | Simulated | Yes: record `failed` | Alert on the rate of failed records and on API errors |
+| Model drift after a model or prompt change | — | Yes, before release: the recordings test fails until the emails are recorded again, then the regression test runs on the new answers | Run the evaluation before switching models; periodically label a sample of real emails and measure it |
+
+In production these signals would go on a small monitoring page: the share of
+records per status, warnings and corrections per field, intent corrections, and
+how much operators change the draft replies. A rise in any of them is the first
+sign of a problem.
 
 ## Known limitations
 
@@ -747,6 +856,12 @@ _TBD._
   prompt asks for the values of the sender's own request; picking the wrong entity
   remains a comprehension error that only operator review can catch. In production
   it would surface as corrections on that field.
+- **The fields of a second request can go unextracted.** The model fills in the
+  fields of the intents it recognises: if it misses one of two requests in an
+  email, the fields of that request are left empty (in the evaluation, a company-name change inside
+  a billing complaint). Since missing values are never invented, the gap looks
+  legitimate; the operator fills it in, and in production it would show up as
+  corrections that fill an empty field (see [Tests](#tests)).
 - **Prompt injection is mitigated, not prevented.** The prompt tells the model the
   email is data, and the email is wrapped in tags whose name is derived from a hash
   of its content, so a sender cannot close them by writing `</email>`. Text that
