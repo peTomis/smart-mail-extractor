@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "data:fill-placeholders": "node src/scripts/fill-placeholders.mts",
     "db:reset": "node src/scripts/db-reset.mts",
-    "llm:record": "tsx src/scripts/llm-record.mts"
+    "llm:record": "tsx src/scripts/llm-record.mts",
+    "eval": "tsx src/scripts/evaluate.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

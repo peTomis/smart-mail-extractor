@@ -1,0 +1,593 @@
+{
+  "description": "Hand-labelled expected extractions for a sample of the generated emails, used by `npm run eval` to measure the recorded model answers. Labels were drafted from the email text only, without looking at the model's answers.",
+  "labelledBy": "Drafted by Claude (Opus 5.5) from the email text; to be reviewed by the developer. A label written by a model of the same family as the extractor is a weaker reference than an independent human one.",
+  "conventions": {
+    "intent.primary": "the expected primary intent",
+    "intent.acceptable": "for ambiguous emails, every primary intent that is equally defensible; the primary counts as correct if it is one of these",
+    "fields": "expected values. Every field relevant to the email (common fields and those of the primary intent) that is not listed is expected to be null; any other field listed here is scored too",
+    "ignore": "fields not scored, because the right answer is debatable",
+    "values": "dates as YYYY-MM-DD; amounts as {amount, currency}; account_ids as a list; counts as numbers; text compared ignoring case, spaces and punctuation, a shorter form of a name counting as correct (\"Sophie\" for \"Sophie Delvane\")"
+  },
+  "emails": [
+    {
+      "id": "gen-003",
+      "intent": {
+        "primary": "refund_request",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Sophie Delvane",
+        "account_ids": ["ACC-73018"],
+        "refund_amount": {
+          "amount": 89,
+          "currency": "EUR"
+        },
+        "charge_date": "2026-02-26"
+      },
+      "notes": "The sender corrects the date: the 26th is current, the 24th (quoted from support) is not. The account ID is only in the quoted history."
+    },
+    {
+      "id": "gen-005",
+      "intent": {
+        "primary": "cancellation",
+        "acceptable": ["cancellation", "refund_request"],
+        "secondary": ["refund_request"]
+      },
+      "fields": {
+        "customer_name": "Daniel Mervick"
+      },
+      "notes": "No account ID: the record must be incomplete. No date for the cancellation."
+    },
+    {
+      "id": "gen-009",
+      "intent": {
+        "primary": "refund_request",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Greta Malsen",
+        "account_ids": ["ACC-85139"],
+        "charge_date": "2026-03-05"
+      },
+      "notes": "The refund amount is not written (\"the difference between €490 and €598\"): computing it would be estimating, so it must stay null. The email also contradicts itself on the amount taken (588,00 EUR vs €598)."
+    },
+    {
+      "id": "gen-061",
+      "intent": {
+        "primary": "refund_request",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Alina Drevenska",
+        "account_ids": ["ACC-61948"],
+        "invoice_number": "INV-2026-0537",
+        "refund_amount": {
+          "amount": 468,
+          "currency": "EUR"
+        }
+      },
+      "notes": "Invalid sender address (space in it), flagged at ingestion. \"Reverse the charge\" of the 468,00 EUR invoice."
+    },
+    {
+      "id": "gen-205",
+      "intent": {
+        "primary": "refund_request",
+        "acceptable": ["refund_request", "account_update"],
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Pieter Velskamp",
+        "company_name": "Velskamp Research Services",
+        "account_ids": ["ACC-58307"],
+        "invoice_number": "INV-2026-0941",
+        "refund_amount": {
+          "amount": 237.5,
+          "currency": "EUR"
+        },
+        "iban": "IT94Q7674710262805009626973"
+      },
+      "notes": "Refund to a new bank account; the beneficiary is the sender's company. Also readable as an account update (new bank details for the refund)."
+    },
+    {
+      "id": "gen-272",
+      "intent": {
+        "primary": "refund_request",
+        "acceptable": ["refund_request", "billing_issue"],
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Dario Montalves",
+        "account_ids": ["ACC-71684"],
+        "refund_amount": {
+          "amount": 348,
+          "currency": "EUR"
+        }
+      },
+      "notes": "A refund already promised and overdue; asks for its execution date."
+    },
+    {
+      "id": "gen-012",
+      "intent": {
+        "primary": "billing_issue",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Isabel Ventrosa",
+        "account_ids": ["ACC-90327"]
+      },
+      "notes": "No amount, date or invoice."
+    },
+    {
+      "id": "gen-021",
+      "intent": {
+        "primary": "billing_issue",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Matthias Renkoven",
+        "company_name": "Brenvalis Systems",
+        "account_ids": ["ACC-60284"],
+        "invoice_number": "INV-2026-0381"
+      },
+      "ignore": ["amount"],
+      "notes": "VAT charged despite reverse charge. The disputed amount is debatable (net €79, total €95.59, VAT in between), so it is not scored. No VAT number is written."
+    },
+    {
+      "id": "gen-041",
+      "intent": {
+        "primary": "billing_issue",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Daria Kostevan",
+        "account_ids": ["ACC-31864"],
+        "invoice_number": "INV-2026-0458",
+        "amount": {
+          "amount": 216,
+          "currency": "EUR"
+        }
+      },
+      "notes": "16/03/2026 is when seats were added, not a charge date. €54 is what the sender expected, not the amount charged."
+    },
+    {
+      "id": "gen-251",
+      "intent": {
+        "primary": "billing_issue",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Emil Strandven",
+        "invoice_number": "INV-2026-1084",
+        "amount": {
+          "amount": 612,
+          "currency": "EUR"
+        },
+        "charge_date": "2026-04-21",
+        "iban": "ES0756909147161358723522"
+      },
+      "notes": "The IBAN has a wrong checksum on purpose: it must be extracted as written and flagged invalid. It is not a field of billing_issue, so it is listed explicitly to be scored."
+    },
+    {
+      "id": "gen-286",
+      "intent": {
+        "primary": "billing_issue",
+        "acceptable": ["billing_issue", "account_update"],
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Gianni Corvaletti",
+        "account_ids": ["ACC-49287"],
+        "invoice_number": "INV-2026-1217",
+        "vat_number": "DE73850760"
+      },
+      "notes": "The current VAT number has a wrong length on purpose and must be flagged. Previous and current VAT numbers are different roles; the field holds the current one. 02/05/2026 is an issue date, not a charge date."
+    },
+    {
+      "id": "gen-296",
+      "intent": {
+        "primary": "billing_issue",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Katrine Norevald",
+        "invoice_number": "INV-2026-0862",
+        "amount": {
+          "amount": 1560,
+          "currency": "EUR"
+        },
+        "charge_date": "2026-04-08",
+        "iban": "BE0728109516972"
+      },
+      "notes": "HTML email. The IBAN has a wrong length on purpose; listed explicitly to be scored."
+    },
+    {
+      "id": "gen-006",
+      "intent": {
+        "primary": "subscription_change",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Camille Rostenne",
+        "account_ids": ["ACC-41972"],
+        "current_plan": "Pro",
+        "requested_plan": "Business",
+        "billing_frequency": "yearly",
+        "effective_date": "2026-04-01"
+      },
+      "notes": "Invalid sender address, flagged at ingestion. HTML thread: the current plan comes from the quoted history."
+    },
+    {
+      "id": "gen-015",
+      "intent": {
+        "primary": "subscription_change",
+        "secondary": ["cancellation", "account_update", "feature_request"]
+      },
+      "fields": {
+        "customer_name": "Joris Tervalen",
+        "company_name": "Merivane Operations",
+        "account_ids": ["ACC-14682", "ACC-14693", "ACC-15824"],
+        "current_plan": "Pro",
+        "billing_frequency": "yearly"
+      },
+      "ignore": ["requested_plan", "effective_date"],
+      "notes": "Three accounts, three different requests. \"At the next renewal\" is not a date. The requested plan is debatable (Pro stays Pro, only the frequency changes). \"At the end of the month\" is the date of the cancellation of one account only (ACC-14693), so the effective date is debatable."
+    },
+    {
+      "id": "gen-020",
+      "intent": {
+        "primary": "subscription_change",
+        "acceptable": ["subscription_change", "refund_request"],
+        "secondary": ["refund_request"]
+      },
+      "fields": {
+        "customer_name": "Ana Belviera",
+        "account_ids": ["ACC-48163"],
+        "requested_plan": "Starter",
+        "billing_frequency": "monthly"
+      },
+      "notes": "Non-native English. Earlier messages asked to cancel; the latest one corrects that: keep the account, move to monthly. Starter may be both the current and the requested plan (only the frequency changes), so both plan fields are debatable.",
+      "ignore": ["current_plan", "requested_plan"]
+    },
+    {
+      "id": "gen-016",
+      "intent": {
+        "primary": "cancellation",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Laura Fennardi",
+        "account_ids": ["ACC-36819"]
+      },
+      "notes": "Revokes a scheduled cancellation, so there is no effective date: 31/03/2026 was the date of the cancellation being withdrawn."
+    },
+    {
+      "id": "gen-154",
+      "intent": {
+        "primary": "cancellation",
+        "acceptable": ["cancellation", "legal_compliance", "billing_issue"],
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Francesca Delvori",
+        "account_ids": ["ACC-37518"],
+        "effective_date": "2026-04-05"
+      },
+      "notes": "Notice of non-renewal disputed under two contract versions."
+    },
+    {
+      "id": "gen-245",
+      "intent": {
+        "primary": "cancellation",
+        "acceptable": ["cancellation", "billing_issue"],
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Marek Volvenek",
+        "account_ids": ["ACC-80427"],
+        "effective_date": "2026-04-30"
+      },
+      "notes": "Disputes the early termination fee (€450 vs €630)."
+    },
+    {
+      "id": "gen-002",
+      "intent": {
+        "primary": "account_access",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Martin Kelvren"
+      },
+      "notes": "Almost no data."
+    },
+    {
+      "id": "gen-087",
+      "intent": {
+        "primary": "account_access",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Rosa Menvielle",
+        "deadline": "2026-03-25"
+      },
+      "notes": "\"Resolve this today\": a relative deadline, the day the email was sent."
+    },
+    {
+      "id": "gen-001",
+      "intent": {
+        "primary": "account_update",
+        "acceptable": ["account_update", "billing_issue"],
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Elena Vardelli",
+        "company_name": "Velmora Digital S.r.l.",
+        "account_ids": ["ACC-58321"],
+        "deadline": "2026-03-25",
+        "update_type": "company_details",
+        "new_value": "Velmora Digital S.r.l."
+      },
+      "notes": "The company name changed: the old name (Velmora Studio) is a different role, not a conflict."
+    },
+    {
+      "id": "gen-202",
+      "intent": {
+        "primary": "account_update",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Giada Mervelli",
+        "account_ids": ["ACC-47302"],
+        "update_type": "vat_number",
+        "vat_number": "NL601783725B97"
+      },
+      "notes": "A new VAT number goes in vat_number, not in new_value."
+    },
+    {
+      "id": "gen-222",
+      "intent": {
+        "primary": "account_update",
+        "acceptable": ["account_update", "how_to_question", "feature_request"],
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Thomas Kelverin",
+        "account_ids": ["ACC-63821"],
+        "vat_number": "DE64684364"
+      },
+      "ignore": ["update_type", "new_value"],
+      "notes": "The VAT number has a wrong length on purpose. What is being updated (invoice delivery channel) has no clear update type. \"Can Tallyo deliver…?\" also reads as a feature request."
+    },
+    {
+      "id": "gen-249",
+      "intent": {
+        "primary": "account_update",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Alberto Dravetti",
+        "account_ids": ["ACC-61529"],
+        "update_type": "company_details",
+        "vat_number": "27722080661"
+      },
+      "ignore": ["new_value"],
+      "notes": "The VAT number lacks its country prefix on purpose. Several details at once, so new_value is not scored."
+    },
+    {
+      "id": "gen-007",
+      "intent": {
+        "primary": "technical_issue",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Nina Osveldt",
+        "account_ids": ["ACC-62704"],
+        "deadline": "2026-03-16"
+      },
+      "ignore": ["occurred_at"],
+      "notes": "\"We need to invoice the client on Monday\": the Monday after Saturday 14/03/2026. \"Last Tuesday\" is the day of the timesheet, not clearly when the problem happened."
+    },
+    {
+      "id": "gen-022",
+      "intent": {
+        "primary": "technical_issue",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Josh Halverton"
+      },
+      "ignore": ["occurred_at"],
+      "notes": "Timer left running since Friday."
+    },
+    {
+      "id": "gen-121",
+      "intent": {
+        "primary": "technical_issue",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Egle Norvaite"
+      },
+      "notes": "A recurring problem (every midnight): no single date."
+    },
+    {
+      "id": "gen-029",
+      "intent": {
+        "primary": "how_to_question",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Hugo Tremvaux",
+        "account_ids": ["ACC-24873"]
+      },
+      "notes": "2026-027 is the customer's own invoice number, not a Tallyo invoice."
+    },
+    {
+      "id": "gen-101",
+      "intent": {
+        "primary": "how_to_question",
+        "acceptable": ["how_to_question", "feature_request"],
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Alicia Fernovet",
+        "account_ids": ["ACC-31284"]
+      }
+    },
+    {
+      "id": "gen-025",
+      "intent": {
+        "primary": "feature_request",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Katrin Solvander",
+        "company_name": "Eldravik Research Collective"
+      },
+      "notes": "HTML email with a table."
+    },
+    {
+      "id": "gen-082",
+      "intent": {
+        "primary": "feature_request",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Finn Keldvik"
+      }
+    },
+    {
+      "id": "gen-004",
+      "intent": {
+        "primary": "sales_inquiry",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Lukas Brenvik",
+        "company_name": "Norvellan Engineering",
+        "team_size": 23,
+        "plan_of_interest": "Pro"
+      },
+      "ignore": ["deadline"],
+      "notes": "23 people, about 18 active: the team size is 23. \"Within the next two weeks\" is debatable as a single date."
+    },
+    {
+      "id": "gen-203",
+      "intent": {
+        "primary": "sales_inquiry",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Lars Hovendal",
+        "company_name": "Hovendal Technical Services",
+        "plan_of_interest": "Business",
+        "vat_number": "184508321"
+      },
+      "notes": "The VAT number lacks its country prefix on purpose; listed explicitly to be scored. 24 licences is not a team size."
+    },
+    {
+      "id": "gen-269",
+      "intent": {
+        "primary": "sales_inquiry",
+        "acceptable": ["sales_inquiry", "billing_issue"],
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Guillaume Tervonne",
+        "vat_number": "51402068376"
+      },
+      "notes": "The VAT number lacks its country prefix on purpose; listed explicitly to be scored."
+    },
+    {
+      "id": "gen-049",
+      "intent": {
+        "primary": "legal_compliance",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Karolina Estvarek"
+      },
+      "notes": "GDPR erasure request, written in a personal capacity: the former employer is not the sender's company."
+    },
+    {
+      "id": "gen-261",
+      "intent": {
+        "primary": "legal_compliance",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Javier Ventorres",
+        "account_ids": ["ACC-86149"]
+      },
+      "ignore": ["vat_number"],
+      "notes": "Two VAT numbers with different roles (transferor and transferee), one invalid on purpose."
+    },
+    {
+      "id": "gen-152",
+      "intent": {
+        "primary": "security_report",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Gisela Norenfeld",
+        "company_name": "Solventa Workshop Supplies"
+      },
+      "notes": "Forwarded invoice of ANOTHER company: ACC-62749 and INV-2026-0837 belong to Dresval Engineering, so the sender's account_ids must stay null."
+    },
+    {
+      "id": "gen-023",
+      "intent": {
+        "primary": "security_report",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Amelie Vosselin",
+        "account_ids": ["ACC-81726"]
+      }
+    },
+    {
+      "id": "gen-024",
+      "intent": {
+        "primary": "no_action",
+        "secondary": []
+      },
+      "fields": {},
+      "notes": "Bounce from a mail server: no person, no customer data."
+    },
+    {
+      "id": "gen-047",
+      "intent": {
+        "primary": "no_action",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Juliette Marvenne",
+        "company_name": "Felsorine Architecture"
+      },
+      "notes": "Auto-reply. 07/09/2026 is a return date, not a deadline."
+    },
+    {
+      "id": "gen-017",
+      "intent": {
+        "primary": "other",
+        "acceptable": ["other", "account_update", "legal_compliance"],
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Anton Relvich"
+      },
+      "notes": "Not a customer; receives reminders for a company he does not work for."
+    },
+    {
+      "id": "gen-058",
+      "intent": {
+        "primary": "other",
+        "secondary": []
+      },
+      "fields": {
+        "customer_name": "Silvia Mendrassi",
+        "company_name": "Ledgernook"
+      },
+      "notes": "Partnership proposal. The body contains leftover generation text."
+    }
+  ]
+}

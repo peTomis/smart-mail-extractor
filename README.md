@@ -158,6 +158,7 @@ keyed by the request that produced them, then replayed deterministically.
 | `npm test` | Run the test suite |
 | `npm run test:watch` | Re-run tests on file changes |
 | `npm run llm:record` | Record the model's answers to the sample emails for Replay mode (needs `ANTHROPIC_API_KEY`; resumable; `-- --limit N`, `-- --only gen-001,gen-002`, `-- --force`) |
+| `npm run eval` | Measure the recorded answers against the hand-labelled emails in `data/expected/`; writes [data/expected/evaluation.md](data/expected/evaluation.md). No API call |
 | `npm run db:reset` | Delete the local database; it is recreated with the sample emails on the next start (stop the dev server first) |
 | `npm run data:fill-placeholders` | Fill the placeholders in the generated emails with fictional values (see [data/generated/README.md](data/generated/README.md)) |
 
@@ -566,6 +567,7 @@ src/
     validation/           IBAN, VAT, dates, amounts, grounding, required fields, record status
     record/               record = extraction + operator corrections, repository
     reply/                draft reply (asks for missing required fields)
+    evaluation/           comparison of extractions with hand-labelled expectations
   infrastructure/
     database/             SQLite connection, migrations
     llm/                  LlmProvider interface, AnthropicProvider, ReplayProvider, request fingerprint
