@@ -208,8 +208,15 @@ function whatToAsk(record: BuiltRecord, output: ExtractionOutput): { requests: s
   const requests: string[] = [];
   const confirmations: string[] = [];
 
+  // Errors made by the model (an invented quote, a value changed from its quote) are
+  // not the customer's: the reply does not ask them to confirm such a value. If the
+  // field is required it is asked for as missing; otherwise the operator fixes it.
+  const modelError = (name: FieldName) =>
+    validation.fields[name].issues.some((i) => i.code === "quote_not_in_email" || i.code === "value_not_in_quote");
+
   const confirmation = (name: FieldName): string | null => {
     const { status } = validation.fields[name];
+    if (modelError(name)) return null;
     if (status === "invalid") return `${NAME[name]}: the one in your message does not appear to be valid`;
     // Only an unresolved conflict is asked about. If the customer already said which
     // value is current ("the 26th, not the 24th"), asking again would be odd: the
