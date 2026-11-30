@@ -15,7 +15,8 @@ import { error, warning, type Issue } from "./issues";
  * raised instead of silently trusting the assumption.
  */
 
-export type DateMention = { iso: string; relative: boolean; ambiguous: boolean };
+/** `yearAssumed`: no year was written ("5 January"), so the year of the sending date was used. */
+export type DateMention = { iso: string; relative: boolean; ambiguous: boolean; yearAssumed?: boolean };
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const MONTH = `(${MONTHS.join("|")}|${MONTHS.map((m) => m.slice(0, 3)).join("|")})`;
@@ -43,8 +44,8 @@ export function findDates(text: string, sentAt: string): DateMention[] {
   const today = localDate(sentAt);
   const year = Number(today.slice(0, 4));
   const found: DateMention[] = [];
-  const add = (iso: string | null, relative = false, ambiguous = false) => {
-    if (iso) found.push({ iso, relative, ambiguous });
+  const add = (iso: string | null, relative = false, ambiguous = false, yearAssumed = false) => {
+    if (iso) found.push({ iso, relative, ambiguous, ...(yearAssumed ? { yearAssumed } : {}) });
   };
 
   // 2026-02-26
@@ -58,11 +59,11 @@ export function findDates(text: string, sentAt: string): DateMention[] {
 
   // 26 February 2026, 26th of February, 26 Feb
   const dayFirst = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTH}\\b(?:,?\\s+(\\d{4}))?`, "gi");
-  for (const m of text.matchAll(dayFirst)) add(toIso(m[3] ? +m[3] : year, monthIndex(m[2]), +m[1]));
+  for (const m of text.matchAll(dayFirst)) add(toIso(m[3] ? +m[3] : year, monthIndex(m[2]), +m[1]), false, false, !m[3]);
 
   // February 26, 2026
   const monthFirst = new RegExp(`\\b${MONTH}\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s+(\\d{4}))?`, "gi");
-  for (const m of text.matchAll(monthFirst)) add(toIso(m[3] ? +m[3] : year, monthIndex(m[1]), +m[2]));
+  for (const m of text.matchAll(monthFirst)) add(toIso(m[3] ? +m[3] : year, monthIndex(m[1]), +m[2]), false, false, !m[3]);
 
   // relative dates
   if (/\btoday\b/i.test(text)) add(today, true);
@@ -114,6 +115,14 @@ export function validateDate(value: string, quote: string | null, { sentAt, past
   }
   if (pastEvent && value > localDate(sentAt)) {
     issues.push(warning("date_after_email", `${value} is after the date the email was sent (${localDate(sentAt)}).`));
+  }
+  // A date written without a year takes the year of the email. For a deadline or a
+  // start date that lands before the email ("5 January" in a December email), the
+  // sender probably meant next year: the code does not guess, it warns.
+  if (!pastEvent && match?.yearAssumed && value < localDate(sentAt)) {
+    issues.push(
+      warning("date_year_assumed", `"${quote}" has no year, so ${value} was assumed, which is before the email was sent: check the year.`),
+    );
   }
   return issues;
 }

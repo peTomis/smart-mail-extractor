@@ -47,11 +47,11 @@ describe("findDates", () => {
 
 describe("validateDate", () => {
   it("accepts a date that matches the quote", () => {
-    expect(codes("2026-02-26", "It was definitely the 26th of February")).toEqual([]);
+    expect(codes("2026-02-26", "It was definitely the 26th of February", true)).toEqual([]);
   });
 
   it("rejects a date that is not the one in the quote", () => {
-    expect(codes("2026-02-26", "one successful payment on 24/02/2026")).toEqual(["date_not_in_quote"]);
+    expect(codes("2026-02-26", "one successful payment on 24/02/2026", true)).toEqual(["date_not_in_quote"]);
   });
 
   it("rejects an impossible calendar date", () => {
@@ -59,8 +59,8 @@ describe("validateDate", () => {
   });
 
   it("checks a relative date against the sending date, not against the model", () => {
-    expect(codes("2026-03-13", "Another €49 yesterday.")).toEqual([]);
-    expect(codes("2026-03-12", "Another €49 yesterday.")).toEqual(["date_not_in_quote"]);
+    expect(codes("2026-03-13", "Another €49 yesterday.", true)).toEqual([]);
+    expect(codes("2026-03-12", "Another €49 yesterday.", true)).toEqual(["date_not_in_quote"]);
   });
 
   it("warns when the quote contains no date the code can read", () => {
@@ -76,6 +76,13 @@ describe("validateDate", () => {
     expect(codes("2026-03-05", "charged on 05/03/2026", true)).toEqual([]);
     // As month/day 02/03/2026 is 3 February, before the email: still ambiguous.
     expect(codes("2026-03-02", "charged on 02/03/2026", true)).toEqual(["date_ambiguous"]);
+  });
+
+  it("warns when a deadline without a year lands before the email: the year was assumed", () => {
+    expect(codes("2026-01-05", "by 5 January")).toEqual(["date_year_assumed"]);
+    // an explicit year, or an event in the past, is not a problem
+    expect(codes("2026-01-05", "by 5 January 2026")).toEqual([]);
+    expect(codes("2026-01-05", "charged on 5 January", true)).toEqual([]);
   });
 
   it("warns when an event date is later than the email", () => {

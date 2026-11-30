@@ -88,7 +88,7 @@ type its id in the inbox search box (e.g. `gen-005`).
 
 | # | Email | What to look at |
 |---|---|---|
-| 1 | Inbox | 300 emails: 230 `Checks passed`, 35 `Needs review`, 35 `Incomplete`. Tick the `Incomplete` status filter, then the `Needs review` one |
+| 1 | Inbox | 300 emails: 228 `Checks passed`, 37 `Needs review`, 35 `Incomplete`. Tick the `Incomplete` status filter, then the `Needs review` one |
 | 2 | gen-205 "Refund to replacement bank account" | `Checks passed`: every value has its quote from the email, the IBAN passes the checksum, the draft reply states only checked values |
 | 3 | gen-005 "STOP CHARGING ME" | `Incomplete`: the account ID is required for a cancellation and the email does not give one. It stays empty (not guessed), a red alert says so, and the draft reply asks the customer for it |
 | 4 | gen-038 "Re: Outstanding balance reminder" | Contradictory data in an HTML thread: two amounts (240.00 and 204.00 EUR) and two charge dates. Both fields are `contradictory`, with every candidate and its quote; the draft reply asks the customer which one is right |
@@ -547,8 +547,10 @@ amount of 2026. Relative dates ("yesterday", "last
 Tuesday", "end of the month") are resolved by code from the sending date. A numeric
 date whose day and month could be swapped (03/04/2026) gets a warning, since the
 European reading is an assumption, unless the other reading is impossible (a
-charge dated after the email was sent). A quote the code cannot read gets a warning
-("check manually") rather than being trusted.
+charge dated after the email was sent). A date written without a year ("5 January")
+takes the year of the email; for a deadline or a start date that then falls before
+the email, the year is probably wrong and gets a warning instead of a guess. A quote
+the code cannot read gets a warning ("check manually") rather than being trusted.
 
 **Missing values need a reason only where they matter.** A missing value without a
 reason gets a warning, but only for fields relevant to the email's intents (common
