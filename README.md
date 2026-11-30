@@ -32,6 +32,7 @@ cp .env.example .env.local   # then set ANTHROPIC_API_KEY in .env.local
 | `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | Model used in LLM mode. |
 | `EXTRACTOR_MODE` | _(automatic)_ | Force `llm` or `replay`. |
 | `ANTHROPIC_CACHE_TTL` | `5m` | How long the API caches the system prompt: `5m` or `1h`. See [Prompt caching](#llm-claude-sonnet-55). |
+| `DATABASE_PATH` | `data/app.db` (`/tmp/app.db` on Vercel) | SQLite database file. |
 
 `.env.local` is git-ignored, so the key never ends up in the repository.
 
@@ -971,6 +972,13 @@ sign of a problem.
   extraction.
 - **No login.** The app assumes a single operator (see Assumptions); Server Actions
   validate their input but do not authenticate the caller.
+- **On Vercel the database is temporary.** Vercel's project folder is read-only,
+  so there the database lives in `/tmp` and is seeded with the sample emails when
+  an instance starts. Each server instance has its own copy, and it is lost when
+  the instance stops: extractions and corrections can disappear after a few
+  minutes of inactivity, or differ between two requests. This is enough for a
+  demo. A deployment that must keep data needs a hosted database instead of the
+  local SQLite file (see [Persistence](#persistence-sqlite-better-sqlite3)).
 - **VAT numbers are checked for format only.** Verifying that a VAT number is
   actually registered requires the EU VIES online service: an external call that
   would break the reproducible, offline demo.

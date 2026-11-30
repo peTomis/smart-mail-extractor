@@ -17,6 +17,9 @@ const EnvSchema = z.object({
   ANTHROPIC_MODEL: optional(z.string().trim()),
   EXTRACTOR_MODE: optional(z.enum(["llm", "replay"])),
   ANTHROPIC_CACHE_TTL: optional(z.enum(["5m", "1h"])),
+  DATABASE_PATH: optional(z.string().trim()),
+  /** Set by Vercel on its servers ("1"). */
+  VERCEL: optional(z.string()),
 });
 
 export type RunMode = "llm" | "replay";
@@ -36,10 +39,19 @@ export type AppConfig = {
   cacheTtl: CacheTtl;
   /** Where Replay mode reads, and recording writes, saved LLM responses. */
   recordingsDir: string;
+  /** SQLite database file used by the app. */
+  databasePath: string;
 };
 
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
 export const RECORDINGS_DIR = "data/llm-recordings";
+export const DEFAULT_DATABASE_PATH = "data/app.db";
+/**
+ * On Vercel the project folder is read-only and only /tmp is writable. The file
+ * there belongs to one server instance and is lost when it stops: see README,
+ * "Known limitations".
+ */
+export const VERCEL_DATABASE_PATH = "/tmp/app.db";
 
 export function loadConfig(env: Record<string, string | undefined> = process.env): AppConfig {
   const parsed = EnvSchema.safeParse(env);
@@ -47,7 +59,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     const problems = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
     throw new Error(`Invalid configuration (${problems}). See .env.example.`);
   }
-  const { ANTHROPIC_API_KEY: apiKey, ANTHROPIC_MODEL: model, EXTRACTOR_MODE: forced, ANTHROPIC_CACHE_TTL: cacheTtl } = parsed.data;
+  const { ANTHROPIC_API_KEY: apiKey, ANTHROPIC_MODEL: model, EXTRACTOR_MODE: forced, ANTHROPIC_CACHE_TTL: cacheTtl, DATABASE_PATH: databasePath, VERCEL: onVercel } = parsed.data;
 
   // Replay mode unless a key is available, or a mode is forced.
   const mode: RunMode = forced ?? (apiKey ? "llm" : "replay");
@@ -61,5 +73,6 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     apiKey: apiKey ?? null,
     cacheTtl: cacheTtl ?? "5m",
     recordingsDir: RECORDINGS_DIR,
+    databasePath: databasePath ?? (onVercel ? VERCEL_DATABASE_PATH : DEFAULT_DATABASE_PATH),
   };
 }

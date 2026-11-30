@@ -1,3 +1,4 @@
+import { loadConfig } from "@/config/env";
 import { migrate, openDatabase, type Db } from "@/infrastructure/database/connection";
 import { seedEmails } from "@/modules/email/email.repository";
 
@@ -13,7 +14,7 @@ const globalForDb = globalThis as unknown as { appDb?: Db };
 
 export function getAppDatabase(): Db {
   if (!globalForDb.appDb) {
-    const db = openDatabase();
+    const db = openDatabase(loadConfig().databasePath);
     seedEmails(db);
     globalForDb.appDb = db;
   } else {

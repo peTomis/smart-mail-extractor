@@ -42,4 +42,10 @@ describe("loadConfig", () => {
   it("rejects a cache duration the API does not offer", () => {
     expect(() => loadConfig({ ANTHROPIC_CACHE_TTL: "30m" })).toThrow(/ANTHROPIC_CACHE_TTL/);
   });
+
+  it("stores the database in the project folder, in /tmp on Vercel, or where DATABASE_PATH says", () => {
+    expect(loadConfig({}).databasePath).toBe("data/app.db");
+    expect(loadConfig({ VERCEL: "1" }).databasePath).toBe("/tmp/app.db");
+    expect(loadConfig({ VERCEL: "1", DATABASE_PATH: "/data/x.db" }).databasePath).toBe("/data/x.db");
+  });
 });
