@@ -96,6 +96,20 @@ function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): 
   }
 }
 
+/**
+ * The same format checks for each conflicting alternative, since the operator may
+ * pick one. They are reported as warnings on the field, so the field stays
+ * "contradictory" (the conflict is what the operator must resolve first).
+ */
+function alternativeIssues(name: SingleField, fields: Fields, ctx: ValidationContext): Issue[] {
+  return fields[name].alternatives.flatMap((alt) => {
+    const asValue = { ...fields, [name]: { ...fields[name], value: alt.value, source_quote: alt.source_quote } } as Fields;
+    return checkValue(name, asValue, ctx).map((issue) =>
+      warning(issue.code, `The alternative ${JSON.stringify(alt.value)}: ${issue.message.charAt(0).toLowerCase()}${issue.message.slice(1)}`),
+    );
+  });
+}
+
 /** Warnings about missing evidence: a value without a quote, a null without a reason. */
 /**
  * Fields that matter for the email's intents (primary and secondary). Only for
@@ -152,6 +166,7 @@ export function validateExtraction(output: ExtractionOutput, ctx: ValidationCont
       ...evidenceIssues(f.value, f.source_quote, f.missing_reason, relevant.has(name)),
       ...quoteIssues(f.source_quote, ctx.sourceText),
       ...f.alternatives.flatMap((a) => quoteIssues(a.source_quote, ctx.sourceText)),
+      ...alternativeIssues(name, output.fields, ctx),
     ];
     if (f.alternatives.length > 0) {
       const others = f.alternatives.map((a) => JSON.stringify(a.value)).join(", ");

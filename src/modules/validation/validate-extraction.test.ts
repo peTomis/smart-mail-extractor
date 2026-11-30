@@ -203,3 +203,26 @@ describe("validateExtraction", () => {
     expect(result.fields.iban.issues.map((i) => i.code)).toEqual(["missing_without_reason"]);
   });
 });
+
+describe("conflicting alternatives", () => {
+  it("are format-checked too, as warnings: the field stays contradictory", () => {
+    const result = validateExtraction(
+      output("account_update", {
+        ...account,
+        iban: {
+          value: null,
+          source_quote: null,
+          missing_reason: "two IBANs",
+          // the IBAN in the email has a wrong checksum (the valid example ends in 000)
+          alternatives: [{ value: "DE89370400440532013001", source_quote: "IBAN: DE89370400440532013001" }],
+        },
+      }),
+      ctx,
+    );
+    const iban = result.fields.iban;
+    expect(iban.status).toBe("contradictory");
+    expect(iban.issues.every((i) => i.severity === "warning")).toBe(true);
+    const checksum = iban.issues.find((i) => i.code === "iban_checksum");
+    expect(checksum?.message).toMatch(/^The alternative "DE89370400440532013001": /);
+  });
+});
