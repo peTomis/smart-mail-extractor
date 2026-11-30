@@ -1,0 +1,16 @@
+{
+  "fingerprint": "5febf68812d67dd076207d80dcc16734f651c27496d524c9f593363906ff4eff",
+  "label": "gen-007",
+  "recordedAt": "2026-11-30T10:18:52.690Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that edited time entries vanish from the weekly view after saving, which is unexpected behaviour in the product.\"},\"summary\":\"Nina Osveldt (ACC-62704) reports edited time entries disappearing from the weekly timesheet after saving and asks whether the hours are safe before invoicing on Monday.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Nina Osveldt\",\"currency\":null,\"source_quote\":\"Nina Osveldt\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-62704\",\"currency\":null,\"source_quote\":\"ACC-62704\",\"current\":true},{\"field\":\"deadline\",\"value\":\"2026-03-16\",\"currency\":null,\"source_quote\":\"We need to invoice the client on Monday\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"no error message quoted; the entry just disappears from the list\"},{\"field\":\"occurred_at\",\"reason\":\"the email names the timesheet day (last Tuesday) but does not say when the problem occurred\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 476,
+      "outputTokens": 990,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

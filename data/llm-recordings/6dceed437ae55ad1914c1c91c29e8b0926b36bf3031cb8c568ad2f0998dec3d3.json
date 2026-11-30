@@ -1,0 +1,16 @@
+{
+  "fingerprint": "6dceed437ae55ad1914c1c91c29e8b0926b36bf3031cb8c568ad2f0998dec3d3",
+  "label": "gen-278",
+  "recordedAt": "2026-11-30T10:23:50.120Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender proposes a commercial partnership between Velqora and Tallyo, which is a partnership request outside the other intents.\"},\"summary\":\"Stefania Melvori of Velqora proposes a strategic alliance with a bundled offering and a reciprocal customer discount, and asks to discuss the commercial model.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Stefania Melvori\",\"currency\":null,\"source_quote\":\"Stefania Melvori\\nChief Commercial Officer, Velqora\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Velqora\",\"currency\":null,\"source_quote\":\"Chief Commercial Officer, Velqora\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 397,
+      "outputTokens": 252,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

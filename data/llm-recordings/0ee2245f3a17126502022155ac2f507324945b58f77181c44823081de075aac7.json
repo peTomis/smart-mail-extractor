@@ -1,0 +1,16 @@
+{
+  "fingerprint": "0ee2245f3a17126502022155ac2f507324945b58f77181c44823081de075aac7",
+  "label": "gen-244",
+  "recordedAt": "2026-11-30T10:23:14.608Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender, an external party's internal controls department, asks Tallyo to confirm its own bank and VAT records are current, which fits no other category and explicitly requests no change to payment instructions.\"},\"summary\":\"Lorenza Fervaldi (Internal Controls) asks Tallyo to confirm its bank details and VAT registration on file for an annual supplier verification.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Lorenza Fervaldi\",\"currency\":null,\"source_quote\":\"Lorenza Fervaldi\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned: the sender's own company is not named\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 387,
+      "outputTokens": 973,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

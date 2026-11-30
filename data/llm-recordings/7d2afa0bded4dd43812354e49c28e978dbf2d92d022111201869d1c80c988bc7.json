@@ -1,0 +1,16 @@
+{
+  "fingerprint": "7d2afa0bded4dd43812354e49c28e978dbf2d92d022111201869d1c80c988bc7",
+  "label": "gen-057",
+  "recordedAt": "2026-11-30T10:19:48.187Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[\"how_to_question\",\"feature_request\"],\"rationale\":\"The sender reports that changing the project rate retroactively altered February's uninvoiced entries, which is unexpected behaviour, and also asks how to define rates with an effective date or restore the old rate.\"},\"summary\":\"Marek Volstyn (ACC-79435) reports that a new €72 hourly rate was applied retroactively to February entries and asks about effective-dated rates or a bulk restore.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Marek Volstyn\",\"currency\":null,\"source_quote\":\"Marek\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-79435\",\"currency\":null,\"source_quote\":\"ACC-79435\",\"current\":true},{\"field\":\"effective_date\",\"value\":\"2026-03-01\",\"currency\":null,\"source_quote\":\"effective 01/03/2026\",\"current\":true},{\"field\":\"new_value\",\"value\":\"72\",\"currency\":null,\"source_quote\":\"from €65 to €72\",\"current\":true}],\"missing\":[{\"field\":\"occurred_at\",\"reason\":\"not mentioned as a specific date; the email says only that the rate was updated and February work now shows the new rate\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 414,
+      "outputTokens": 420,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

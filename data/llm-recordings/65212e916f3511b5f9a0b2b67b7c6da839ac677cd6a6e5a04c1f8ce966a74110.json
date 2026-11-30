@@ -1,0 +1,16 @@
+{
+  "fingerprint": "65212e916f3511b5f9a0b2b67b7c6da839ac677cd6a6e5a04c1f8ce966a74110",
+  "label": "gen-243",
+  "recordedAt": "2026-11-30T10:23:06.475Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender offers to take part in a published customer case study and asks whether there is an incentive, which is a partnership-type message that fits no other category.\"},\"summary\":\"Customer offers to take part in a published case study and asks whether a commercial incentive such as a renewal reduction is available (ACC-57206).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Selma Norvaten\",\"currency\":null,\"source_quote\":\"Selma Norvaten\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-57206\",\"currency\":null,\"source_quote\":\"ACC-57206\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 317,
+      "outputTokens": 263,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "75ffbe3fa9263b5eb2a9af63521909a9af0e7d2f5d64ac88c485ebac0ffc9c2f",
+  "label": "gen-269",
+  "recordedAt": "2026-11-30T10:23:41.695Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender asks, in reply to Tallyo Sales, how a future \\u20ac750 implementation service would be taxed, which is a pre-purchase pricing and tax question, and gives no existing invoice or charge.\"},\"summary\":\"Guillaume Tervonne asks whether the \\u20ac750 remote implementation service will be invoiced with the same tax treatment as the subscription or as a separate professional service.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Guillaume Tervonne\",\"currency\":null,\"source_quote\":\"Guillaume Tervonne\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"51402068376\",\"currency\":null,\"source_quote\":\"Our VAT registration is 51402068376.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 378,
+      "outputTokens": 876,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

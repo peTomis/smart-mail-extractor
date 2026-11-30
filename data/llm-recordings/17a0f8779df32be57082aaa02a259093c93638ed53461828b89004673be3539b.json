@@ -1,0 +1,16 @@
+{
+  "fingerprint": "17a0f8779df32be57082aaa02a259093c93638ed53461828b89004673be3539b",
+  "label": "gen-032",
+  "recordedAt": "2026-11-30T10:19:19.384Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[\"feature_request\"],\"rationale\":\"The sender asks whether and how a different working week can be configured per team, without stating that the feature is missing.\"},\"summary\":\"Sofia (ACC-75419) asks if a different working week (Sunday-Thursday) can be configured for individual teams without affecting European staff, for weekly utilisation reports.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Sofia\",\"currency\":null,\"source_quote\":\"Sofia, ACC-75419\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-75419\",\"currency\":null,\"source_quote\":\"ACC-75419\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 343,
+      "outputTokens": 273,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

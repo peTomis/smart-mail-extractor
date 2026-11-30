@@ -1,0 +1,16 @@
+{
+  "fingerprint": "c6f6d6cf06e7d67f3e7448f3668e022ec54a995b55b1b2932e5961765e96caf0",
+  "label": "gen-181",
+  "recordedAt": "2026-11-30T10:21:58.067Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender asks whether Tallyo supports external customer approval of timesheets with a record of who approved and when, which expresses a need for this functionality.\"},\"summary\":\"Vincenzo Ardelmi asks whether clients can approve timesheets externally without workspace access, with a record of who approved the hours and when.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Vincenzo Ardelmi\",\"currency\":null,\"source_quote\":\"Vincenzo Ardelmi\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 314,
+      "outputTokens": 541,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

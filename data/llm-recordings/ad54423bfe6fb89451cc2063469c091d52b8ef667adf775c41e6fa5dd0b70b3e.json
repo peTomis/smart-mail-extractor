@@ -1,0 +1,16 @@
+{
+  "fingerprint": "ad54423bfe6fb89451cc2063469c091d52b8ef667adf775c41e6fa5dd0b70b3e",
+  "label": "gen-249",
+  "recordedAt": "2026-11-30T10:23:22.406Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_update\",\"secondary\":[\"how_to_question\"],\"rationale\":\"The sender asks Tallyo to add Italian VAT, recipient code, certified email and address details to their invoices, which is a change to stored company data.\"},\"summary\":\"Alberto Dravetti (ACC-61529) asks to add Italian invoicing details (VAT number, recipient code, certified email, address) and wants to know if they apply to future invoices.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Alberto Dravetti\",\"currency\":null,\"source_quote\":\"Alberto Dravetti\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-61529\",\"currency\":null,\"source_quote\":\"Our Tallyo account is ACC-61529.\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"27722080661\",\"currency\":null,\"source_quote\":\"27722080661\",\"current\":true},{\"field\":\"update_type\",\"value\":\"company_details\",\"currency\":null,\"source_quote\":\"Please include the following details when issuing invoices to our Italian company\",\"current\":true},{\"field\":\"new_value\",\"value\":\"IPSNKLJ\",\"currency\":null,\"source_quote\":\"Recipient code: IPSNKLJ\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 391,
+      "outputTokens": 1074,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

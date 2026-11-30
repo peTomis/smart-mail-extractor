@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d9820daf3ee21d2f2d551a205843e10c99fbd4eec0538cdf0bf0065dfb2ad7c4",
+  "label": "gen-198",
+  "recordedAt": "2026-11-30T10:22:13.818Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_update\",\"secondary\":[],\"rationale\":\"The sender asks Tallyo to coordinate a bulk update of user login email addresses across four workspaces because of an email domain migration.\"},\"summary\":\"Hervellan Group is moving to a new email domain on 18 May and asks for a bulk update of login addresses for 87 users across four workspaces, keeping existing profiles.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Renske Daalvoren\",\"currency\":null,\"source_quote\":\"Renske Daalvoren\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Hervellan Group\",\"currency\":null,\"source_quote\":\"Hervellan Group\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-19284\",\"currency\":null,\"source_quote\":\"ACC-19284\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-19286\",\"currency\":null,\"source_quote\":\"ACC-19286\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-20317\",\"currency\":null,\"source_quote\":\"ACC-20317\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-20451\",\"currency\":null,\"source_quote\":\"ACC-20451\",\"current\":true},{\"field\":\"update_type\",\"value\":\"user_email\",\"currency\":null,\"source_quote\":\"bulk update of login addresses\",\"current\":true},{\"field\":\"effective_date\",\"value\":\"2026-05-18\",\"currency\":null,\"source_quote\":\"18 May\",\"current\":true}],\"missing\":[{\"field\":\"new_value\",\"reason\":\"The new email domain is not named in the email\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 479,
+      "outputTokens": 925,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

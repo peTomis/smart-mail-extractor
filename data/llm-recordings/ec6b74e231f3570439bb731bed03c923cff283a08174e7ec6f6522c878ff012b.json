@@ -1,0 +1,16 @@
+{
+  "fingerprint": "ec6b74e231f3570439bb731bed03c923cff283a08174e7ec6f6522c878ff012b",
+  "label": "gen-086",
+  "recordedAt": "2026-11-30T10:20:19.183Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[\"feature_request\"],\"rationale\":\"The sender asks whether and how Tallyo supports temporary approval delegation with automatic expiry, which is a product capability question, with an implied need for the functionality if it is not available.\"},\"summary\":\"Pro customer asks if timesheet approval can be temporarily delegated with an automatic expiry on 2026-05-11 while the manager is on leave.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Sanne Haverden\",\"currency\":null,\"source_quote\":\"Sanne Haverden\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-61827\",\"currency\":null,\"source_quote\":\"ACC-61827\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"We're on Pro\",\"current\":true},{\"field\":\"effective_date\",\"value\":\"2026-05-11\",\"currency\":null,\"source_quote\":\"the original manager would regain approval responsibility on 11/05/2026\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 363,
+      "outputTokens": 368,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

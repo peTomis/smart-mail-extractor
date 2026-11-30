@@ -1,0 +1,16 @@
+{
+  "fingerprint": "406ee20ad107393f2955cdd2d91a7562f65e3ccd4434786a8d45ffe778388014",
+  "label": "gen-150",
+  "recordedAt": "2026-11-30T10:21:30.529Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[\"how_to_question\"],\"rationale\":\"The sender says duplicating templates is not enough and states a need for central template updates that propagate to regional offices but not to ongoing projects, while also asking whether templates support inheritance or versioning.\"},\"summary\":\"Oskar Pellven needs central updates to project templates to reach regional offices but not running projects, and asks whether templates support inheritance or versioning.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Oskar Pellven\",\"currency\":null,\"source_quote\":\"Oskar\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 393,
+      "outputTokens": 870,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

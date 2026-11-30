@@ -1,0 +1,16 @@
+{
+  "fingerprint": "9da731b0a9cd099c08499f6ac7f14b24e8303b0fca1268fc6bc12605259821f1",
+  "label": "gen-115",
+  "recordedAt": "2026-11-30T10:20:52.485Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender complains that a chat session was lost and asks Tallyo to recover the earlier conversation, which matches none of the specific intents and states no actual product problem.\"},\"summary\":\"Ramon Estervan says the chat closed after twenty minutes of explaining his problem and asks if his earlier messages can be recovered.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Ramon Estervan\",\"currency\":null,\"source_quote\":\"Ramon Estervan\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"only 'twenty minutes' of chatting is mentioned, no date or time of the chat is given\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 286,
+      "outputTokens": 296,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

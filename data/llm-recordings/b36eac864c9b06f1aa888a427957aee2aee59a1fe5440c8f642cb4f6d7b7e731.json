@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b36eac864c9b06f1aa888a427957aee2aee59a1fe5440c8f642cb4f6d7b7e731",
+  "label": "gen-085",
+  "recordedAt": "2026-11-30T10:20:18.951Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"no_action\",\"secondary\":[],\"rationale\":\"Unsolicited award nomination that offers a paid trophy package, so it is spam needing no handling.\"},\"summary\":\"Unsolicited 'Digital Excellence Awards' nomination offering a paid editorial and trophy package; no action needed.\",\"fields\":[],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 473,
+      "outputTokens": 466,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d91a260ee986267231ab96fa2e82687bd7b6dd4c1d6e427a317d85ad9bea9d1f",
+  "label": "gen-136",
+  "recordedAt": "2026-11-30T10:21:14.318Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"subscription_change\",\"secondary\":[],\"rationale\":\"The sender asks whether Tallyo would bill every three months instead of a single upfront payment, which is a change to billing frequency.\"},\"summary\":\"Arnaud Flevent asks whether Tallyo can bill every three months, since treasury rules cap a single upfront software payment at 500 EUR.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Arnaud Flevent\",\"currency\":null,\"source_quote\":\"Arnaud Flevent\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"every three months\",\"currency\":null,\"source_quote\":\"payment every three months\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"not mentioned\"},{\"field\":\"requested_plan\",\"reason\":\"not mentioned\"},{\"field\":\"seats\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 267,
+      "outputTokens": 784,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

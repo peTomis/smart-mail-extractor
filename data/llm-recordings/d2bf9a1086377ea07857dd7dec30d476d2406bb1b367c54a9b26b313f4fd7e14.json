@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d2bf9a1086377ea07857dd7dec30d476d2406bb1b367c54a9b26b313f4fd7e14",
+  "label": "gen-075",
+  "recordedAt": "2026-11-30T10:20:05.722Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender requests a certificate of insurance covering cyber liability and technology E&O, which is a compliance document request.\"},\"summary\":\"Risk consultant asks Tallyo for a certificate of insurance (cyber liability and tech E&O) on behalf of a client's insurance renewal.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Annika Helvord\",\"currency\":null,\"source_quote\":\"Annika Helvord\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Vernault Risk Services\",\"currency\":null,\"source_quote\":\"Vernault Risk Services\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 475,
+      "outputTokens": 271,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

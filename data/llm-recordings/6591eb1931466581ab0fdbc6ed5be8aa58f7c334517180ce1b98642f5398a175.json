@@ -1,0 +1,16 @@
+{
+  "fingerprint": "6591eb1931466581ab0fdbc6ed5be8aa58f7c334517180ce1b98642f5398a175",
+  "label": "gen-300",
+  "recordedAt": "2026-11-30T10:24:26.130Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[\"billing_issue\"],\"rationale\":\"The agency asks for a coordinated commercial proposal and volume discount for several customers, and says no subscription amendments should be activated until each customer approves in writing.\"},\"summary\":\"Velmorandi Business Services requests a Q3 commercial proposal and portfolio volume discount for managed accounts, and asks whether agency commission can be deducted from its own invoices; review needed before 22 May.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Adriana Velmorandi\",\"currency\":null,\"source_quote\":\"Adriana Velmorandi\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Velmorandi Business Services\",\"currency\":null,\"source_quote\":\"Velmorandi Business Services\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-25184\",\"currency\":null,\"source_quote\":\"ACC-25184\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-25196\",\"currency\":null,\"source_quote\":\"ACC-25196\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-26317\",\"currency\":null,\"source_quote\":\"ACC-26317\",\"current\":true},{\"field\":\"deadline\",\"value\":\"2026-05-22\",\"currency\":null,\"source_quote\":\"before 22 May\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"IT75411689337\",\"currency\":null,\"source_quote\":\"IT75411689337\",\"current\":true},{\"field\":\"iban\",\"value\":\"IT75W3008364812565536361542\",\"currency\":null,\"source_quote\":\"IT75W3008364812565536361542\",\"current\":true}],\"missing\":[{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"amount\",\"reason\":\"no charged or disputed amount; only budget figures are given\"},{\"field\":\"refund_amount\",\"reason\":\"no refund requested\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"differs per account (Pro, Business, Starter), so no single value for the request\"},{\"field\":\"requested_plan\",\"reason\":\"no specific plan requested; only arrangements such as annual commitment or renewal\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"billing_frequency\",\"reason\":\"differs per account and is not clearly requested as a single value\"},{\"field\":\"seats\",\"reason\":\"differs per account (12 and 18 users), so no single value\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned; amendments are not to be activated until written customer approval\"},{\"field\":\"update_type\",\"reason\":\"not mentioned\"},{\"field\":\"new_value\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 745,
+      "outputTokens": 1742,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

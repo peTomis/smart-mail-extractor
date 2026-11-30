@@ -1,0 +1,16 @@
+{
+  "fingerprint": "a17471220e0fa3ed4cb6c2b0fd168ced56ce5a1f8b5948799ab4bc7fa5c3b9d4",
+  "label": "gen-050",
+  "recordedAt": "2026-11-30T10:19:42.488Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender asks whether subscription invoices can also show the converted sterling amount for bookkeeping, which is a need for new invoice functionality; they are not disputing the charge or asking for a refund.\"},\"summary\":\"Graham Elverwick (ACC-68312) asks whether Tallyo invoices can also show the converted sterling amount for bookkeeping; no reimbursement requested.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Graham Elverwick\",\"currency\":null,\"source_quote\":\"Graham Elverwick\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-68312\",\"currency\":null,\"source_quote\":\"ACC-68312\",\"current\":true}],\"missing\":[{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 492,
+      "outputTokens": 780,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

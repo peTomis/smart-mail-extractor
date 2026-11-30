@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b6e8e8b63f77f418505b23341a52534a95b2b50ae57c9c14cbb7f22ba28aaa79",
+  "label": "gen-205",
+  "recordedAt": "2026-11-30T10:22:21.882Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_update\",\"secondary\":[],\"rationale\":\"The sender asks whether the approved refund can be paid to a replacement bank account, which is a change of stored bank details; the refund itself is already approved and not newly requested.\"},\"summary\":\"Pieter Velskamp (Velskamp Research Services, ACC-58307) asks to pay the approved 237,50 EUR refund for INV-2026-0941 to a replacement IBAN because the original account will be closed.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Pieter Velskamp\",\"currency\":null,\"source_quote\":\"Pieter Velskamp\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Velskamp Research Services\",\"currency\":null,\"source_quote\":\"Velskamp Research Services\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-58307\",\"currency\":null,\"source_quote\":\"ACC-58307\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0941\",\"currency\":null,\"source_quote\":\"INV-2026-0941\",\"current\":true},{\"field\":\"refund_amount\",\"value\":\"237.5\",\"currency\":\"EUR\",\"source_quote\":\"237,50 EUR\",\"current\":true},{\"field\":\"iban\",\"value\":\"IT94Q7674710262805009626973\",\"currency\":null,\"source_quote\":\"IT94Q7674710262805009626973\",\"current\":true},{\"field\":\"update_type\",\"value\":\"bank_account\",\"currency\":null,\"source_quote\":\"Please advise whether the approved refund of 237,50 EUR can be paid to our replacement account.\",\"current\":true}],\"missing\":[{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"amount\",\"reason\":\"not mentioned as a disputed charge; only the refund amount is given\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"},{\"field\":\"vat_number\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"not mentioned\"},{\"field\":\"requested_plan\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"billing_frequency\",\"reason\":\"not mentioned\"},{\"field\":\"seats\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned\"},{\"field\":\"new_value\",\"reason\":\"not mentioned; the new value is an IBAN, recorded under iban\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 399,
+      "outputTokens": 851,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

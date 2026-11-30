@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f7dd49f66c3bbaf3497e1b54304b3bbe9f4548cfbdc6879ef3b63dff76d957a7",
+  "label": "gen-045",
+  "recordedAt": "2026-11-30T10:19:34.495Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether and how Tallyo can round durations on invoices without changing the original timesheet, and which plan includes it, without explicitly requesting new functionality.\"},\"summary\":\"Asks whether invoices can round durations up to 15-minute increments while timesheets keep actual time, and whether this needs Business or Pro.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Monica Tervaldi\",\"currency\":null,\"source_quote\":\"Monica Tervaldi\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 374,
+      "outputTokens": 613,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "432225887b7a5028ecb34947756e50154899fae538ae82adf9df55b871e5ea8b",
+  "label": "gen-021",
+  "recordedAt": "2026-11-30T10:19:08.257Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender disputes VAT charged on invoice INV-2026-0381 and asks why reverse charge was not applied, with a possible credit note as a remedy rather than an explicit refund request.\"},\"summary\":\"Matthias Renkoven (Brenvalis Systems) asks why VAT was charged on invoice INV-2026-0381 despite intra-EU registration and requests a credit note if appropriate.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Matthias Renkoven\",\"currency\":null,\"source_quote\":\"Matthias Renkoven\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Brenvalis Systems\",\"currency\":null,\"source_quote\":\"Brenvalis Systems\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-60284\",\"currency\":null,\"source_quote\":\"ACC-60284\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0381\",\"currency\":null,\"source_quote\":\"INV-2026-0381\",\"current\":true},{\"field\":\"amount\",\"value\":\"95.59\",\"currency\":\"EUR\",\"source_quote\":\"the invoice total is €95.59\",\"current\":true}],\"missing\":[{\"field\":\"charge_date\",\"reason\":\"not mentioned\"},{\"field\":\"vat_number\",\"reason\":\"not mentioned; the email only says the VAT registration is verified in billing settings\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 410,
+      "outputTokens": 488,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

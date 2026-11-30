@@ -1,0 +1,16 @@
+{
+  "fingerprint": "62e00c6035fc1d077fa4117719110ce4b573f6aac9b4c991c4d5a09a9c9d957d",
+  "label": "gen-139",
+  "recordedAt": "2026-11-30T10:21:13.254Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender asks whether internal cost rates can be defined per task, expressing a need for functionality the current single-amount employee cost field does not cover.\"},\"summary\":\"Bettina (ACC-61972) asks whether internal hourly cost rates can be set per task, since the employee cost field supports only one amount per person.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Bettina Kronveld\",\"currency\":null,\"source_quote\":\"Bettina\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-61972\",\"currency\":null,\"source_quote\":\"ACC-61972\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 387,
+      "outputTokens": 268,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

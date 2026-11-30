@@ -1,0 +1,16 @@
+{
+  "fingerprint": "386e02eeaf3cc792e2eb5fffe0a43f290816e54a9e34eeba710d79001dac8b47",
+  "label": "gen-120",
+  "recordedAt": "2026-11-30T10:20:55.530Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that the customer selector only searches the first page of results, so existing customers cannot be selected when creating invoices, which is unexpected behaviour.\"},\"summary\":\"Eduardo Salverin reports that the customer selector in invoice creation only searches the first page of results (700+ customers) and asks support to reproduce it with a larger workspace.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Eduardo Salverin\",\"currency\":null,\"source_quote\":\"Eduardo\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-58263\",\"currency\":null,\"source_quote\":\"ACC-58263\",\"current\":true}],\"missing\":[{\"field\":\"error_message\",\"reason\":\"not mentioned; no verbatim error message given\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned; no specific time of the problem given\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 438,
+      "outputTokens": 304,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

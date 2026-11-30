@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d306219568b8a728b5962a2f8a19fff54745b180517bd4acacfd6d158920b558",
+  "label": "gen-287",
+  "recordedAt": "2026-11-30T10:24:07.669Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect asking Tallyo to confirm which first-year total in the proposal is correct, and no charge has been made yet.\"},\"summary\":\"Maya Lornwick says the proposal total (€1,330) doesn't match the listed items and discount, and asks which amount applies.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Maya Lornwick\",\"currency\":null,\"source_quote\":\"Maya Lornwick\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"annual subscription\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned; the email only refers to an annual subscription without naming a plan\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"amount\",\"reason\":\"the figures are from a proposal, not a charge; the sender questions the quoted total of €1,330 against her own €1,150 calculation, and none is established as correct\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 398,
+      "outputTokens": 1079,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

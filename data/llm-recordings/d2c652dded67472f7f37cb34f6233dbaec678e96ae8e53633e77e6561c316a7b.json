@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d2c652dded67472f7f37cb34f6233dbaec678e96ae8e53633e77e6561c316a7b",
+  "label": "gen-046",
+  "recordedAt": "2026-11-30T10:19:39.627Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender disputes the €468 charge because the advertised 25% promotional discount was not applied, and asks for the original offer wording to be reviewed; no refund is explicitly requested.\"},\"summary\":\"Rikard Velnquist disputes the €468 yearly Pro charge on ACC-47381 because the promo discount was not applied; says he registered before the promotion ended and asks for the original offer wording to be reviewed.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Rikard Velnquist\",\"currency\":null,\"source_quote\":\"Rikard Velnquist\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-47381\",\"currency\":null,\"source_quote\":\"ACC-47381\",\"current\":true},{\"field\":\"amount\",\"value\":\"468\",\"currency\":\"EUR\",\"source_quote\":\"charged at the standard rate of €468\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"The annual Pro subscription\",\"current\":true}],\"missing\":[{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"The email only says payment information was entered on 2 March; the charge date itself is not stated.\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 519,
+      "outputTokens": 1121,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

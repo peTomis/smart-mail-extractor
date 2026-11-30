@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f5a7107fd8a4be4310f6f28c311c8b04bd34bbfe29ab53a94a9a75174001d8e0",
+  "label": "gen-293",
+  "recordedAt": "2026-11-30T10:24:09.572Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"no_action\",\"secondary\":[],\"rationale\":\"Unsolicited vendor offer for outsourced sales development, which needs no handling by support.\"},\"summary\":\"Unsolicited offer from Crelvane Growth for outsourced sales development services.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Milo Brensworth\",\"currency\":null,\"source_quote\":\"Milo Brensworth\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Crelvane Growth\",\"currency\":null,\"source_quote\":\"Managing Partner, Crelvane Growth\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 362,
+      "outputTokens": 204,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

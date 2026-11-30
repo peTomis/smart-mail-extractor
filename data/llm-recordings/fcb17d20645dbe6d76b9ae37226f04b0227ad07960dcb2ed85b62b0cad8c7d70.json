@@ -1,0 +1,16 @@
+{
+  "fingerprint": "fcb17d20645dbe6d76b9ae37226f04b0227ad07960dcb2ed85b62b0cad8c7d70",
+  "label": "gen-283",
+  "recordedAt": "2026-11-30T10:23:57.252Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender asks whether Tallyo's standard agreement can accommodate a capped, index-linked price adjustment clause, which is a contract terms matter raised by their legal department.\"},\"summary\":\"Bernhard Dravenholt asks if the standard agreement can include an annual inflation-linked price adjustment capped at 4% per year, referencing an independent index.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Bernhard Dravenholt\",\"currency\":null,\"source_quote\":\"Bernhard\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 387,
+      "outputTokens": 268,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "ca070b73afe632ace3c7dc5e2b3044a0d414853db83070a99be34d86a97d8ebe",
+  "label": "gen-116",
+  "recordedAt": "2026-11-30T10:20:52.597Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender asks whether administrators can define additional company-wide holidays instead of per-employee leave records, expressing a need for functionality without assuming it exists.\"},\"summary\":\"Isak Ternqvist (Sweden calendar) asks if an admin can define extra company-wide holidays like 24 December instead of per-employee leave records.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Isak Ternqvist\",\"currency\":null,\"source_quote\":\"Isak\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-36948\",\"currency\":null,\"source_quote\":\"Account ACC-36948\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 413,
+      "outputTokens": 277,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

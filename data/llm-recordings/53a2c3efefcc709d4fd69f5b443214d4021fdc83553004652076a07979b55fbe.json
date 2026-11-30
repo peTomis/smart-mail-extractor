@@ -1,0 +1,16 @@
+{
+  "fingerprint": "53a2c3efefcc709d4fd69f5b443214d4021fdc83553004652076a07979b55fbe",
+  "label": "gen-140",
+  "recordedAt": "2026-11-30T10:21:18.843Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether an administrator can generate an export showing original timesheet entries and later amendments with timestamps, which is a question about using the product.\"},\"summary\":\"Asks if an admin can export original timesheet entries and amendments, with amendment times, as evidence for a client's hours dispute.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Goncalo Verdanes\",\"currency\":null,\"source_quote\":\"Goncalo Verdanes\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 426,
+      "outputTokens": 705,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

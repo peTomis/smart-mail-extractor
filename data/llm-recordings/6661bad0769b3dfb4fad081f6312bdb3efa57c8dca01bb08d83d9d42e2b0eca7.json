@@ -1,0 +1,16 @@
+{
+  "fingerprint": "6661bad0769b3dfb4fad081f6312bdb3efa57c8dca01bb08d83d9d42e2b0eca7",
+  "label": "gen-166",
+  "recordedAt": "2026-11-30T10:21:47.025Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"security_report\",\"secondary\":[],\"rationale\":\"The sender reports that a support agent disclosed confidential subscription pricing and discount details to an employee who is not authorised to see them, which is exposed data and takes precedence.\"},\"summary\":\"Complaint that a support agent disclosed subscription amount and negotiated discount to an unauthorised employee; asks for the conversation copy, an explanation of permission checks and escalation to a supervisor (ACC-84713).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Benoit Varlenc\",\"currency\":null,\"source_quote\":\"Benoit Varlenc\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-84713\",\"currency\":null,\"source_quote\":\"ACC-84713\",\"current\":true},{\"field\":\"occurred_at\",\"value\":\"2026-04-07\",\"currency\":null,\"source_quote\":\"yesterday\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 396,
+      "outputTokens": 809,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "1a68754294f0ad70e79a3981c234696ee7189e6f5d8c5189b1e8213feeb34718",
+  "label": "gen-254",
+  "recordedAt": "2026-11-30T10:23:25.542Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[\"account_update\"],\"rationale\":\"The sender says the latest payment was collected from the wrong department's card and asks for it to be reversed and collected again, which is a dispute about a charge, with a request to use a different payment method.\"},\"summary\":\"Helga Bravensen says the latest payment (INV-2026-1126, €96.00) was taken from the marketing department's card instead of finance's, and asks for it to be reversed and re-collected from the corporate payment method.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Helga Bravensen\",\"currency\":null,\"source_quote\":\"Helga Bravensen\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-1126\",\"currency\":null,\"source_quote\":\"INV-2026-1126\",\"current\":true},{\"field\":\"amount\",\"value\":\"96.00\",\"currency\":\"EUR\",\"source_quote\":\"€96.00\",\"current\":true},{\"field\":\"update_type\",\"value\":\"payment_method\",\"currency\":null,\"source_quote\":\"collected again from the appropriate corporate payment method\",\"current\":true},{\"field\":\"new_value\",\"value\":\"finance department's card\",\"currency\":null,\"source_quote\":\"the finance department's card\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"only 'latest payment' is mentioned, no date given\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 312,
+      "outputTokens": 1014,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

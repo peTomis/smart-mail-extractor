@@ -1,0 +1,16 @@
+{
+  "fingerprint": "e599bd68760266e8f0d15cf844d3dd81f00c81bbea25d32b71e3b1541025d47a",
+  "label": "gen-160",
+  "recordedAt": "2026-11-30T10:21:40.560Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[\"feature_request\"],\"rationale\":\"The sender appears to be a prospect comparing the Business plan with their existing system and asks whether Tallyo offers a link between customer receivables and project controls.\"},\"summary\":\"Laurent Trévanel (Clervonne Services) asks whether Tallyo can alert account managers when a customer's unpaid invoices exceed a credit limit; they are comparing the Business plan.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Laurent Trévanel\",\"currency\":null,\"source_quote\":\"Laurent Trévanel\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Clervonne Services\",\"currency\":null,\"source_quote\":\"Finance Director, Clervonne Services\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"We are currently comparing your Business plan with our existing system.\",\"current\":true}],\"missing\":[{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 372,
+      "outputTokens": 961,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

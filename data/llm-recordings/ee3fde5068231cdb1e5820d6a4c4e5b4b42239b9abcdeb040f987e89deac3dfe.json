@@ -1,0 +1,16 @@
+{
+  "fingerprint": "ee3fde5068231cdb1e5820d6a4c4e5b4b42239b9abcdeb040f987e89deac3dfe",
+  "label": "gen-038",
+  "recordedAt": "2026-11-30T10:19:33.735Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender disputes the overdue notice, saying invoice INV-2026-0219 was already paid, and asks for the payment to be allocated.\"},\"summary\":\"Orvantis Manufacturing disputes the overdue notice for INV-2026-0219, says it was paid in March, and asks for the payment to be allocated and the notice withdrawn.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Beatrice Lormetti\",\"currency\":null,\"source_quote\":\"Beatrice Lormetti\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Orvantis Manufacturing\",\"currency\":null,\"source_quote\":\"Orvantis Manufacturing\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-57386\",\"currency\":null,\"source_quote\":\"ACC-57386\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0219\",\"currency\":null,\"source_quote\":\"INV-2026-0219\",\"current\":true},{\"field\":\"amount\",\"value\":\"240.00\",\"currency\":\"EUR\",\"source_quote\":\"INV-2026-0219 for €240.00 was paid on 04/03/2026\",\"current\":false},{\"field\":\"amount\",\"value\":\"204.00\",\"currency\":\"EUR\",\"source_quote\":\"transfer dated 06/03/2026 for €204.00\",\"current\":false},{\"field\":\"charge_date\",\"value\":\"2026-03-04\",\"currency\":null,\"source_quote\":\"INV-2026-0219 for €240.00 was paid on 04/03/2026\",\"current\":false},{\"field\":\"charge_date\",\"value\":\"2026-03-06\",\"currency\":null,\"source_quote\":\"transfer dated 06/03/2026 for €204.00\",\"current\":false}],\"missing\":[{\"field\":\"amount\",\"reason\":\"conflicting values: €240.00 for the invoice payment and €204.00 for the attached transfer; the sender does not say which is correct\"},{\"field\":\"charge_date\",\"reason\":\"conflicting values: payment said to be made on 04/03/2026, but the attached transfer confirmation is dated 06/03/2026; the sender does not say which is correct\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 552,
+      "outputTokens": 1588,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

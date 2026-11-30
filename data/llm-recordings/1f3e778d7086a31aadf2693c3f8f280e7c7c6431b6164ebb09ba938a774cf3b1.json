@@ -1,0 +1,16 @@
+{
+  "fingerprint": "1f3e778d7086a31aadf2693c3f8f280e7c7c6431b6164ebb09ba938a774cf3b1",
+  "label": "gen-229",
+  "recordedAt": "2026-11-30T10:22:55.447Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"subscription_change\",\"secondary\":[],\"rationale\":\"The existing customer accepts the early renewal offer and asks Tallyo to confirm that the payment extends the current expiry date from 31/08/2026 to 31/08/2027.\"},\"summary\":\"Existing customer accepts the 10% early renewal discount and asks Tallyo to confirm the expiry date moves from 31/08/2026 to 31/08/2027.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Mikkel Drovensen\",\"currency\":null,\"source_quote\":\"Mikkel Drovensen\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-47219\",\"currency\":null,\"source_quote\":\"ACC-47219\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"the sender gives no deadline; the 30 April date is part of Tallyo's earlier offer\"},{\"field\":\"effective_date\",\"reason\":\"the new period should start after the existing contract ends, but no single start date is stated\"},{\"field\":\"current_plan\",\"reason\":\"not mentioned\"},{\"field\":\"requested_plan\",\"reason\":\"not mentioned\"},{\"field\":\"billing_frequency\",\"reason\":\"not stated by the sender\"},{\"field\":\"seats\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 373,
+      "outputTokens": 1016,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

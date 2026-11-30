@@ -1,0 +1,16 @@
+{
+  "fingerprint": "e8cd2260fed4f6660eaf823b34e00085a7598b9df7f1577fc0c81190b125947b",
+  "label": "gen-178",
+  "recordedAt": "2026-11-30T10:21:51.907Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[\"feature_request\"],\"rationale\":\"The sender asks whether a documented full-account export format exists and how to get a complete export with identifiers, which is a question about product capability, with an implied need for a relational export.\"},\"summary\":\"Rianne Veldsma (ACC-38491) asks for a full-account data export with identifiers, and whether a documented export format exists, ahead of migrating to another system by 30 June.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Rianne Veldsma\",\"currency\":null,\"source_quote\":\"Rianne Veldsma\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-38491\",\"currency\":null,\"source_quote\":\"Account ACC-38491.\",\"current\":true},{\"field\":\"effective_date\",\"value\":\"2026-06-30\",\"currency\":null,\"source_quote\":\"We expect to complete the migration by 30 June\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 396,
+      "outputTokens": 331,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

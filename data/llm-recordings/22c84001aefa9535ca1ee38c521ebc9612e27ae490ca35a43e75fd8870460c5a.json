@@ -1,0 +1,16 @@
+{
+  "fingerprint": "22c84001aefa9535ca1ee38c521ebc9612e27ae490ca35a43e75fd8870460c5a",
+  "label": "gen-277",
+  "recordedAt": "2026-11-30T10:23:54.800Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_update\",\"secondary\":[],\"rationale\":\"The sender asks for advance direct debit notifications to be enabled, which is a change to stored communication preferences.\"},\"summary\":\"Klara Brenschel (ACC-83147) reports no advance notice for the 186,00 EUR direct debit collected on Monday and asks for these notifications to be enabled.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Klara Brenschel\",\"currency\":null,\"source_quote\":\"Klara Brenschel\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-83147\",\"currency\":null,\"source_quote\":\"ACC-83147\",\"current\":true},{\"field\":\"amount\",\"value\":\"186\",\"currency\":\"EUR\",\"source_quote\":\"186,00 EUR\",\"current\":true},{\"field\":\"charge_date\",\"value\":\"2026-04-27\",\"currency\":null,\"source_quote\":\"collected on Monday\",\"current\":true},{\"field\":\"update_type\",\"value\":\"communication_preferences\",\"currency\":null,\"source_quote\":\"Can these notifications be enabled?\",\"current\":true},{\"field\":\"new_value\",\"value\":\"advance notice of collection dates and amounts\",\"currency\":null,\"source_quote\":\"advance notice of collection dates and amounts\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 301,
+      "outputTokens": 1168,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

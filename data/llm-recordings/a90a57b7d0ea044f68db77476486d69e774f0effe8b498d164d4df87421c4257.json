@@ -1,0 +1,16 @@
+{
+  "fingerprint": "a90a57b7d0ea044f68db77476486d69e774f0effe8b498d164d4df87421c4257",
+  "label": "gen-217",
+  "recordedAt": "2026-11-30T10:22:37.184Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender is an investment firm proposing an acquisition of or investment in Tallyo, a genuine message outside the defined categories (partnership-like approach).\"},\"summary\":\"Aldervane Capital (Oscar Brenwald) expresses interest in a majority investment or acquisition of Tallyo and asks that the message be forwarded to a shareholder representative.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Oscar Brenwald\",\"currency\":null,\"source_quote\":\"From: Oscar Brenwald <oscar.brenwald@example.org>\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Aldervane Capital\",\"currency\":null,\"source_quote\":\"I represent Aldervane Capital\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"amount\",\"reason\":\"not mentioned\"},{\"field\":\"refund_amount\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"},{\"field\":\"vat_number\",\"reason\":\"not mentioned\"},{\"field\":\"iban\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"not mentioned\"},{\"field\":\"requested_plan\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"billing_frequency\",\"reason\":\"not mentioned\"},{\"field\":\"seats\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned\"},{\"field\":\"update_type\",\"reason\":\"not mentioned\"},{\"field\":\"new_value\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 362,
+      "outputTokens": 668,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

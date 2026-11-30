@@ -1,0 +1,16 @@
+{
+  "fingerprint": "39d5ac2d4f83ceb8106982b618f61709c4c6f22a3894ba1f01ff65aed9e1fc64",
+  "label": "gen-250",
+  "recordedAt": "2026-11-30T10:23:16.546Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender represents a company proposing a territorial distribution partnership, which is a partnership enquiry outside the listed categories and not a prospect buying the product.\"},\"summary\":\"Alicja Zervanska of Vornex Distribution proposes a territorial distribution agreement for the Polish market and asks to be directed to channel sales.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Alicja Zervanska\",\"currency\":null,\"source_quote\":\"Alicja Zervanska\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Vornex Distribution\",\"currency\":null,\"source_quote\":\"Vornex Distribution\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 432,
+      "outputTokens": 240,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

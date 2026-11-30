@@ -1,0 +1,16 @@
+{
+  "fingerprint": "ecc3e66d9f9252427baf2f038b4c8a0dfe31ade932285c2f81ae4debc051171c",
+  "label": "gen-081",
+  "recordedAt": "2026-11-30T10:20:12.691Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender questions a subscription price increase from €39 to €49 and asks when and how it was announced, which is a dispute about a charge.\"},\"summary\":\"Customer questions Pro subscription price increase from €39 to €49 with no notification and asks for a copy of the notice (ACC-52794, INV-2026-0617).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Alessandro Vercanti\",\"currency\":null,\"source_quote\":\"Alessandro\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-52794\",\"currency\":null,\"source_quote\":\"ACC-52794\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0617\",\"currency\":null,\"source_quote\":\"INV-2026-0617\",\"current\":true},{\"field\":\"amount\",\"value\":\"49\",\"currency\":\"EUR\",\"source_quote\":\"from €39 to €49\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"Our monthly Pro subscription\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned; the email only says the increase was noticed this morning while reconciling expenses, not when the charge was made\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 386,
+      "outputTokens": 459,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

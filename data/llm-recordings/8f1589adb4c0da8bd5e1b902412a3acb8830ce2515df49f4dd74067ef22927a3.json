@@ -1,0 +1,16 @@
+{
+  "fingerprint": "8f1589adb4c0da8bd5e1b902412a3acb8830ce2515df49f4dd74067ef22927a3",
+  "label": "gen-192",
+  "recordedAt": "2026-11-30T10:22:05.022Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender from Braventy proposes a joint marketing webinar partnership, which is a genuine message outside the other categories.\"},\"summary\":\"Amira Velkassen of Braventy proposes a joint educational webinar with Tallyo and asks to discuss possible dates in June.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Amira Velkassen\",\"currency\":null,\"source_quote\":\"Amira Velkassen\\nGrowth Partnerships, Braventy\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Braventy\",\"currency\":null,\"source_quote\":\"I'm reaching out from Braventy\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned; only 'June' is mentioned as a possible webinar timeframe, not a deadline\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 423,
+      "outputTokens": 306,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

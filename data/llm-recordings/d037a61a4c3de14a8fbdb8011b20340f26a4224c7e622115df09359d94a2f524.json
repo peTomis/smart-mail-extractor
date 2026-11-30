@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d037a61a4c3de14a8fbdb8011b20340f26a4224c7e622115df09359d94a2f524",
+  "label": "gen-242",
+  "recordedAt": "2026-11-30T10:23:09.077Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect evaluating Tallyo who disputes a replacement quotation and asks for the original price to be honoured, otherwise the evaluation is closed.\"},\"summary\":\"Prospect says the replacement quotation (€2,340) is well above the original (€1,800) and asks Tallyo to honour the original price or the evaluation is closed.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Colin Brackenford\",\"currency\":null,\"source_quote\":\"Colin Brackenford\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"no exact number given; only 'the same number of users'\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 345,
+      "outputTokens": 661,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

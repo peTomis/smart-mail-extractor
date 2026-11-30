@@ -1,0 +1,16 @@
+{
+  "fingerprint": "353653ceea268d3749571e1c27f8b7ed25ba2896fd5d3fe06730ea3a1b667892",
+  "label": "gen-098",
+  "recordedAt": "2026-11-30T10:20:36.093Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether the timer can split automatically at midnight or whether they must stop and restart it at 00:00.\"},\"summary\":\"Customer asks if the timer can split time automatically at midnight, since a 21:00-02:00 shift was booked entirely on the previous day.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Milos Vardeski\",\"currency\":null,\"source_quote\":\"Milos Vardeski\",\"current\":true},{\"field\":\"occurred_at\",\"value\":\"2026-03-25\",\"currency\":null,\"source_quote\":\"Yesterday\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 312,
+      "outputTokens": 855,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f2776bba45f01cf79af946752e6fd200031c559277cb2a8f053c8b83818d4463",
+  "label": "gen-210",
+  "recordedAt": "2026-11-30T10:22:31.033Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender has accepted a quotation and asks for bank transfer instructions and the payment reference, which is a quote-related sales request rather than a dispute or a change to an existing subscription.\"},\"summary\":\"Accepted quotation QT-2026-0184 (1.080,00 EUR); asks for bank transfer instructions and the payment reference.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Milos Kervanec\",\"currency\":null,\"source_quote\":\"Milos Kervanec\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-64291\",\"currency\":null,\"source_quote\":\"ACC-64291\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"no date by which an answer or action is needed; only says the accountant plans to release funds 'tomorrow'\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 319,
+      "outputTokens": 830,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

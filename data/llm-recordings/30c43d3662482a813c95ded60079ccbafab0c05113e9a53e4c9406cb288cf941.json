@@ -1,0 +1,16 @@
+{
+  "fingerprint": "30c43d3662482a813c95ded60079ccbafab0c05113e9a53e4c9406cb288cf941",
+  "label": "gen-076",
+  "recordedAt": "2026-11-30T10:20:10.490Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether an endpoint or scheduled export can return project-level revenue, labour cost and margin across a whole workspace, and whether Business would enable it; the upgrade is explicitly on hold, so it is not a subscription change.\"},\"summary\":\"Existing customer asks if an API endpoint or scheduled export can return project-level profitability data across a workspace, and if upgrading two accounts to Business would enable it (no upgrade yet).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Sebastian Orvellan\",\"currency\":null,\"source_quote\":\"Sebastian Orvellan\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned; the sender only refers to 'our agency' without naming it\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned; the sender refers to six workspaces but gives no account IDs\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 532,
+      "outputTokens": 815,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "e6d429b170952e87cc8af68d3bc5fe2beaa73504ad56502baa8229fc60d718bf",
+  "label": "gen-124",
+  "recordedAt": "2026-11-30T10:21:04.461Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[\"billing_issue\"],\"rationale\":\"The sender mainly asks to reschedule an onboarding training session, which none of the defined intents covers, and also asks whether rescheduling carries an extra charge.\"},\"summary\":\"Paula Dornes asks to move tomorrow's onboarding session to Wednesday 8 April and asks if rescheduling costs extra (account ACC-72416, booking ONB-26147).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Paula Dornes\",\"currency\":null,\"source_quote\":\"Paula Dornes\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-72416\",\"currency\":null,\"source_quote\":\"Account ACC-72416\",\"current\":true},{\"field\":\"amount\",\"value\":\"180\",\"currency\":\"EUR\",\"source_quote\":\"We paid the €180 onboarding fee last month.\",\"current\":true}],\"missing\":[{\"field\":\"charge_date\",\"reason\":\"The email only says the fee was paid \\\"last month\\\", which cannot be resolved to a single day.\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 357,
+      "outputTokens": 1155,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

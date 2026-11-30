@@ -1,0 +1,16 @@
+{
+  "fingerprint": "4e5554c0cc050d29d78a3195f39d54112adf94004379d35472370e39d17fcdc0",
+  "label": "gen-248",
+  "recordedAt": "2026-11-30T10:23:14.262Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender asks whether five group companies with a combined 113 users qualify for Tallyo's volume discount, a pre-purchase pricing question.\"},\"summary\":\"Ida Halmviken asks whether five companies under one holding with 113 combined users qualify for the 100+ user volume discount, or whether a single legal entity must buy all licences.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Ida Halmviken\",\"currency\":null,\"source_quote\":\"Ida\",\"current\":true},{\"field\":\"seats\",\"value\":\"113\",\"currency\":null,\"source_quote\":\"Our combined licensed headcount is 113 users.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned; the sender refers to five companies without naming any\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not stated as a prospect team size; only the combined licensed headcount is given\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 378,
+      "outputTokens": 359,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

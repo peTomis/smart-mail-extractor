@@ -1,0 +1,16 @@
+{
+  "fingerprint": "e389b2aa50d94e278a30bde62e5d47b49cb615b95ca8b34068e4cd651bb95dfc",
+  "label": "gen-106",
+  "recordedAt": "2026-11-30T10:20:43.681Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_update\",\"secondary\":[],\"rationale\":\"The sender wants the purchase order reference PO-26-1849 added to the invoice document, which is a change to stored billing data.\"},\"summary\":\"Customer asks for purchase order PO-26-1849 to appear on invoice INV-2026-0701, which is blocked for payment without it.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Soren Veldmark\",\"currency\":null,\"source_quote\":\"Soren\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-18364\",\"currency\":null,\"source_quote\":\"ACC-18364\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0701\",\"currency\":null,\"source_quote\":\"INV-2026-0701\",\"current\":true},{\"field\":\"update_type\",\"value\":\"other\",\"currency\":null,\"source_quote\":\"it must appear on the invoice document itself\",\"current\":true},{\"field\":\"new_value\",\"value\":\"PO-26-1849\",\"currency\":null,\"source_quote\":\"Please use PO-26-1849, not the purchase order from last year.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 380,
+      "outputTokens": 427,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

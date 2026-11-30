@@ -1,0 +1,16 @@
+{
+  "fingerprint": "ae42fd383f9195d673d7ab3259153bd23163bcea16a6e28c2d0ec688b41f8c77",
+  "label": "gen-230",
+  "recordedAt": "2026-11-30T10:22:51.580Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender asks for the best price for 12 Pro licences paid 24 months upfront, a pricing question before buying, so it is a sales inquiry.\"},\"summary\":\"Noemi Sarvelli asks for the best price for 12 Pro licences paid 24 months upfront, citing a grant to be spent by end of June.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Noemi Sarvelli\",\"currency\":null,\"source_quote\":\"Noemi Sarvelli\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"12 Pro licences\",\"current\":true},{\"field\":\"seats\",\"value\":\"12\",\"currency\":null,\"source_quote\":\"12 Pro licences\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned; only the number of licences is given\"},{\"field\":\"deadline\",\"reason\":\"only 'by the end of June' is given for spending the grant, which does not resolve to a single day and is not a deadline for an answer\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 294,
+      "outputTokens": 384,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

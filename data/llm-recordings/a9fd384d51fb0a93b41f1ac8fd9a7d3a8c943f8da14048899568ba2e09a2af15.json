@@ -1,0 +1,16 @@
+{
+  "fingerprint": "a9fd384d51fb0a93b41f1ac8fd9a7d3a8c943f8da14048899568ba2e09a2af15",
+  "label": "gen-013",
+  "recordedAt": "2026-11-30T10:18:58.402Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_access\",\"secondary\":[],\"rationale\":\"The sender needs ownership of the account transferred because the former owner is unreachable and asks what documentation is required.\"},\"summary\":\"Managing director asks what documentation Tallyo needs to transfer account ownership, as the former owner has left and her mailbox is disabled.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Ruben Veldrik\",\"currency\":null,\"source_quote\":\"Ruben Veldrik\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-76251\",\"currency\":null,\"source_quote\":\"ACC-76251\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 521,
+      "outputTokens": 714,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

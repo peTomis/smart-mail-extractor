@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b0ffa5085faea829e6fa1bd801985995924e708ced5b082e93048746d7838054",
+  "label": "gen-088",
+  "recordedAt": "2026-11-30T10:20:26.753Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports activity log entries attributed to him that he did not perform and asks whether API token activity appearing under his name is expected, while explicitly not yet treating it as unauthorised access.\"},\"summary\":\"Dimitri Vorlenko (ACC-49286) asks whether 17 project updates logged under his name at about 02:14 could come from his API token, and asks for browser vs API activity to be distinguished.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Dimitri Vorlenko\",\"currency\":null,\"source_quote\":\"Dimitri Vorlenko\\nTechnical Lead\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-49286\",\"currency\":null,\"source_quote\":\"ACC-49286\",\"current\":true},{\"field\":\"occurred_at\",\"value\":\"2026-03-25\",\"currency\":null,\"source_quote\":\"approximately 02:14 this morning\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned; no error message quoted\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 397,
+      "outputTokens": 934,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

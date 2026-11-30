@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b41480e2530c949a590ea6e92d2292b4f6729a81dc80359f0fbb7710a6939e02",
+  "label": "gen-103",
+  "recordedAt": "2026-11-30T10:20:40.271Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that emails sent from the custom sending domain are rejected by the client's mail gateway because sender authentication fails, even though the domain shows as verified, and asks for message headers to investigate.\"},\"summary\":\"Mirela Stanovici reports client mail gateway rejecting messages from custom sending domain (sender authentication fails) and asks for headers of a failed delivery.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Mirela Stanovici\",\"currency\":null,\"source_quote\":\"Mirela\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"no verbatim error message given, only a description of sender authentication failure\"},{\"field\":\"occurred_at\",\"reason\":\"no specific time of the failed deliveries given\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 425,
+      "outputTokens": 316,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

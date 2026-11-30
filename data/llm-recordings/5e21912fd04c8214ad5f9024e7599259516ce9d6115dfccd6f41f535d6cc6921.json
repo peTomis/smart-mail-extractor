@@ -1,0 +1,16 @@
+{
+  "fingerprint": "5e21912fd04c8214ad5f9024e7599259516ce9d6115dfccd6f41f535d6cc6921",
+  "label": "gen-087",
+  "recordedAt": "2026-11-30T10:20:20.979Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_access\",\"secondary\":[],\"rationale\":\"The sender cannot log in because she lost the device with her two-factor authenticator and wants to regain access, possibly via verification by the company administrator.\"},\"summary\":\"Rosa Menvielle lost her phone with the authenticator app, has no recovery codes and asks to regain access today, possibly verified via the company administrator.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Rosa Menvielle\",\"currency\":null,\"source_quote\":\"Rosa\",\"current\":true},{\"field\":\"deadline\",\"value\":\"2026-03-25\",\"currency\":null,\"source_quote\":\"I'd really like to resolve this today\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 486,
+      "outputTokens": 275,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

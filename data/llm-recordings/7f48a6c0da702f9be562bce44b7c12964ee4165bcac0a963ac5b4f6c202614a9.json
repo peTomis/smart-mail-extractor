@@ -1,0 +1,16 @@
+{
+  "fingerprint": "7f48a6c0da702f9be562bce44b7c12964ee4165bcac0a963ac5b4f6c202614a9",
+  "label": "gen-273",
+  "recordedAt": "2026-11-30T10:23:47.291Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender sets a condition on accepting the standard subscription terms: the negotiated pricing schedule must be incorporated into the agreement as an annex, which is a contract terms matter.\"},\"summary\":\"Helene Bravencourt will accept the standard subscription terms only if the negotiated pricing schedule (unit prices, volume thresholds, renewal conditions) is incorporated as an annex.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Helene Bravencourt\",\"currency\":null,\"source_quote\":\"Helene Bravencourt\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 383,
+      "outputTokens": 769,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "8d04167f86b3590304d0c2101353ca3fc2bd71401bd7e4bee5c9872a778dc93c",
+  "label": "gen-138",
+  "recordedAt": "2026-11-30T10:21:14.193Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"security_report\",\"secondary\":[],\"rationale\":\"The sender reports a security disclosure about unauthenticated responses exposing internal workspace identifiers and infrastructure metadata, and asks about a responsible disclosure programme.\"},\"summary\":\"Security researcher reports unauthenticated responses exposing internal workspace identifiers and metadata; asks about disclosure programme and encrypted channel.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Eren Valdemir\",\"currency\":null,\"source_quote\":\"Eren\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 357,
+      "outputTokens": 299,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

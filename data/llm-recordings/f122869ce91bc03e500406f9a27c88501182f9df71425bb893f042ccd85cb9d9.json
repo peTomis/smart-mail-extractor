@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f122869ce91bc03e500406f9a27c88501182f9df71425bb893f042ccd85cb9d9",
+  "label": "gen-001",
+  "recordedAt": "2026-11-30T10:16:59.279Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks for invoice INV-2026-0042 to be reissued because it shows the old company name, which is a request about an invoice.\"},\"summary\":\"Elena Vardelli asks for invoice INV-2026-0042 to be reissued with the new company name Velmora Digital S.r.l. before 25/03/2026.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Elena Vardelli\",\"currency\":null,\"source_quote\":\"Elena Vardelli\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Velmora Digital S.r.l.\",\"currency\":null,\"source_quote\":\"Velmora Digital S.r.l.\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-58321\",\"currency\":null,\"source_quote\":\"ACC-58321\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0042\",\"currency\":null,\"source_quote\":\"INV-2026-0042\",\"current\":true},{\"field\":\"amount\",\"value\":\"49.00\",\"currency\":\"EUR\",\"source_quote\":\"€49.00\",\"current\":true},{\"field\":\"deadline\",\"value\":\"2026-03-25\",\"currency\":null,\"source_quote\":\"25/03/2026\",\"current\":true}],\"missing\":[{\"field\":\"charge_date\",\"reason\":\"not mentioned; only the invoice date (12/03/2026) is given, not a charge or payment date\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 399,
+      "outputTokens": 1147,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 4044
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d2ab7bca6b4754f14836abbeaaf42c58749846b64ec8eee3777c2a83dbb362dd",
+  "label": "gen-271",
+  "recordedAt": "2026-11-30T10:23:42.132Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is an agency asking for a quote on a prepaid package of 20 training hours, which is a pre-purchase quote request.\"},\"summary\":\"Anneli Vorkanen of Solvarin Advisory requests a quote for 20 hours of remote instructor-led training redeemable across customer workspaces over twelve months, and asks about participant limits per session.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Anneli Vorkanen\",\"currency\":null,\"source_quote\":\"Anneli Vorkanen\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Solvarin Advisory\",\"currency\":null,\"source_quote\":\"Solvarin Advisory\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 387,
+      "outputTokens": 345,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

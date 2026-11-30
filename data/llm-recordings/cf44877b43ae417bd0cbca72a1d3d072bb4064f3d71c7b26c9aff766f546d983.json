@@ -1,0 +1,16 @@
+{
+  "fingerprint": "cf44877b43ae417bd0cbca72a1d3d072bb4064f3d71c7b26c9aff766f546d983",
+  "label": "gen-161",
+  "recordedAt": "2026-11-30T10:21:40.735Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks for documentation of the original payment date and confirmation that the paid annual subscription belongs to the company, which concerns a payment and who it is attributed to.\"},\"summary\":\"Megan asks for documentation of the original payment date for the annual subscription, paid personally by a former director, and confirmation that it is assigned to the company, without disclosing his full card details.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Megan\",\"currency\":null,\"source_quote\":\"Megan\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-69527\",\"currency\":null,\"source_quote\":\"ACC-69527\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"amount\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned; the sender asks for the original payment date but does not give it\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 418,
+      "outputTokens": 773,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

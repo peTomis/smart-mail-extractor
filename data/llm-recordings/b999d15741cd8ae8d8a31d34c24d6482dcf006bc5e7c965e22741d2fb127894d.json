@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b999d15741cd8ae8d8a31d34c24d6482dcf006bc5e7c965e22741d2fb127894d",
+  "label": "gen-009",
+  "recordedAt": "2026-11-30T10:18:58.406Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"refund_request\",\"secondary\":[],\"rationale\":\"The sender explicitly asks for a refund of the difference between the agreed yearly price and the amount collected.\"},\"summary\":\"Greta Malsen (ACC-85139) asks for a refund of the difference between the agreed €490 yearly price and the amount collected on 05/03/2026; the email gives two amounts, 588 and 598.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Greta Malsen\",\"currency\":null,\"source_quote\":\"Greta Malsen\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-85139\",\"currency\":null,\"source_quote\":\"ACC-85139\",\"current\":true},{\"field\":\"charge_date\",\"value\":\"2026-03-05\",\"currency\":null,\"source_quote\":\"05/03/2026\",\"current\":true},{\"field\":\"amount\",\"value\":\"588\",\"currency\":\"EUR\",\"source_quote\":\"588,00 EUR\",\"current\":false},{\"field\":\"amount\",\"value\":\"598\",\"currency\":\"EUR\",\"source_quote\":\"€598\",\"current\":false}],\"missing\":[{\"field\":\"amount\",\"reason\":\"conflicting values: 588,00 EUR and €598 are both given as the amount collected, and neither is clearly the correct one\"},{\"field\":\"refund_amount\",\"reason\":\"the sender asks for the difference between €490 and the amount collected but gives no explicit figure, and the collected amount is conflicting\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 389,
+      "outputTokens": 1159,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

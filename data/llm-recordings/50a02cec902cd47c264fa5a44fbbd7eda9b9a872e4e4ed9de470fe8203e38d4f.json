@@ -1,0 +1,16 @@
+{
+  "fingerprint": "50a02cec902cd47c264fa5a44fbbd7eda9b9a872e4e4ed9de470fe8203e38d4f",
+  "label": "gen-282",
+  "recordedAt": "2026-11-30T10:23:55.649Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"subscription_change\",\"secondary\":[],\"rationale\":\"The sender asks Tallyo to waive subscription charges for an initial implementation month in exchange for a full-year commitment, which is a change to trial/billing terms.\"},\"summary\":\"Mireia Salvent asks whether subscription charges could be waived for about one month of implementation if they commit to a full year afterwards.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Mireia Salvent\",\"currency\":null,\"source_quote\":\"Mireia Salvent\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"if we commit to a full year afterwards\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"not mentioned\"},{\"field\":\"requested_plan\",\"reason\":\"not mentioned\"},{\"field\":\"seats\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 270,
+      "outputTokens": 363,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "cb7cbea57cdc9721cc1440b56446102af7a6e676414880ce9c703676ff7aea40",
+  "label": "gen-284",
+  "recordedAt": "2026-11-30T10:23:58.670Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender asks Tallyo for a tax residency certificate for 2026, which is a compliance document needed by their tax advisers before a payment can be released.\"},\"summary\":\"Diana Vornesca of Vornesca Technical Solutions (ACC-58492) requests a 2026 tax residency certificate before releasing the annual subscription payment.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Diana Vornesca\",\"currency\":null,\"source_quote\":\"Diana Vornesca\\nChief Accountant\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Vornesca Technical Solutions\",\"currency\":null,\"source_quote\":\"Purchaser: Vornesca Technical Solutions\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-58492\",\"currency\":null,\"source_quote\":\"Account: ACC-58492\",\"current\":true},{\"field\":\"amount\",\"value\":\"2640\",\"currency\":\"EUR\",\"source_quote\":\"2.640,00 EUR\",\"current\":true}],\"missing\":[{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 409,
+      "outputTokens": 378,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

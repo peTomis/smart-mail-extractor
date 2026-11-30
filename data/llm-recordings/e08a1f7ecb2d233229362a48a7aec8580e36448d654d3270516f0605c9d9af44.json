@@ -1,0 +1,16 @@
+{
+  "fingerprint": "e08a1f7ecb2d233229362a48a7aec8580e36448d654d3270516f0605c9d9af44",
+  "label": "gen-164",
+  "recordedAt": "2026-11-30T10:21:40.775Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[\"feature_request\"],\"rationale\":\"The sender asks whether archived teams can be hidden from the team filter while remaining available for historical reports, which is a question about how to configure the product.\"},\"summary\":\"Elsa Tavrel asks whether archived teams can be hidden from the team filter yet still be included in historical reports.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Elsa Tavrel\",\"currency\":null,\"source_quote\":\"Elsa Tavrel\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 323,
+      "outputTokens": 269,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "bd3ca758a527be7470d73814300d13cb855e44db21fc6d125ed3a232211f75b0",
+  "label": "gen-298",
+  "recordedAt": "2026-11-30T10:24:12.973Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender, an existing customer whose reseller has ceased trading, asks whether they can renew directly with Tallyo while keeping pricing and workspace, which is not a plan change, cancellation or any other defined intent.\"},\"summary\":\"Customer whose implementation partner ceased trading asks whether they can renew directly with Tallyo while keeping negotiated pricing and existing workspace (ACC-73168).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Lorenzo Bravetti\",\"currency\":null,\"source_quote\":\"Lorenzo Bravetti\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-73168\",\"currency\":null,\"source_quote\":\"ACC-73168\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 313,
+      "outputTokens": 287,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

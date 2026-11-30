@@ -1,0 +1,16 @@
+{
+  "fingerprint": "96129f30505d2d63323ae6a51f0fa602c7e1432ff052ecefa7785154197a25dd",
+  "label": "gen-272",
+  "recordedAt": "2026-11-30T10:23:43.485Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"refund_request\",\"secondary\":[],\"rationale\":\"The sender is chasing a confirmed refund of €348 that has not arrived and asks for the execution date and payment reference.\"},\"summary\":\"Dario Montalves says a confirmed €348 refund due by 18 April has not arrived and asks for the actual execution date and payment reference (ACC-71684).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Dario Montalves\",\"currency\":null,\"source_quote\":\"Dario Montalves\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-71684\",\"currency\":null,\"source_quote\":\"Account ACC-71684\",\"current\":true},{\"field\":\"refund_amount\",\"value\":\"348\",\"currency\":\"EUR\",\"source_quote\":\"a refund of €348\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned; no date by which the sender needs an answer is given\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 320,
+      "outputTokens": 368,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

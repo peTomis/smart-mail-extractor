@@ -1,0 +1,16 @@
+{
+  "fingerprint": "628b89981a32efdff66a0a5deff51ca5914556065d9699ae9dd1622d9a0159b8",
+  "label": "gen-235",
+  "recordedAt": "2026-11-30T10:22:59.367Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"no_action\",\"secondary\":[],\"rationale\":\"The sender is a marketplace vendor-acquisition team making an unsolicited offer to list Tallyo, which needs no handling.\"},\"summary\":\"Nadia Vernholt of Procurevane invites Tallyo to become an approved supplier on its business purchasing marketplace (7% commission, no listing fee).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Nadia Vernholt\",\"currency\":null,\"source_quote\":\"Nadia Vernholt\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Procurevane\",\"currency\":null,\"source_quote\":\"Procurevane\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 373,
+      "outputTokens": 557,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

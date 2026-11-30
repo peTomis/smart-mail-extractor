@@ -1,0 +1,16 @@
+{
+  "fingerprint": "9211756455d733417f68253f00b08f70bf182acadd8172a76258054c9047d529",
+  "label": "gen-156",
+  "recordedAt": "2026-11-30T10:21:33.932Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender is a student asking support staff to complete a dissertation survey, which is a research request outside the other categories.\"},\"summary\":\"Student asks support team members to fill in an anonymous dissertation questionnaire (about six minutes).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Bastian Crelmont\",\"currency\":null,\"source_quote\":\"From: Bastian Crelmont <bastian.crelmont@example.org>\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 320,
+      "outputTokens": 238,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f81007bc158baf2ae8bc9dfd500968149674307fd30db4245028f331e51680b4",
+  "label": "gen-004",
+  "recordedAt": "2026-11-30T10:17:08.047Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"Lukas is a prospect asking about yearly Pro pricing and product capabilities before buying, for a team of 23.\"},\"summary\":\"Prospect from Norvellan Engineering (23 people) asks about yearly Pro pricing, timesheet approval and invoice export, and wants to decide within two weeks.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Lukas Brenvik\",\"currency\":null,\"source_quote\":\"Lukas Brenvik\\nOperations Manager\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Norvellan Engineering\",\"currency\":null,\"source_quote\":\"Norvellan Engineering\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"yearly Pro subscription\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"yearly Pro subscription\",\"current\":true},{\"field\":\"team_size\",\"value\":\"23\",\"currency\":null,\"source_quote\":\"There are 23 of us\",\"current\":true},{\"field\":\"deadline\",\"value\":\"2026-03-28\",\"currency\":null,\"source_quote\":\"within the next two weeks\",\"current\":true}],\"missing\":[{\"field\":\"seats\",\"reason\":\"not mentioned as a requested number; the email says only about 18 of the 23 would record hours regularly, which is not a stated seat count\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 465,
+      "outputTokens": 1142,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

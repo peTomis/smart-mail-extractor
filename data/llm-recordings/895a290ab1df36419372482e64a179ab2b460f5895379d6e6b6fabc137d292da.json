@@ -1,0 +1,16 @@
+{
+  "fingerprint": "895a290ab1df36419372482e64a179ab2b460f5895379d6e6b6fabc137d292da",
+  "label": "gen-104",
+  "recordedAt": "2026-11-30T10:20:40.772Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender is an event organiser inviting a Tallyo representative to speak on a conference panel, which is a genuine message outside the defined categories.\"},\"summary\":\"Felix Hartoven invites a Tallyo leadership or product representative to speak on a panel at the Velstran Operations Forum in October.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Felix Hartoven\",\"currency\":null,\"source_quote\":\"Felix Hartoven\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"Sender's organisation is not named; only the event name (Velstran Operations Forum) is given.\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 385,
+      "outputTokens": 268,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

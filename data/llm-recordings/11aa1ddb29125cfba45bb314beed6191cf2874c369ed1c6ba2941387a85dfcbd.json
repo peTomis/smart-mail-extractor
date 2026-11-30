@@ -1,0 +1,16 @@
+{
+  "fingerprint": "11aa1ddb29125cfba45bb314beed6191cf2874c369ed1c6ba2941387a85dfcbd",
+  "label": "gen-078",
+  "recordedAt": "2026-11-30T10:20:14.191Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks Tallyo to verify the remaining balance of a credit note and apply it to the April invoice instead of refunding it, which is a question about a credit note rather than a refund request.\"},\"summary\":\"Teresa Molvarin asks to verify the remaining credit note balance and apply it to the April invoice instead of refunding to the closed card (ACC-39726).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Teresa Molvarin\",\"currency\":null,\"source_quote\":\"Teresa Molvarin\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-39726\",\"currency\":null,\"source_quote\":\"ACC-39726\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0296\",\"currency\":null,\"source_quote\":\"INV-2026-0296\",\"current\":true},{\"field\":\"amount\",\"value\":\"126.5\",\"currency\":\"EUR\",\"source_quote\":\"126,50 EUR\",\"current\":true}],\"missing\":[{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned; the only date given (11/03/2026) is the credit note issue date, not a charge date\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 501,
+      "outputTokens": 1158,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

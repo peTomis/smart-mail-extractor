@@ -1,0 +1,16 @@
+{
+  "fingerprint": "81f412704577ac589bafd10f4c400b74cb1e301aaae1eae8e86891e4826857fc",
+  "label": "gen-257",
+  "recordedAt": "2026-11-30T10:23:25.089Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender, a coworking network, proposes a partnership asking for a promotional code for its members, which is a genuine message outside the defined intents and not from a prospect buying for themselves.\"},\"summary\":\"Lotte Verdanek of Drovane Workrooms asks whether Tallyo would provide a dedicated promo code for their coworking members' benefits programme.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Lotte Verdanek\",\"currency\":null,\"source_quote\":\"Lotte Verdanek\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Drovane Workrooms\",\"currency\":null,\"source_quote\":\"Drovane Workrooms\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 380,
+      "outputTokens": 252,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

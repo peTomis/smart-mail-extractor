@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b3f5d0aca195152af8473aa2064519e256e0a6943724c49b9362b9fae6bfd5e8",
+  "label": "gen-173",
+  "recordedAt": "2026-11-30T10:21:48.809Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender asks whether Tallyo would support both decimal separators in numeric input, which is a request for new or changed functionality after the browser-language workaround failed for other employees.\"},\"summary\":\"Maja Nordevall reports that with Swedish regional settings the numeric keypad comma is rejected in decimal fields, and asks for support of both separators.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Maja Nordevall\",\"currency\":null,\"source_quote\":\"Maja Nordevall\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"no verbatim error message given; only says the application rejects the comma\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 394,
+      "outputTokens": 297,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

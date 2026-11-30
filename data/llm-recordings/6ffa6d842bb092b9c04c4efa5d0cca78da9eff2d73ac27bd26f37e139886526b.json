@@ -1,0 +1,16 @@
+{
+  "fingerprint": "6ffa6d842bb092b9c04c4efa5d0cca78da9eff2d73ac27bd26f37e139886526b",
+  "label": "gen-148",
+  "recordedAt": "2026-11-30T10:21:24.439Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender questions why the invoice of €70.21 matches neither the checkout price nor the subscription page price and asks for an explanation of the calculation.\"},\"summary\":\"Customer asks for an explanation of today's €70.21 invoice, which matches neither the 59,00 EUR checkout price nor the 69,00 EUR shown on the subscription page.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Silke Varnstedt\",\"currency\":null,\"source_quote\":\"Silke Varnstedt\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-91634\",\"currency\":null,\"source_quote\":\"ACC-91634\",\"current\":true},{\"field\":\"amount\",\"value\":\"70.21\",\"currency\":\"EUR\",\"source_quote\":\"Today's invoice is for €70.21\",\"current\":true},{\"field\":\"charge_date\",\"value\":\"2026-04-03\",\"currency\":null,\"source_quote\":\"Today's invoice\",\"current\":true}],\"missing\":[{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 371,
+      "outputTokens": 783,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

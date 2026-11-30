@@ -1,0 +1,16 @@
+{
+  "fingerprint": "7850a9e74e3b0ebf2b17dd7c4fe65529b7c12a1113b331d47d16575b0129beb1",
+  "label": "gen-010",
+  "recordedAt": "2026-11-30T10:18:50.217Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"no_action\",\"secondary\":[],\"rationale\":\"Unsolicited sponsored-content offer from a media company that needs no handling by support.\"},\"summary\":\"Oliver Dravell of Brivanta Media offers a sponsored content package for the European Productivity Software Guide 2026 and asks for the marketing contact.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Oliver Dravell\",\"currency\":null,\"source_quote\":\"Oliver Dravell\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Brivanta Media\",\"currency\":null,\"source_quote\":\"Brivanta Media\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 427,
+      "outputTokens": 527,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

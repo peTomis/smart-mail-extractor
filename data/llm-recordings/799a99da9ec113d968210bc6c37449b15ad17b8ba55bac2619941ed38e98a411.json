@@ -1,0 +1,16 @@
+{
+  "fingerprint": "799a99da9ec113d968210bc6c37449b15ad17b8ba55bac2619941ed38e98a411",
+  "label": "gen-213",
+  "recordedAt": "2026-11-30T10:22:35.779Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender asks, before placing an order, whether Tallyo can process the purchase under a VAT exemption, which is a pre-purchase inquiry rather than a dispute of an existing charge.\"},\"summary\":\"Marceline Dervaux asks for confirmation that a purchase can be processed under a VAT exemption (certificate VER-39418, attached) before ordering; account ACC-30784.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Marceline Dervaux\",\"currency\":null,\"source_quote\":\"Marceline Dervaux\\nFinancial Administration\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-30784\",\"currency\":null,\"source_quote\":\"Account ACC-30784.\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"BE8378487188\",\"currency\":null,\"source_quote\":\"Our fiscal identification number is BE8378487188.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned; the sender only refers to 'our institution' without naming it\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 377,
+      "outputTokens": 1019,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

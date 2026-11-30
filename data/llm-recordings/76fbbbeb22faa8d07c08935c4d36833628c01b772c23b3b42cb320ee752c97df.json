@@ -1,0 +1,16 @@
+{
+  "fingerprint": "76fbbbeb22faa8d07c08935c4d36833628c01b772c23b3b42cb320ee752c97df",
+  "label": "gen-118",
+  "recordedAt": "2026-11-30T10:20:55.015Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks how to settle an outstanding €79 payment left after a withdrawn bank dispute of the February card charge, so as to avoid paying the same invoice twice.\"},\"summary\":\"Customer asks whether to pay the outstanding €79 manually or wait for the February charge to be reinstated after a withdrawn bank dispute (ACC-45861).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Leander Vosk\",\"currency\":null,\"source_quote\":\"Leander Vosk\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-45861\",\"currency\":null,\"source_quote\":\"ACC-45861\",\"current\":true},{\"field\":\"amount\",\"value\":\"79\",\"currency\":\"EUR\",\"source_quote\":\"€79\",\"current\":true}],\"missing\":[{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"only 'February' is given, which cannot be resolved to a single day\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 326,
+      "outputTokens": 379,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "0b735b7e6d21960048ef6a1f84b24081253814cf56f15fc76a04b55baec1ab4a",
+  "label": "gen-048",
+  "recordedAt": "2026-11-30T10:19:36.703Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[\"technical_issue\"],\"rationale\":\"The sender explicitly asks where to change the language of emails sent from the company account, while also reporting that invitations and reminders arrive in German unexpectedly.\"},\"summary\":\"Andrei Veskoran (ACC-21096) asks where to change the language of company emails; invitations and weekly reminders arrive in German though nobody selected it.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Andrei Veskoran\",\"currency\":null,\"source_quote\":\"Andrei\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-21096\",\"currency\":null,\"source_quote\":\"ACC-21096\",\"current\":true}],\"missing\":[{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 305,
+      "outputTokens": 266,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

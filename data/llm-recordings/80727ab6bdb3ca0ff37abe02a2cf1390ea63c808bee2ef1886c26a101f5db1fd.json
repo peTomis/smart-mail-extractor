@@ -1,0 +1,16 @@
+{
+  "fingerprint": "80727ab6bdb3ca0ff37abe02a2cf1390ea63c808bee2ef1886c26a101f5db1fd",
+  "label": "gen-246",
+  "recordedAt": "2026-11-30T10:23:15.521Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender asks Tallyo to prepare a quotation for 10 Business users on annual billing to support a software grant application.\"},\"summary\":\"Aina Corvelas requests a quotation for 10 Business users on annual billing as supporting documents for a digitalisation grant (ref. GR-94271).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Aina Corvelas\",\"currency\":null,\"source_quote\":\"Aina Corvelas\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"10 Business users\",\"current\":true},{\"field\":\"seats\",\"value\":\"10\",\"currency\":null,\"source_quote\":\"10 Business users\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"annual billing\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned; only the number of users for the quotation is given\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 335,
+      "outputTokens": 819,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

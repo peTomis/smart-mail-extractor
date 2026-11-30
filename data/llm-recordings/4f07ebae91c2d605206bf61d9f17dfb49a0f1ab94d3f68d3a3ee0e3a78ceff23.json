@@ -1,0 +1,16 @@
+{
+  "fingerprint": "4f07ebae91c2d605206bf61d9f17dfb49a0f1ab94d3f68d3a3ee0e3a78ceff23",
+  "label": "gen-170",
+  "recordedAt": "2026-11-30T10:21:46.136Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether two duplicate user profiles can be merged while keeping timesheet approval history, which is a question about how to perform an action in the product.\"},\"summary\":\"Customer asks if two duplicate user profiles for one colleague can be merged without losing timesheet approval history (ACC-23781).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Saskia Van Lervent\",\"currency\":null,\"source_quote\":\"Saskia Van Lervent\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-23781\",\"currency\":null,\"source_quote\":\"ACC-23781\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 315,
+      "outputTokens": 253,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

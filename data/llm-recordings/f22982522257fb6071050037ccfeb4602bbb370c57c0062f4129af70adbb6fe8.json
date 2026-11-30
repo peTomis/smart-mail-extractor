@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f22982522257fb6071050037ccfeb4602bbb370c57c0062f4129af70adbb6fe8",
+  "label": "gen-074",
+  "recordedAt": "2026-11-30T10:20:04.511Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that a deleted customer still appears in the new project search, which is unexpected behaviour, and asks whether it is normal or an account problem.\"},\"summary\":\"Deleted customer still selectable in new project search and duplicates show; asks if normal soft-delete behaviour or account issue (ACC-85316)\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Filip\",\"currency\":null,\"source_quote\":\"Filip\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-85316\",\"currency\":null,\"source_quote\":\"ACC-85316\",\"current\":true},{\"field\":\"occurred_at\",\"value\":\"2026-03-22\",\"currency\":null,\"source_quote\":\"We deleted customer record yesterday\",\"current\":true}],\"missing\":[{\"field\":\"error_message\",\"reason\":\"not mentioned; no error message quoted\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 307,
+      "outputTokens": 320,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

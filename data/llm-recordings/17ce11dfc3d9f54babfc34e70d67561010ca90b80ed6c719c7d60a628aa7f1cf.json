@@ -1,0 +1,16 @@
+{
+  "fingerprint": "17ce11dfc3d9f54babfc34e70d67561010ca90b80ed6c719c7d60a628aa7f1cf",
+  "label": "gen-234",
+  "recordedAt": "2026-11-30T10:22:58.203Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender claims a referral reward credit that was not applied, which is not a charge dispute, refund, or any other listed category, so it falls outside the defined intents.\"},\"summary\":\"Jonas Kravelin says the €25 referral credit for referring a colleague has not appeared on account ACC-37184.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Jonas Kravelin\",\"currency\":null,\"source_quote\":\"Jonas Kravelin\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-37184\",\"currency\":null,\"source_quote\":\"My account is ACC-37184.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"The sender does not state his own company; Fervant Design is his colleague's company.\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 330,
+      "outputTokens": 269,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "7b2bfdc5df4e559af9ea04768e82476ebea566f5154c9d755ce8ef0e1241686b",
+  "label": "gen-241",
+  "recordedAt": "2026-11-30T10:23:11.001Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"subscription_change\",\"secondary\":[],\"rationale\":\"The sender wants all franchise subscriptions aligned to a common 1 January renewal date and asks for transitional subscription amounts to be calculated.\"},\"summary\":\"Freja Marvold asks to align renewals for ACC-14826, ACC-14831 and ACC-14907 to 1 January and for the transitional subscription amounts to be calculated.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Freja\",\"currency\":null,\"source_quote\":\"Freja\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-14826\",\"currency\":null,\"source_quote\":\"ACC-14826\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-14831\",\"currency\":null,\"source_quote\":\"ACC-14831\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-14907\",\"currency\":null,\"source_quote\":\"ACC-14907\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"1 January is the target renewal date, but the email does not say when the change takes effect and gives no year\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"not mentioned\"},{\"field\":\"requested_plan\",\"reason\":\"not mentioned\"},{\"field\":\"seats\",\"reason\":\"not mentioned\"},{\"field\":\"billing_frequency\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 382,
+      "outputTokens": 1107,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

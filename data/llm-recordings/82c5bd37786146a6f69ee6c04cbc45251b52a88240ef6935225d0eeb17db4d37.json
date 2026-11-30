@@ -1,0 +1,16 @@
+{
+  "fingerprint": "82c5bd37786146a6f69ee6c04cbc45251b52a88240ef6935225d0eeb17db4d37",
+  "label": "gen-071",
+  "recordedAt": "2026-11-30T10:20:05.411Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that the trusted-device setting keeps expiring every Monday despite ticking the remember-device box, which is unexpected behaviour.\"},\"summary\":\"Claudia Nervetti reports that the trusted-browser confirmation reappears every Monday even after ticking remember this device, and asks if it should last longer than seven days.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Claudia Nervetti\",\"currency\":null,\"source_quote\":\"Claudia Nervetti\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned; no error text quoted, only a recurring confirmation prompt\"},{\"field\":\"occurred_at\",\"reason\":\"recurring every Monday, cannot be resolved to a single date\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 339,
+      "outputTokens": 625,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "e96ed9d5acdea43b9b8f148f26d7d86fd074c5ed7f81eed8d755587bdb5c1cd4",
+  "label": "gen-171",
+  "recordedAt": "2026-11-30T10:21:46.597Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender questions a 39 EUR payment confirmation that has no matching bank or card transaction and asks whether account credit was used.\"},\"summary\":\"Customer received a 39 EUR payment confirmation today but sees no matching bank or card transaction; asks if account credit was used and how to record it.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Maelle Fervanne\",\"currency\":null,\"source_quote\":\"Maelle Fervanne\",\"current\":true},{\"field\":\"amount\",\"value\":\"39\",\"currency\":\"EUR\",\"source_quote\":\"39 EUR\",\"current\":true},{\"field\":\"charge_date\",\"value\":\"2026-04-08\",\"currency\":null,\"source_quote\":\"today\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 295,
+      "outputTokens": 324,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

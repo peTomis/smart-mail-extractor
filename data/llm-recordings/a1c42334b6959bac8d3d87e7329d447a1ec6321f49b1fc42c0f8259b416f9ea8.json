@@ -1,0 +1,16 @@
+{
+  "fingerprint": "a1c42334b6959bac8d3d87e7329d447a1ec6321f49b1fc42c0f8259b416f9ea8",
+  "label": "gen-152",
+  "recordedAt": "2026-11-30T10:21:31.861Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"security_report\",\"secondary\":[],\"rationale\":\"The sender received another company's invoice with its subscription amount and account reference, and asks whether their own invoices have also been sent to unrelated businesses, which points to exposed data.\"},\"summary\":\"Gisela Norenfeld (Solventa Workshop Supplies) received an invoice addressed to Dresval Engineering and asks for an investigation into whether their invoices were sent to other businesses.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Gisela Norenfeld\",\"currency\":null,\"source_quote\":\"Gisela\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Solventa Workshop Supplies\",\"currency\":null,\"source_quote\":\"we're Solventa Workshop Supplies\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0837\",\"currency\":null,\"source_quote\":\"Invoice INV-2026-0837\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned; the only account ID in the email belongs to another company\"},{\"field\":\"occurred_at\",\"reason\":\"the sender gives no time for when the problem happened\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 457,
+      "outputTokens": 980,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

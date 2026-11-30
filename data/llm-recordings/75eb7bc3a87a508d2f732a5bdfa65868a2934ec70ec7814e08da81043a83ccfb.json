@@ -1,0 +1,16 @@
+{
+  "fingerprint": "75eb7bc3a87a508d2f732a5bdfa65868a2934ec70ec7814e08da81043a83ccfb",
+  "label": "gen-268",
+  "recordedAt": "2026-11-30T10:23:40.442Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender sends a signed purchase order for a Tallyo quotation and asks Sales to confirm acceptance and the activation date, which is a prospect purchase and not a change to an existing subscription.\"},\"summary\":\"Purchasing contact sends signed PO PO-2026-8840 for quotation QT-2026-0342 and asks Sales to confirm acceptance and the requested activation date.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Elisabetta Varnossi\",\"currency\":null,\"source_quote\":\"Elisabetta Varnossi\\nPurchasing Department\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"DE764263390\",\"currency\":null,\"source_quote\":\"DE764263390\",\"current\":true},{\"field\":\"effective_date\",\"value\":\"2026-05-11\",\"currency\":null,\"source_quote\":\"Our requested delivery date is 11/05/2026.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 395,
+      "outputTokens": 831,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

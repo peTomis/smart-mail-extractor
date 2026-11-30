@@ -1,0 +1,16 @@
+{
+  "fingerprint": "312802b8a9ec026543080ba974eb68eb3481a7d4943835e4f2eaece913e31934",
+  "label": "gen-297",
+  "recordedAt": "2026-11-30T10:24:15.682Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender asks whether Tallyo would agree to a commercial arrangement, an early-termination option on annual subscriptions for a higher rate, in reply to a Sales message about annual pricing.\"},\"summary\":\"Ferdinand asks if Tallyo would offer an option to end the annual commitment early with 30 days' notice, for a premium of about 8%.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Ferdinand Velkorn\",\"currency\":null,\"source_quote\":\"Ferdinand\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 384,
+      "outputTokens": 660,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

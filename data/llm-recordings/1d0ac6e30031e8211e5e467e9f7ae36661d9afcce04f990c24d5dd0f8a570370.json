@@ -1,0 +1,16 @@
+{
+  "fingerprint": "1d0ac6e30031e8211e5e467e9f7ae36661d9afcce04f990c24d5dd0f8a570370",
+  "label": "gen-196",
+  "recordedAt": "2026-11-30T10:22:13.395Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks how processing fees apply to a two-instalment payment and requests a transaction breakdown to reconcile differing settlement amounts.\"},\"summary\":\"Luisa Montalveni asks whether the processing fee applies per instalment or once, and requests a transaction breakdown to reconcile settlement amounts (ACC-91752).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Luisa Montalveni\",\"currency\":null,\"source_quote\":\"Luisa Montalveni\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-91752\",\"currency\":null,\"source_quote\":\"ACC-91752\",\"current\":true}],\"missing\":[{\"field\":\"amount\",\"reason\":\"ambiguous: the email gives several different amounts (700 EUR paid, €690 gross, €677.80 received) and does not say which is the disputed charge\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 380,
+      "outputTokens": 936,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

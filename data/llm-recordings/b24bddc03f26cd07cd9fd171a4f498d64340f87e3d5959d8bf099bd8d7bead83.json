@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b24bddc03f26cd07cd9fd171a4f498d64340f87e3d5959d8bf099bd8d7bead83",
+  "label": "gen-033",
+  "recordedAt": "2026-11-30T10:19:20.250Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks what happens to existing projects if they downgrade without archiving, which is a question about how the product behaves; the downgrade itself was requested earlier and is the background to this question.\"},\"summary\":\"Petra Holvend objects to archiving 38 projects before downgrading from Business to Starter and asks what happens to existing projects if she downgrades without archiving.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Petra Holvend\",\"currency\":null,\"source_quote\":\"Petra\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-43806\",\"currency\":null,\"source_quote\":\"Our account is ACC-43806.\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"continue paying for Business indefinitely\",\"current\":true},{\"field\":\"requested_plan\",\"value\":\"Starter\",\"currency\":null,\"source_quote\":\"Can we move directly to Starter at renewal?\",\"current\":true}],\"missing\":[{\"field\":\"effective_date\",\"reason\":\"Downgrade is wanted 'at renewal' but no renewal date is given in the email\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 525,
+      "outputTokens": 386,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

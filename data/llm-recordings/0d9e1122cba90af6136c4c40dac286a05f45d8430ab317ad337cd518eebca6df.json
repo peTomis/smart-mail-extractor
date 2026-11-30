@@ -1,0 +1,16 @@
+{
+  "fingerprint": "0d9e1122cba90af6136c4c40dac286a05f45d8430ab317ad337cd518eebca6df",
+  "label": "gen-093",
+  "recordedAt": "2026-11-30T10:20:29.441Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_update\",\"secondary\":[\"technical_issue\"],\"rationale\":\"The sender mainly wants to stop marketing emails while keeping account and invoice emails, which is a change to communication preferences; the broken unsubscribe link is a secondary malfunction report.\"},\"summary\":\"Tessa Brinlow asks to stop product announcement emails but keep account and invoice emails; the unsubscribe link gives an error.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Tessa Brinlow\",\"currency\":null,\"source_quote\":\"Tessa Brinlow\",\"current\":true},{\"field\":\"update_type\",\"value\":\"communication_preferences\",\"currency\":null,\"source_quote\":\"Please stop sending me product announcements.\",\"current\":true},{\"field\":\"new_value\",\"value\":\"Stop product announcements, keep account and invoice emails\",\"currency\":null,\"source_quote\":\"I still need the account and invoice emails, just not the marketing stuff.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"the email says the unsubscribe link gives an error but does not give the error text\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 273,
+      "outputTokens": 840,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

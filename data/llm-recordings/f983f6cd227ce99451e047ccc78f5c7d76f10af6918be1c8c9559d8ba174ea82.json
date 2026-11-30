@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f983f6cd227ce99451e047ccc78f5c7d76f10af6918be1c8c9559d8ba174ea82",
+  "label": "gen-223",
+  "recordedAt": "2026-11-30T10:22:41.918Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect negotiating a quotation, asking Tallyo to lower the initial contract value to €900 before signing.\"},\"summary\":\"Prospect asks to reduce quoted annual contract value from 972 EUR to 900 EUR (excl. VAT) so they can sign immediately.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Lena Osterveldt\",\"currency\":null,\"source_quote\":\"Lena Osterveldt\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"exactly 900 EUR annually\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"no specific date given\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 326,
+      "outputTokens": 322,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

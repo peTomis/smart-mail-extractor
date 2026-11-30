@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b29a6c63bc082570a32f5d813de256d8fb015acd173a5bd42805f1cede9be25c",
+  "label": "gen-169",
+  "recordedAt": "2026-11-30T10:21:47.935Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether a separate reimbursement date exists in the system or the expense export, which is a question about using the product.\"},\"summary\":\"Pavel Drenkov asks whether the system has a reimbursement date separate from the approval date in the expense export.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Pavel Drenkov\",\"currency\":null,\"source_quote\":\"Pavel Drenkov\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 374,
+      "outputTokens": 553,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

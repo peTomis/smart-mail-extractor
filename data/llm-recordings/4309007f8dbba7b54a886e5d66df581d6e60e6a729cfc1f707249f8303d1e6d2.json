@@ -1,0 +1,16 @@
+{
+  "fingerprint": "4309007f8dbba7b54a886e5d66df581d6e60e6a729cfc1f707249f8303d1e6d2",
+  "label": "gen-252",
+  "recordedAt": "2026-11-30T10:23:18.416Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect currently with a competitor (Elvatrix) asking whether Tallyo offers a switching incentive or temporary discount before migrating.\"},\"summary\":\"Prospect with five prepaid months left at competitor Elvatrix asks if Tallyo offers a switching incentive or temporary reduction during the overlap.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Clara Norvelli\",\"currency\":null,\"source_quote\":\"Clara Norvelli\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 332,
+      "outputTokens": 285,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

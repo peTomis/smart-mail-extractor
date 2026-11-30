@@ -1,0 +1,16 @@
+{
+  "fingerprint": "17c21e29095d48af4ad4142b158f0e414fd48454cd1058b791493fbba46f478d",
+  "label": "gen-190",
+  "recordedAt": "2026-11-30T10:22:03.821Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether and how all outstanding approval responsibilities of a suspended user can be reassigned at once.\"},\"summary\":\"Customer asks how to reassign a suspended user's approver role for seven employees in bulk without reactivating the user.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Zuzana\",\"currency\":null,\"source_quote\":\"Zuzana\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 402,
+      "outputTokens": 266,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

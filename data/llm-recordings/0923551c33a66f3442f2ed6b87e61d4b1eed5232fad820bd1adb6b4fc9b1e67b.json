@@ -1,0 +1,16 @@
+{
+  "fingerprint": "0923551c33a66f3442f2ed6b87e61d4b1eed5232fad820bd1adb6b4fc9b1e67b",
+  "label": "gen-174",
+  "recordedAt": "2026-11-30T10:21:49.450Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[\"feature_request\"],\"rationale\":\"The sender first asks whether Tallyo invoices can be exported in UBL 2.1 / EN 16931 format, which is a question about how to perform an action, and also expresses a need for this functionality.\"},\"summary\":\"Customer asks whether Tallyo invoices can be exported in structured UBL 2.1 / EN 16931 format for a customer procurement portal (ACC-76139).\",\"fields\":[{\"field\":\"account_ids\",\"value\":\"ACC-76139\",\"currency\":null,\"source_quote\":\"ACC-76139\",\"current\":true},{\"field\":\"customer_name\",\"value\":\"Hector Montalver\",\"currency\":null,\"source_quote\":\"Hector Montalver\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 350,
+      "outputTokens": 261,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

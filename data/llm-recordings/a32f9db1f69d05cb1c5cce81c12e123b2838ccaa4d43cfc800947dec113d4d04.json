@@ -1,0 +1,16 @@
+{
+  "fingerprint": "a32f9db1f69d05cb1c5cce81c12e123b2838ccaa4d43cfc800947dec113d4d04",
+  "label": "gen-279",
+  "recordedAt": "2026-11-30T10:23:52.452Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks whether their existing account credit balance can be applied to a professional services purchase, which is a question about how credit/charges are handled rather than a refund, sales or how-to request.\"},\"summary\":\"Customer asks whether the 415 EUR credit on account ACC-39751 can be applied to a ~€300 custom implementation session or only to subscription invoices.\",\"fields\":[{\"field\":\"account_ids\",\"value\":\"ACC-39751\",\"currency\":null,\"source_quote\":\"ACC-39751\",\"current\":true},{\"field\":\"customer_name\",\"value\":\"Diederik Van Orven\",\"currency\":null,\"source_quote\":\"Diederik Van Orven\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"amount\",\"reason\":\"no charge or disputed amount; the 415 EUR is a credit balance and ~€300 is an approximate planned purchase\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 328,
+      "outputTokens": 387,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "4c633f80a3860778e896651a09d5b4eb0e3b039f359a90985458ce3612bb8d87",
+  "label": "gen-130",
+  "recordedAt": "2026-11-30T10:21:08.164Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether the API supports conditional writes using a version field or ETag to handle concurrent edits, which is a question about product capability and usage.\"},\"summary\":\"Maximilian Torweld asks whether the API supports conditional writes (version field or ETag) to avoid silent overwrites of concurrent time entry edits.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Maximilian Torweld\",\"currency\":null,\"source_quote\":\"Maximilian Torweld\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 385,
+      "outputTokens": 615,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d610c63354e482945c9cd0efc97890bfa1ed415d4c5055529643a0d4541ea4c7",
+  "label": "gen-251",
+  "recordedAt": "2026-11-30T10:23:18.821Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks Tallyo to locate a bank transfer that was made with an incorrect reference and match it to invoice INV-2026-1084, which is a question about a payment.\"},\"summary\":\"Emil Strandven asks Tallyo to locate a 612.00 EUR transfer dated 21/04/2026 that carried the wrong reference, to be matched to INV-2026-1084.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Emil Strandven\",\"currency\":null,\"source_quote\":\"Emil\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-1084\",\"currency\":null,\"source_quote\":\"Correct invoice: INV-2026-1084\",\"current\":true},{\"field\":\"amount\",\"value\":\"612\",\"currency\":\"EUR\",\"source_quote\":\"Amount: 612,00 EUR\",\"current\":true},{\"field\":\"charge_date\",\"value\":\"2026-04-21\",\"currency\":null,\"source_quote\":\"Value date: 21/04/2026\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 406,
+      "outputTokens": 417,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

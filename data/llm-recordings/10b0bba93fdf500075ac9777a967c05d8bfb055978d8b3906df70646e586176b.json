@@ -1,0 +1,16 @@
+{
+  "fingerprint": "10b0bba93fdf500075ac9777a967c05d8bfb055978d8b3906df70646e586176b",
+  "label": "gen-177",
+  "recordedAt": "2026-11-30T10:21:54.281Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that dragging time blocks between days in the calendar view no longer works and now selects text instead.\"},\"summary\":\"Aurel Vernescu reports that dragging time blocks between days in the calendar view no longer works and asks if the feature was removed.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Aurel Vernescu\",\"currency\":null,\"source_quote\":\"Aurel Vernescu\",\"current\":true}],\"missing\":[{\"field\":\"occurred_at\",\"reason\":\"ambiguous: 'Before yesterday' does not identify a single day when the problem started\"},{\"field\":\"error_message\",\"reason\":\"not mentioned; no error message is quoted\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 311,
+      "outputTokens": 688,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d581459772a5cca583778d04e389b31bec6d45c66e6f1b5f167137ed9f1359ce",
+  "label": "gen-180",
+  "recordedAt": "2026-11-30T10:21:55.899Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether resource identifiers stay stable across API versions and whether both versions can run in parallel, which are questions about using and migrating the product rather than a malfunction or a new feature request.\"},\"summary\":\"Frida Ostelvik (Velkrona Systems) asks whether invoice and time-entry IDs stay stable after the API migration and whether both API versions can be used in parallel.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Frida Ostelvik\",\"currency\":null,\"source_quote\":\"Frida Ostelvik\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Velkrona Systems\",\"currency\":null,\"source_quote\":\"Velkrona Systems\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"amount\",\"reason\":\"not mentioned\"},{\"field\":\"refund_amount\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"},{\"field\":\"vat_number\",\"reason\":\"not mentioned\"},{\"field\":\"iban\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"not mentioned\"},{\"field\":\"requested_plan\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"billing_frequency\",\"reason\":\"not mentioned\"},{\"field\":\"seats\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned\"},{\"field\":\"update_type\",\"reason\":\"not mentioned\"},{\"field\":\"new_value\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 438,
+      "outputTokens": 661,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "4032b2616e23912a034372da9a87245ec697168ca34e774a3cd8d0bb73277dd8",
+  "label": "gen-025",
+  "recordedAt": "2026-11-30T10:19:13.870Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender asks Tallyo to add configurable mandatory fields to time entries and asks whether this is on the roadmap.\"},\"summary\":\"Katrin Solvander (Eldravik Research Collective) requests configurable mandatory fields (e.g. funding code, work package) on time entries and asks about the roadmap.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Katrin Solvander\",\"currency\":null,\"source_quote\":\"Katrin\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Eldravik Research Collective\",\"currency\":null,\"source_quote\":\"Eldravik Research Collective\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"not mentioned\"},{\"field\":\"seats\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 448,
+      "outputTokens": 339,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

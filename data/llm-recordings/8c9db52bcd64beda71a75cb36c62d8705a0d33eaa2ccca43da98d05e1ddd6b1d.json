@@ -1,0 +1,16 @@
+{
+  "fingerprint": "8c9db52bcd64beda71a75cb36c62d8705a0d33eaa2ccca43da98d05e1ddd6b1d",
+  "label": "gen-281",
+  "recordedAt": "2026-11-30T10:23:58.507Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"A partner sends their own commission invoice to the finance team and asks for acknowledgement of receipt, which fits none of the defined intents.\"},\"summary\":\"Partner Niklas Vervander (Vervander Consulting) sends the April commission invoice PIN-79031 and asks for acknowledgement of receipt.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Niklas Vervander\",\"currency\":null,\"source_quote\":\"Niklas Vervander\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Vervander Consulting\",\"currency\":null,\"source_quote\":\"Beneficiary: Vervander Consulting\",\"current\":true},{\"field\":\"iban\",\"value\":\"ES6731710593530714279726\",\"currency\":null,\"source_quote\":\"IBAN: ES6731710593530714279726\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"ESR7028227S\",\"currency\":null,\"source_quote\":\"VAT number: ESR7028227S\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned; only a partner reference (PR-71149) is given, which is not a Tallyo account ID\"},{\"field\":\"invoice_number\",\"reason\":\"the invoice number PIN-79031 is the partner's own invoice, not a Tallyo invoice number\"},{\"field\":\"deadline\",\"reason\":\"not mentioned; only payment terms of 30 days are given\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 423,
+      "outputTokens": 1030,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

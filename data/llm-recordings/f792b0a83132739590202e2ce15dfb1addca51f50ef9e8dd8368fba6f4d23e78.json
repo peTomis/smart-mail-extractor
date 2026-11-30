@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f792b0a83132739590202e2ce15dfb1addca51f50ef9e8dd8368fba6f4d23e78",
+  "label": "gen-247",
+  "recordedAt": "2026-11-30T10:23:16.333Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"no_action\",\"secondary\":[],\"rationale\":\"The sender, a prospect, says the project is on hold until next year and asks to close the sales opportunity, so there is no active sales request and nothing for support to handle.\"},\"summary\":\"Prospect Arthur Delwick says the project is on hold until next year and asks to close the sales opportunity.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Arthur Delwick\",\"currency\":null,\"source_quote\":\"Arthur Delwick\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 293,
+      "outputTokens": 574,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

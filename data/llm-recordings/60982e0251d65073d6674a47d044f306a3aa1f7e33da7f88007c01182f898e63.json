@@ -1,0 +1,16 @@
+{
+  "fingerprint": "60982e0251d65073d6674a47d044f306a3aa1f7e33da7f88007c01182f898e63",
+  "label": "gen-162",
+  "recordedAt": "2026-11-30T10:21:37.955Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports unexpected behaviour: project names were saved in a translated language after the browser auto-translated the interface, and asks if it is a known issue.\"},\"summary\":\"Katja Brelling reports project names saved in translated English instead of German after browser auto-translation of the Tallyo interface; asks if this is a known issue.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Katja Brelling\",\"currency\":null,\"source_quote\":\"Katja Brelling\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"no error message quoted\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned; no specific time given for when the problem happened\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 319,
+      "outputTokens": 289,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "289536a65152bb3943883a78595399a2fe2c2c9b58597221ad879372b18ed713",
+  "label": "gen-122",
+  "recordedAt": "2026-11-30T10:20:57.349Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[\"feature_request\"],\"rationale\":\"The sender mainly asks whether and how a billing-only login can be created for an external accountant, and whether it counts as a paid user; the need for restricted access may also express a need for functionality.\"},\"summary\":\"Antoine asks if his external accountant can get a billing-only login to download Tallyo invoices without access to timesheets or customer invoices, and whether she counts as a paid user.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Antoine\",\"currency\":null,\"source_quote\":\"Antoine\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 337,
+      "outputTokens": 289,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

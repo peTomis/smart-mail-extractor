@@ -1,0 +1,16 @@
+{
+  "fingerprint": "11d045decf22bd3372ab5d0d47c8ada183e77defbd0a1604f320d5d39ffb386c",
+  "label": "gen-201",
+  "recordedAt": "2026-11-30T10:22:17.032Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect launching a new consultancy and asking for a quotation for Tallyo Pro on annual billing.\"},\"summary\":\"Prospect Adam Veltrane requests a quotation for Tallyo Pro, annual billing, for an eight-person consultancy (Veltrane Advisory Ltd), with setup charges listed separately.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Adam Veltrane\",\"currency\":null,\"source_quote\":\"Adam\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Veltrane Advisory Ltd\",\"currency\":null,\"source_quote\":\"Veltrane Advisory Ltd\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"IT60581208275\",\"currency\":null,\"source_quote\":\"IT60581208275\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"Tallyo Pro\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"annual billing\",\"current\":true},{\"field\":\"team_size\",\"value\":\"8\",\"currency\":null,\"source_quote\":\"eight employees\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 357,
+      "outputTokens": 461,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

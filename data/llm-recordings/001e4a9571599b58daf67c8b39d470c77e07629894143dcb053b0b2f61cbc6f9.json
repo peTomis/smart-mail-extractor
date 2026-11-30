@@ -1,0 +1,16 @@
+{
+  "fingerprint": "001e4a9571599b58daf67c8b39d470c77e07629894143dcb053b0b2f61cbc6f9",
+  "label": "gen-092",
+  "recordedAt": "2026-11-30T10:20:25.030Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender, a customer's supplier governance department, asks Tallyo to complete a vendor onboarding questionnaire, which is a compliance/vendor questionnaire matter.\"},\"summary\":\"Dravensholt Logistics supplier governance asks Tallyo to complete a revised vendor onboarding questionnaire by 17/04/2026 (account ACC-43892).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Gerard Molenveld\",\"currency\":null,\"source_quote\":\"Gerard Molenveld\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Dravensholt Logistics\",\"currency\":null,\"source_quote\":\"Dravensholt Logistics\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-43892\",\"currency\":null,\"source_quote\":\"Our associated customer account is ACC-43892.\",\"current\":true},{\"field\":\"deadline\",\"value\":\"2026-04-17\",\"currency\":null,\"source_quote\":\"Completed documentation should be returned by 17/04/2026.\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 548,
+      "outputTokens": 372,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

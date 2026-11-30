@@ -1,0 +1,16 @@
+{
+  "fingerprint": "cd1554dc06ffc1194c9502313dbbe62348aeadc48c5c91bb75cc93202fe8ced5",
+  "label": "gen-131",
+  "recordedAt": "2026-11-30T10:21:06.688Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"no_action\",\"secondary\":[],\"rationale\":\"The sender offers casual feedback that Tallyo's logo resembles a competitor's, with no request to handle and no legal claim.\"},\"summary\":\"Feedback that Tallyo's new logo looks similar to Vextralo's logo; no request made.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Dorian Selwick\",\"currency\":null,\"source_quote\":\"Dorian Selwick\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 320,
+      "outputTokens": 168,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

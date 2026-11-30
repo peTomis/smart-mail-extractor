@@ -1,0 +1,16 @@
+{
+  "fingerprint": "c5e8979c1a0901f7e11520fc6328a45128fcc6a55a815c58972605f3b0cf63cc",
+  "label": "gen-285",
+  "recordedAt": "2026-11-30T10:23:59.392Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender is a prospective affiliate partner asking for the programme's promotional restrictions and commission attribution rules, which is a partnership matter outside the other intents.\"},\"summary\":\"Prospective affiliate asks whether paid search on generic time-tracking keywords is allowed and requests the full promotional restrictions and commission attribution rules.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Patrick Havelmore\",\"currency\":null,\"source_quote\":\"Patrick Havelmore\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 333,
+      "outputTokens": 259,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

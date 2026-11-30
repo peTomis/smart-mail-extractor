@@ -1,0 +1,16 @@
+{
+  "fingerprint": "707591f8bcbc1cf27fa47fbf962840710b005762157833faa5b3ff876ab30a4f",
+  "label": "gen-034",
+  "recordedAt": "2026-11-30T10:19:25.434Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"A referral partner asks to reconcile referral figures in the partner dashboard and when to expect the Q1 commission statement, which is a partnership matter outside the listed categories.\"},\"summary\":\"Partner Morventis Advisory asks to reconcile referral figures (one referred business missing from the dashboard) and when the Q1 commission statement will arrive.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Nicolas Berlavin\",\"currency\":null,\"source_quote\":\"Nicolas Berlavin\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Morventis Advisory\",\"currency\":null,\"source_quote\":\"Morventis Advisory\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"The sender gives no account ID of their own. The IDs in the email belong to referred businesses, and the account number for Torvessa Design is unknown.\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 469,
+      "outputTokens": 693,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

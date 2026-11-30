@@ -1,0 +1,16 @@
+{
+  "fingerprint": "367ebb71782b114f5aa7fca35f9c8a014a6d7933e37813f19ef93149010eca42",
+  "label": "gen-186",
+  "recordedAt": "2026-11-30T10:22:00.481Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether Tallyo has geographic access restrictions and whether logging in from unfamiliar locations triggers security checks, which is a general product question and not a reported malfunction or login failure.\"},\"summary\":\"Melanie Kestervane asks whether Tallyo restricts access from countries outside Europe and whether logins from unfamiliar locations trigger security checks, ahead of summer travel.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Melanie Kestervane\",\"currency\":null,\"source_quote\":\"Melanie Kestervane\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned; only 'before departure' with no date given\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 334,
+      "outputTokens": 295,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "31bdb34868d503cd398006e1d3120ffbf888b975a65d3079d1922efd40575a3d",
+  "label": "gen-094",
+  "recordedAt": "2026-11-30T10:20:29.948Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that January invoices still display the wrong currency symbol after the customer currency was changed back to EUR, which is unexpected behaviour.\"},\"summary\":\"Patrick Henvault (ACC-20579): January invoices still show £ instead of € in invoice history after the currency was reset to EUR; asks whether currency is stored on the invoice or taken from the customer profile.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Patrick Henvault\",\"currency\":null,\"source_quote\":\"Patrick Henvault\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-20579\",\"currency\":null,\"source_quote\":\"Workspace ACC-20579.\",\"current\":true}],\"missing\":[{\"field\":\"occurred_at\",\"reason\":\"Only 'invoices we issued in January' is given, which cannot be resolved to a single day.\"},{\"field\":\"error_message\",\"reason\":\"not mentioned; no error message is quoted\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 518,
+      "outputTokens": 710,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

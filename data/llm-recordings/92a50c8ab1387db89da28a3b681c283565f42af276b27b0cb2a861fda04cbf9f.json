@@ -1,0 +1,16 @@
+{
+  "fingerprint": "92a50c8ab1387db89da28a3b681c283565f42af276b27b0cb2a861fda04cbf9f",
+  "label": "gen-194",
+  "recordedAt": "2026-11-30T10:22:09.987Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender states a security-policy requirement for a workspace-wide inactivity session timeout that also applies to administrators, which is a need for functionality.\"},\"summary\":\"Solveig Dervald asks whether a 15-minute inactivity session timeout can be enforced across the workspace, including for administrators, to meet an internal security policy.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Solveig Dervald\",\"currency\":null,\"source_quote\":\"Solveig Dervald\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"not stated; Business is only mentioned in an earlier question about support for the timeout\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 411,
+      "outputTokens": 744,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

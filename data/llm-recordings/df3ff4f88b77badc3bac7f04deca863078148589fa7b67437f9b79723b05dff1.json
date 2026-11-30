@@ -1,0 +1,16 @@
+{
+  "fingerprint": "df3ff4f88b77badc3bac7f04deca863078148589fa7b67437f9b79723b05dff1",
+  "label": "gen-119",
+  "recordedAt": "2026-11-30T10:20:55.497Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender, a legal representative, asks about the procedure for submitting an intellectual property infringement notice regarding artwork on Tallyo-hosted invoice pages.\"},\"summary\":\"Sabine Kravendt of Velkorn Legal Associates asks about the procedure and required information for submitting an IP infringement notice (preliminary enquiry, not a formal takedown).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Sabine Kravendt\",\"currency\":null,\"source_quote\":\"Sabine Kravendt\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Velkorn Legal Associates\",\"currency\":null,\"source_quote\":\"Velkorn Legal Associates\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 435,
+      "outputTokens": 352,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

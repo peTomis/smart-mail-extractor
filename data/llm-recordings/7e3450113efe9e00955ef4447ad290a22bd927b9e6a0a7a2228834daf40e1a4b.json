@@ -1,0 +1,16 @@
+{
+  "fingerprint": "7e3450113efe9e00955ef4447ad290a22bd927b9e6a0a7a2228834daf40e1a4b",
+  "label": "gen-063",
+  "recordedAt": "2026-11-30T10:19:53.494Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks which assertion consumer service URL value to use in the SSO configuration, which is a configuration question, though it follows an earlier malfunction report.\"},\"summary\":\"Henrik Dalven (Drelvantic Systems) asks which ACS URL to use for SAML SSO: metadata ends with a trailing slash, the admin interface does not.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Henrik Dalven\",\"currency\":null,\"source_quote\":\"Henrik\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Drelvantic Systems\",\"currency\":null,\"source_quote\":\"Drelvantic Systems\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-34672\",\"currency\":null,\"source_quote\":\"ACC-34672\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"Business workspace\",\"current\":true},{\"field\":\"error_message\",\"value\":\"invalid assertion error\",\"currency\":null,\"source_quote\":\"invalid assertion error\",\"current\":true}],\"missing\":[{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"no specific date resolvable for when the problem happened; only test authentications mentioned in earlier message\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 571,
+      "outputTokens": 440,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "275fd9d9b86d8ad611cfeec557af452b7cdbd8a979d242425fa056aa312467ff",
+  "label": "gen-214",
+  "recordedAt": "2026-11-30T10:22:33.354Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect asking for the price of the Starter plan for a single user before buying.\"},\"summary\":\"Liam Fenmore asks how much the Starter plan costs for one person needing time tracking and about three invoices per month.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Liam Fenmore\",\"currency\":null,\"source_quote\":\"Liam Fenmore\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Starter\",\"currency\":null,\"source_quote\":\"How much is Starter for just me?\",\"current\":true},{\"field\":\"team_size\",\"value\":\"1\",\"currency\":null,\"source_quote\":\"just me? No employees.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 264,
+      "outputTokens": 290,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

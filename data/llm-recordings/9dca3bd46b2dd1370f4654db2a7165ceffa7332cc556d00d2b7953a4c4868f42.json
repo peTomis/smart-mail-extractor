@@ -1,0 +1,16 @@
+{
+  "fingerprint": "9dca3bd46b2dd1370f4654db2a7165ceffa7332cc556d00d2b7953a4c4868f42",
+  "label": "gen-299",
+  "recordedAt": "2026-11-30T10:24:19.286Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect evaluating Tallyo and asks for a best and final commercial offer for 48 Business users by a deadline.\"},\"summary\":\"Prospect requests best and final offer for 48 Business users on an annual commitment by 12:00 Friday 8 May; target value €5,500 excl. VAT.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Ulrike Dervann\",\"currency\":null,\"source_quote\":\"Ulrike Dervann\",\"current\":true},{\"field\":\"deadline\",\"value\":\"2026-05-08\",\"currency\":null,\"source_quote\":\"by 12:00 on Friday 8 May\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"48 Business users\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"annual commitment\",\"current\":true},{\"field\":\"seats\",\"value\":\"48\",\"currency\":null,\"source_quote\":\"48 Business users\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned; sender is a prospect\"},{\"field\":\"team_size\",\"reason\":\"not mentioned; only the number of users requested in the offer is given\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 357,
+      "outputTokens": 829,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

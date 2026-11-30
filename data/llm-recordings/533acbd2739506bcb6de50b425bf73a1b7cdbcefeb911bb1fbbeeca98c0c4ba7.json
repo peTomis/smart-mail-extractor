@@ -1,0 +1,16 @@
+{
+  "fingerprint": "533acbd2739506bcb6de50b425bf73a1b7cdbcefeb911bb1fbbeeca98c0c4ba7",
+  "label": "gen-083",
+  "recordedAt": "2026-11-30T10:20:19.117Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that recurring invoices were not generated for three of five identically configured templates and asks whether the system will generate them again later.\"},\"summary\":\"Cecile Vandoren (ACC-91463): March recurring invoices not generated for 3 of 5 customers; asks whether the system will retry before she creates them manually.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Cecile Vandoren\",\"currency\":null,\"source_quote\":\"Cecile Vandoren\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-91463\",\"currency\":null,\"source_quote\":\"ACC-91463\",\"current\":true},{\"field\":\"occurred_at\",\"value\":\"2026-03-20\",\"currency\":null,\"source_quote\":\"scheduled for 20/03/2026\",\"current\":true}],\"missing\":[{\"field\":\"error_message\",\"reason\":\"The sender states there is no error message or failed status.\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 506,
+      "outputTokens": 819,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

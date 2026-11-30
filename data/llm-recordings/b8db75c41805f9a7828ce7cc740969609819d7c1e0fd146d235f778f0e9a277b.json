@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b8db75c41805f9a7828ce7cc740969609819d7c1e0fd146d235f778f0e9a277b",
+  "label": "gen-069",
+  "recordedAt": "2026-11-30T10:20:00.209Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospective customer asking whether a registered company is required before signing up for Tallyo.\"},\"summary\":\"Freelancer asks if a registered company is required to use Tallyo; starting freelance work in May, mainly wants time tracking.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Lucia Brenzatti\",\"currency\":null,\"source_quote\":\"Lucia Brenzatti\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned; sender has not registered a business\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned; only interest in time tracking is stated\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 295,
+      "outputTokens": 301,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

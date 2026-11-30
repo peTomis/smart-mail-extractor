@@ -1,0 +1,16 @@
+{
+  "fingerprint": "32966f25919bc51085f35ecd662f2401b7b640e81516cbd136cb3d7d3ae2b12d",
+  "label": "gen-292",
+  "recordedAt": "2026-11-30T10:24:07.648Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender asks whether Tallyo has a minimum amount for manual invoices, a general billing-policy question that fits no specific intent and is not a dispute of an existing charge.\"},\"summary\":\"Jasper Meldervoort asks whether there is a minimum transaction amount for manual invoices, as their finance department cannot process invoices below €50.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Jasper Meldervoort\",\"currency\":null,\"source_quote\":\"Jasper Meldervoort\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 272,
+      "outputTokens": 242,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "ea422c2505c44f2772f0aba400e1ef9844fb2567fd217fe9f5f000947413f952",
+  "label": "gen-155",
+  "recordedAt": "2026-11-30T10:21:30.620Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[\"how_to_question\"],\"rationale\":\"The sender needs invoices with bilingual French and German field labels, which is currently not possible, and asks whether a custom translation file or editable labels could achieve it.\"},\"summary\":\"Yannick Mervaud (ACC-53827) needs bilingual French/German field labels on a single invoice and asks if a custom translation file or editable labels would work.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Yannick Mervaud\",\"currency\":null,\"source_quote\":\"Yannick\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-53827\",\"currency\":null,\"source_quote\":\"Account ACC-53827.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 347,
+      "outputTokens": 288,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "932dd28d8245a83a33d8de6cb39b58e50866e5f46ae2084b6570cb632c15295b",
+  "label": "gen-179",
+  "recordedAt": "2026-11-30T10:21:53.813Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that reporting menus show an upgrade banner and block Business features despite an active Business subscription, which is unexpected product behaviour.\"},\"summary\":\"Olivier Malverne (ACC-61583) reports an upgrade banner blocking reporting menus despite an active annual Business subscription; asks for urgent investigation.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Olivier Malverne\",\"currency\":null,\"source_quote\":\"Olivier Malverne\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-61583\",\"currency\":null,\"source_quote\":\"ACC-61583\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"We have paid for Business annually\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"We have paid for Business annually\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned; only 'urgently' is stated, with no date\"},{\"field\":\"error_message\",\"reason\":\"no error message quoted; only an upgrade banner is described\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned; the email only says 'now'\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 345,
+      "outputTokens": 446,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

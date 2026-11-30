@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f0cbe4d877f69db147a6f0f8d33e27b55c531a5abbca326e1f506a7c73657085",
+  "label": "gen-052",
+  "recordedAt": "2026-11-30T10:19:42.294Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect asking for a written commercial quotation for a group-wide deployment across eight entities.\"},\"summary\":\"Ingrid Ravneld of Velcrane Group requests a written quotation with volume discounts, consolidated invoicing and phased onboarding for 8 entities.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Ingrid Ravneld\",\"currency\":null,\"source_quote\":\"Ingrid Ravneld\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Velcrane Group\",\"currency\":null,\"source_quote\":\"Velcrane Group\",\"current\":true}],\"missing\":[{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"Only estimated users per region are given and no exact total is stated\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 536,
+      "outputTokens": 689,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

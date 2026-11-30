@@ -1,0 +1,16 @@
+{
+  "fingerprint": "a4b2f380a4393e5e817843bf7f4be6dadfd18864cf5726ca332c79b3f8eb38cd",
+  "label": "gen-016",
+  "recordedAt": "2026-11-30T10:19:01.157Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"cancellation\",\"secondary\":[],\"rationale\":\"The sender withdraws the earlier cancellation request and asks to undo the scheduled cancellation while keeping the existing Starter monthly plan.\"},\"summary\":\"Laura Fennardi asks to undo the scheduled cancellation of account ACC-36819 and keep the Starter monthly plan.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Laura Fennardi\",\"currency\":null,\"source_quote\":\"Laura\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-36819\",\"currency\":null,\"source_quote\":\"ACC-36819\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Starter\",\"currency\":null,\"source_quote\":\"existing Starter monthly plan\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned for the undo request; the 31/03/2026 date belongs to the cancellation being revoked\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 465,
+      "outputTokens": 339,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

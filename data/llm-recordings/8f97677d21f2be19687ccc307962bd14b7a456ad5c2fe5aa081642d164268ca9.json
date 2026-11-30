@@ -1,0 +1,16 @@
+{
+  "fingerprint": "8f97677d21f2be19687ccc307962bd14b7a456ad5c2fe5aa081642d164268ca9",
+  "label": "gen-176",
+  "recordedAt": "2026-11-30T10:21:56.656Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender disputes a mismatch between her ledger balance (296,00 EUR) and Tallyo's statement (269,00 EUR) and wants a balance confirmation as at 31/03/2026 sent to her auditor.\"},\"summary\":\"Gabriella Vornetti asks for a supplier balance confirmation as at 31/03/2026 to be sent to her auditor, and reports a mismatch between her ledger (296,00 EUR) and Tallyo's statement (269,00 EUR).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Gabriella Vornetti\",\"currency\":null,\"source_quote\":\"Gabriella Vornetti\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-57841\",\"currency\":null,\"source_quote\":\"ACC-57841\",\"current\":true},{\"field\":\"amount\",\"value\":\"296\",\"currency\":\"EUR\",\"source_quote\":\"Our ledger shows a liability of 296,00 EUR\",\"current\":false},{\"field\":\"amount\",\"value\":\"269\",\"currency\":\"EUR\",\"source_quote\":\"your previous statement shows 269,00 EUR\",\"current\":false}],\"missing\":[{\"field\":\"amount\",\"reason\":\"conflicting values: sender's ledger shows 296,00 EUR and Tallyo's previous statement shows 269,00 EUR; neither is established as the correct amount\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 458,
+      "outputTokens": 1088,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

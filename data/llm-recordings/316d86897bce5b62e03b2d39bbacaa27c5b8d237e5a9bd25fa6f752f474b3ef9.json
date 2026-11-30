@@ -1,0 +1,16 @@
+{
+  "fingerprint": "316d86897bce5b62e03b2d39bbacaa27c5b8d237e5a9bd25fa6f752f474b3ef9",
+  "label": "gen-096",
+  "recordedAt": "2026-11-30T10:20:29.165Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender, an employee whose employer uses Tallyo, asks what personal data the application collects and what they have agreed to, which is a data protection and compliance matter.\"},\"summary\":\"Employee of a company using Tallyo asks what data the app collects (screenshots, websites, keyboard, location, background apps) and asks that the email not be forwarded to their employer.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Sabrina Dalmere\",\"currency\":null,\"source_quote\":\"Sabrina Dalmere\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned; the sender refers only to 'my employer' without naming it\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 418,
+      "outputTokens": 289,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

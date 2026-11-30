@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d38213c126a80c62f93d4bc223450081ce70db4568568203c8025d3ff1a5d72a",
+  "label": "gen-008",
+  "recordedAt": "2026-11-30T10:18:49.709Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[\"account_update\",\"how_to_question\"],\"rationale\":\"The sender first asks for the missing February invoice, then asks to change the invoice recipient email and asks what happens to a former employee's hours if deleted.\"},\"summary\":\"Paolo Nerivanti (ACC-38416) needs the February invoice, wants invoices sent to amministrazione@example.net, and asks whether deleting a former employee removes his tracked hours.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Paolo Nerivanti\",\"currency\":null,\"source_quote\":\"Paolo\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-38416\",\"currency\":null,\"source_quote\":\"ACC-38416\",\"current\":true},{\"field\":\"update_type\",\"value\":\"billing_email\",\"currency\":null,\"source_quote\":\"please change where you send invoices to amministrazione@example.net\",\"current\":true},{\"field\":\"new_value\",\"value\":\"amministrazione@example.net\",\"currency\":null,\"source_quote\":\"amministrazione@example.net\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned; the sender only refers to the February invoice\"},{\"field\":\"amount\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 344,
+      "outputTokens": 475,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

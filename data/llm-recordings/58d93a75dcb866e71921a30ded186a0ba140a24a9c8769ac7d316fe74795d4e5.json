@@ -1,0 +1,16 @@
+{
+  "fingerprint": "58d93a75dcb866e71921a30ded186a0ba140a24a9c8769ac7d316fe74795d4e5",
+  "label": "gen-128",
+  "recordedAt": "2026-11-30T10:21:02.976Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender demands removal of their company logo from Tallyo's website and promotional materials because no written consent for third-party promotional use exists, which is an intellectual property/brand rights matter.\"},\"summary\":\"Emmanuelle Varnier of Mervallon Design asks for the company logo to be removed from the homepage customer section and promotional materials, citing no written consent.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Emmanuelle Varnier\",\"currency\":null,\"source_quote\":\"Emmanuelle Varnier\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Mervallon Design\",\"currency\":null,\"source_quote\":\"the logo of Mervallon Design appears\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 370,
+      "outputTokens": 305,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

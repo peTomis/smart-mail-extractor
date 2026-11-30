@@ -1,0 +1,16 @@
+{
+  "fingerprint": "dd5e251985b910d73fda6cf0a5f34e9d0e7190360698620c19ac60f2bbd6c1ff",
+  "label": "gen-107",
+  "recordedAt": "2026-11-30T10:20:43.688Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether about 1,100 time entries can be moved to another project in one operation while keeping dates, descriptions and users, which is a question about how to perform an action.\"},\"summary\":\"Giulia asks if ~1,100 time entries recorded against wrong-customer template projects can be bulk-moved to another project while preserving dates, descriptions and users.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Giulia Raventini\",\"currency\":null,\"source_quote\":\"Giulia\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-49527\",\"currency\":null,\"source_quote\":\"ACC-49527\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"only 'since January' and 'three months' given, which cannot be resolved to a single day\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 384,
+      "outputTokens": 346,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

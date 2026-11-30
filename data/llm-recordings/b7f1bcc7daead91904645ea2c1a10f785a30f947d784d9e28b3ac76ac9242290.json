@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b7f1bcc7daead91904645ea2c1a10f785a30f947d784d9e28b3ac76ac9242290",
+  "label": "gen-289",
+  "recordedAt": "2026-11-30T10:24:04.128Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect who is waiting for a promised quotation and asks for it to be sent today.\"},\"summary\":\"Corinne Mervault, a prospect, says the promised proposal has not arrived and asks for the quotation today, or Tallyo will be excluded from the final comparison.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Corinne Mervault\",\"currency\":null,\"source_quote\":\"Corinne Mervault\",\"current\":true},{\"field\":\"deadline\",\"value\":\"2026-05-04\",\"currency\":null,\"source_quote\":\"send the quotation today\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 337,
+      "outputTokens": 641,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

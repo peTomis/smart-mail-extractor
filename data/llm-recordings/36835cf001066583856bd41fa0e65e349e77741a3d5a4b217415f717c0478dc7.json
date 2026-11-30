@@ -1,0 +1,16 @@
+{
+  "fingerprint": "36835cf001066583856bd41fa0e65e349e77741a3d5a4b217415f717c0478dc7",
+  "label": "gen-215",
+  "recordedAt": "2026-11-30T10:22:34.547Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect evaluating the Business plan and asking that their quotation stay valid until 22 May.\"},\"summary\":\"Prospect evaluating Business for 35 employees asks to keep the quotation valid until 22 May pending an internal IT review.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Kaisa Veldonen\",\"currency\":null,\"source_quote\":\"Kaisa Veldonen\",\"current\":true},{\"field\":\"deadline\",\"value\":\"2026-05-22\",\"currency\":null,\"source_quote\":\"Could the quotation remain valid until 22 May?\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"We are evaluating Business for 35 employees\",\"current\":true},{\"field\":\"team_size\",\"value\":\"35\",\"currency\":null,\"source_quote\":\"We are evaluating Business for 35 employees\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 325,
+      "outputTokens": 346,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

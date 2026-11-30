@@ -1,0 +1,16 @@
+{
+  "fingerprint": "42fe64b439293f741031e95e8669a85a6c3b6fba5f767972361e2e6b663fb8c9",
+  "label": "gen-012",
+  "recordedAt": "2026-11-30T10:18:52.894Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender questions a payment that was reported as failed although the money appears to have been taken from their card, and asks whether they need to pay again.\"},\"summary\":\"Isabel Ventrosa (ACC-90327) received a payment failed email but sees the money taken from her card; asks whether to pay again or wait.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Isabel Ventrosa\",\"currency\":null,\"source_quote\":\"Isabel Ventrosa\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-90327\",\"currency\":null,\"source_quote\":\"ACC-90327\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"amount\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 286,
+      "outputTokens": 337,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "2c318984f08c7b08bf83bc284a3f35d9662a6f73568d7b76c9fd681aac5e0aa4",
+  "label": "gen-225",
+  "recordedAt": "2026-11-30T10:22:48.232Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender questions the beneficiary name versus the IBAN on an invoice and asks Tallyo to confirm it before authorising payment, without explicitly reporting fraud.\"},\"summary\":\"Paola Cervandri says the beneficiary name does not match the IBAN on invoice INV-2026-1028 (1.296,00 EUR) and asks Tallyo to confirm the legal beneficiary name; payment not authorised.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Paola Cervandri\",\"currency\":null,\"source_quote\":\"From: Paola Cervandri\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-1028\",\"currency\":null,\"source_quote\":\"INV-2026-1028\",\"current\":true},{\"field\":\"amount\",\"value\":\"1296\",\"currency\":\"EUR\",\"source_quote\":\"1.296,00 EUR\",\"current\":true},{\"field\":\"iban\",\"value\":\"NL98WZLX7266476496\",\"currency\":null,\"source_quote\":\"NL98WZLX7266476496\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned; the payment has not been authorised\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 397,
+      "outputTokens": 903,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

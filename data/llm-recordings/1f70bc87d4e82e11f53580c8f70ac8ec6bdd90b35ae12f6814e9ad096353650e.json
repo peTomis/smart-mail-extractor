@@ -1,0 +1,16 @@
+{
+  "fingerprint": "1f70bc87d4e82e11f53580c8f70ac8ec6bdd90b35ae12f6814e9ad096353650e",
+  "label": "gen-259",
+  "recordedAt": "2026-11-30T10:23:29.322Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender appears to be a prospect asking why the Pro price quoted by sales (€12) differs from the website price (€9).\"},\"summary\":\"Asks why sales quoted €12 per employee per month for Pro when the website shows €9, and whether the proposal includes extra functionality.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Niall Corvenley\",\"currency\":null,\"source_quote\":\"Niall Corvenley\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"Both appear to be labelled Pro.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 306,
+      "outputTokens": 579,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

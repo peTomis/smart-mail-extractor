@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f76406a2d70cfde82d68e7e5ecf09266cf6f43e21372357c8d864a48f428948f",
+  "label": "gen-126",
+  "recordedAt": "2026-11-30T10:21:00.913Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender is asking about internship positions, a job-application-type message outside all the defined support categories.\"},\"summary\":\"Celine Montavret asks whether Tallyo has software development internships starting in July.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Celine Montavret\",\"currency\":null,\"source_quote\":\"Celine Montavret\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 281,
+      "outputTokens": 146,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

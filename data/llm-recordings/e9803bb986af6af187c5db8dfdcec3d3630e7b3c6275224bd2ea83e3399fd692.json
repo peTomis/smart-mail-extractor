@@ -1,0 +1,16 @@
+{
+  "fingerprint": "e9803bb986af6af187c5db8dfdcec3d3630e7b3c6275224bd2ea83e3399fd692",
+  "label": "gen-295",
+  "recordedAt": "2026-11-30T10:24:10.269Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender asks about a Czech-language version of the commercial agreement, a certified translation and which language version prevails, which is a contract/terms matter.\"},\"summary\":\"Tereza Kralvanska asks whether a Czech version of the commercial agreement exists, whether a certified translation is allowed, and which language prevails in a discrepancy.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Tereza Kralvanska\",\"currency\":null,\"source_quote\":\"Tereza Kralvanska\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 331,
+      "outputTokens": 265,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

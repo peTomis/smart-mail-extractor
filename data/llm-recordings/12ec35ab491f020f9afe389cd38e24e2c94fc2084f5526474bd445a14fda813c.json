@@ -1,0 +1,16 @@
+{
+  "fingerprint": "12ec35ab491f020f9afe389cd38e24e2c94fc2084f5526474bd445a14fda813c",
+  "label": "gen-141",
+  "recordedAt": "2026-11-30T10:21:15.959Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports inconsistent behaviour: the dashboard shows 8 timesheets awaiting approval while the approval screen shows none.\"},\"summary\":\"Customer reports dashboard showing 8 timesheets awaiting approval while the approval screen says none are pending.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Agneta Varnell\",\"currency\":null,\"source_quote\":\"Agneta Varnell\",\"current\":true},{\"field\":\"error_message\",\"value\":\"no pending timesheets\",\"currency\":null,\"source_quote\":\"Approval screen says no pending timesheets.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 267,
+      "outputTokens": 292,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

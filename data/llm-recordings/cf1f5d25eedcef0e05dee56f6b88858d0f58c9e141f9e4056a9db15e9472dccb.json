@@ -1,0 +1,16 @@
+{
+  "fingerprint": "cf1f5d25eedcef0e05dee56f6b88858d0f58c9e141f9e4056a9db15e9472dccb",
+  "label": "gen-132",
+  "recordedAt": "2026-11-30T10:21:07.057Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether a workspace-level financial year setting exists or whether custom date ranges must be configured individually, which is a question about how to configure the product.\"},\"summary\":\"Annelies Dorenkamp (ACC-27649) asks if a workspace-level financial year setting exists (FY Oct–Sep) or if custom date ranges must be set per report.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Annelies Dorenkamp\",\"currency\":null,\"source_quote\":\"Annelies Dorenkamp\\nGroup Accountant\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-27649\",\"currency\":null,\"source_quote\":\"Account ACC-27649.\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 411,
+      "outputTokens": 266,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

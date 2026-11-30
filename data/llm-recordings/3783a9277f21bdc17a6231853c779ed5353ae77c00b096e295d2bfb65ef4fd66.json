@@ -1,0 +1,16 @@
+{
+  "fingerprint": "3783a9277f21bdc17a6231853c779ed5353ae77c00b096e295d2bfb65ef4fd66",
+  "label": "gen-079",
+  "recordedAt": "2026-11-30T10:20:07.839Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether a setting exists to disable Tallyo keyboard shortcuts globally and could not find one, which is a question about configuring the product.\"},\"summary\":\"Alex Durnwick asks if there is a setting to disable Tallyo keyboard shortcuts globally because one clashes with a browser extension shortcut.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Alex Durnwick\",\"currency\":null,\"source_quote\":\"Alex Durnwick\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 293,
+      "outputTokens": 299,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

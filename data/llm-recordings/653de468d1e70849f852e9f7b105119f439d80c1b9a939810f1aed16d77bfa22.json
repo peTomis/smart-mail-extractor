@@ -1,0 +1,16 @@
+{
+  "fingerprint": "653de468d1e70849f852e9f7b105119f439d80c1b9a939810f1aed16d77bfa22",
+  "label": "gen-129",
+  "recordedAt": "2026-11-30T10:21:08.867Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender questions which subscription they have because the subscription page (Business monthly) and the downloaded invoice (annual period) disagree after a payment of 960 EUR.\"},\"summary\":\"Ivo Dreskan (ACC-83724): subscription page shows Business monthly but the invoice is for an annual period; paid 960 EUR this morning and asks which subscription applies.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Ivo Dreskan\",\"currency\":null,\"source_quote\":\"Ivo Dreskan\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-83724\",\"currency\":null,\"source_quote\":\"ACC-83724\",\"current\":true},{\"field\":\"amount\",\"value\":\"960\",\"currency\":\"EUR\",\"source_quote\":\"Paid 960 EUR this morning\",\"current\":true},{\"field\":\"charge_date\",\"value\":\"2026-04-01\",\"currency\":null,\"source_quote\":\"this morning\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"Business monthly\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 301,
+      "outputTokens": 859,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

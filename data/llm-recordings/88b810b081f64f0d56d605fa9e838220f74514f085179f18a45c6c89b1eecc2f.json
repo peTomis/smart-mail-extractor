@@ -1,0 +1,16 @@
+{
+  "fingerprint": "88b810b081f64f0d56d605fa9e838220f74514f085179f18a45c6c89b1eecc2f",
+  "label": "gen-035",
+  "recordedAt": "2026-11-30T10:19:22.862Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"security_report\",\"secondary\":[],\"rationale\":\"The sender reports that an invoice email exposing internal confidential comments was sent to a customer and asks for the email to be recalled or the download link invalidated, which is exposed data.\"},\"summary\":\"Urgent: invoice emailed to a customer exposed internal project budget/negotiation notes; sender asks to recall the email or invalidate the download link (ACC-69438).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Chiara Mondavelli\",\"currency\":null,\"source_quote\":\"Chiara Mondavelli\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-69438\",\"currency\":null,\"source_quote\":\"ACC-69438\",\"current\":true}],\"missing\":[{\"field\":\"deadline\",\"reason\":\"not mentioned; only 'as soon as possible' is given, no date\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"only 'just sent' is stated, which cannot be resolved to a single day or time\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 360,
+      "outputTokens": 353,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

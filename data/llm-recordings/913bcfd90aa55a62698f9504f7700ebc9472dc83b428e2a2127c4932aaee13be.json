@@ -1,0 +1,16 @@
+{
+  "fingerprint": "913bcfd90aa55a62698f9504f7700ebc9472dc83b428e2a2127c4932aaee13be",
+  "label": "gen-200",
+  "recordedAt": "2026-11-30T10:22:22.258Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks several questions about whether Tallyo supports selective workspace transfer, a running customer deposit balance, renewal and seat-count timing, and release-note recipients, and explicitly says no changes are authorised yet.\"},\"summary\":\"Clara Veldorren (Elsavern Creative Agency, ACC-64827) asks about selective project transfer, advance payment balances, renewal date and seat count deadline, and release-note recipients; enquiries only.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Clara Veldorren\",\"currency\":null,\"source_quote\":\"Clara Veldorren\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Elsavern Creative Agency\",\"currency\":null,\"source_quote\":\"Elsavern Creative Agency\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-64827\",\"currency\":null,\"source_quote\":\"ACC-64827\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"Business yearly\",\"current\":true}],\"missing\":[{\"field\":\"seats\",\"reason\":\"not mentioned; no exact new seat count given, only an expected headcount reduction\"},{\"field\":\"effective_date\",\"reason\":\"no change requested; the renewal date is stated as two conflicting dates (15/07/2026 and 15/06/2026) with no confirmed one\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 698,
+      "outputTokens": 1131,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

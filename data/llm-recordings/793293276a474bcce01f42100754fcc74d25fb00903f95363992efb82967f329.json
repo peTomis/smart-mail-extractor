@@ -1,0 +1,16 @@
+{
+  "fingerprint": "793293276a474bcce01f42100754fcc74d25fb00903f95363992efb82967f329",
+  "label": "gen-193",
+  "recordedAt": "2026-11-30T10:22:06.618Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender disputes being charged for February and March despite a promised two-month complimentary period and asks for the compensation on the account to be reviewed, without explicitly requesting money back.\"},\"summary\":\"Customer says they were charged in February and March although two months of free access were promised as compensation; asks to review ACC-28746 (INV-2026-0248, €99).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Dennis Vorkamp\",\"currency\":null,\"source_quote\":\"Dennis Vorkamp\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-28746\",\"currency\":null,\"source_quote\":\"ACC-28746\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0248\",\"currency\":null,\"source_quote\":\"INV-2026-0248\",\"current\":true},{\"field\":\"amount\",\"value\":\"99\",\"currency\":\"EUR\",\"source_quote\":\"INV-2026-0248 for €99\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"only 'February' and 'March' are given as months, no single day can be determined\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 370,
+      "outputTokens": 399,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

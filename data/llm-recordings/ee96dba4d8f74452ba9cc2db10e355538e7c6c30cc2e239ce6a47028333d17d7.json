@@ -1,0 +1,16 @@
+{
+  "fingerprint": "ee96dba4d8f74452ba9cc2db10e355538e7c6c30cc2e239ce6a47028333d17d7",
+  "label": "gen-264",
+  "recordedAt": "2026-11-30T10:23:32.974Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender appears to be a prospect asking whether an overseas legal entity can purchase an annual Business subscription in euros before buying.\"},\"summary\":\"Prospect asks if a Canadian parent company can buy an annual Business subscription in euros for the European office and whether the purchasing entity's country is restricted.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Tobias Bravencroft\",\"currency\":null,\"source_quote\":\"Tobias Bravencroft\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"annual Business subscription\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"annual Business subscription\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 315,
+      "outputTokens": 341,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

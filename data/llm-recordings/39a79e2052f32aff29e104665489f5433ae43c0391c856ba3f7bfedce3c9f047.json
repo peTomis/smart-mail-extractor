@@ -1,0 +1,16 @@
+{
+  "fingerprint": "39a79e2052f32aff29e104665489f5433ae43c0391c856ba3f7bfedce3c9f047",
+  "label": "gen-296",
+  "recordedAt": "2026-11-30T10:24:16.340Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks for written confirmation that invoice INV-2026-0862 has been fully paid, with the supplier's legal entity and the date funds were received, which is a question about an invoice and payment.\"},\"summary\":\"Katrine Norevald (Grant Administration) asks for confirmation that invoice INV-2026-0862 (1.560,00 EUR, paid 08/04/2026) was fully settled, naming the legal entity and the date funds were received, for a public funding declaration.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Katrine Norevald\",\"currency\":null,\"source_quote\":\"Katrine Norevald\\nGrant Administration\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0862\",\"currency\":null,\"source_quote\":\"INV-2026-0862\",\"current\":true},{\"field\":\"amount\",\"value\":\"1560\",\"currency\":\"EUR\",\"source_quote\":\"1.560,00 EUR\",\"current\":true},{\"field\":\"charge_date\",\"value\":\"2026-04-08\",\"currency\":null,\"source_quote\":\"08/04/2026\",\"current\":true},{\"field\":\"iban\",\"value\":\"BE0728109516972\",\"currency\":null,\"source_quote\":\"BE0728109516972\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned; only the department 'Grant Administration' is given\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 445,
+      "outputTokens": 962,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "77bf79f523ca719ca388fca4eb9cd08ffb5fb49e3a033ebf55b61656f98ab787",
+  "label": "gen-286",
+  "recordedAt": "2026-11-30T10:24:05.110Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks for invoice INV-2026-1217 to be corrected because it was issued with a deactivated VAT registration.\"},\"summary\":\"Gianni Corvaletti asks to correct invoice INV-2026-1217, issued with an old, deactivated VAT number (new: DE73850760); earlier invoices stay unchanged (ACC-49287).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Gianni Corvaletti\",\"currency\":null,\"source_quote\":\"Gianni Corvaletti\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-49287\",\"currency\":null,\"source_quote\":\"ACC-49287\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-1217\",\"currency\":null,\"source_quote\":\"INV-2026-1217\",\"current\":true},{\"field\":\"charge_date\",\"value\":\"2026-05-02\",\"currency\":null,\"source_quote\":\"02/05/2026\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"DE73850760\",\"currency\":null,\"source_quote\":\"Current VAT: DE73850760\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"amount\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 334,
+      "outputTokens": 991,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

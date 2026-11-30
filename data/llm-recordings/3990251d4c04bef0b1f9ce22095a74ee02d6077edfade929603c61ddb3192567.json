@@ -1,0 +1,16 @@
+{
+  "fingerprint": "3990251d4c04bef0b1f9ce22095a74ee02d6077edfade929603c61ddb3192567",
+  "label": "gen-144",
+  "recordedAt": "2026-11-30T10:21:19.021Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that a signed PDF receipt is rejected on upload while similar files succeed, which is unexpected behaviour.\"},\"summary\":\"Pierre Calvernot reports a 180 KB digitally signed PDF receipt is rejected by the upload, asks whether signed documents are blocked.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Pierre Calvernot\",\"currency\":null,\"source_quote\":\"Pierre Calvernot\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"only described as an 'unsupported document error' in an earlier message, no verbatim error text given\"},{\"field\":\"occurred_at\",\"reason\":\"no specific time of the failed upload stated in the email\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 446,
+      "outputTokens": 306,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

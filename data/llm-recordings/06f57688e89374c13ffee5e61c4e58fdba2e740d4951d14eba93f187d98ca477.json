@@ -1,0 +1,16 @@
+{
+  "fingerprint": "06f57688e89374c13ffee5e61c4e58fdba2e740d4951d14eba93f187d98ca477",
+  "label": "gen-109",
+  "recordedAt": "2026-11-30T10:20:46.542Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[\"technical_issue\"],\"rationale\":\"The sender's main objective is to learn the expected API contract: whether clients should keep paginating when items is empty but next_cursor is non-null.\"},\"summary\":\"Tadeusz Kervinski asks whether clients should keep paginating the time entries API when a filtered response has empty items and a non-null next_cursor.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Tadeusz Kervinski\",\"currency\":null,\"source_quote\":\"Tadeusz\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-82153\",\"currency\":null,\"source_quote\":\"ACC-82153\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"no error message quoted; only unexpected response behaviour described\"},{\"field\":\"occurred_at\",\"reason\":\"described only as 'occasionally'; no specific time given\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 370,
+      "outputTokens": 346,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

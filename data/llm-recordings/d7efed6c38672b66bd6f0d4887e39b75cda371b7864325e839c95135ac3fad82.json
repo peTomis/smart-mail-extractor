@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d7efed6c38672b66bd6f0d4887e39b75cda371b7864325e839c95135ac3fad82",
+  "label": "gen-040",
+  "recordedAt": "2026-11-30T10:19:29.489Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"An existing customer asks about support arrangements, maintenance and escalation for planning purposes, which fits none of the defined intents and reports no problem.\"},\"summary\":\"Astrid Vernelund (Fendralis Services, Business plan) asks about maintenance, holiday support, incident response times and emergency escalation for 24-31 December planning; no current issue.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Astrid Vernelund\",\"currency\":null,\"source_quote\":\"Astrid Vernelund\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Fendralis Services\",\"currency\":null,\"source_quote\":\"Fendralis Services\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-84562\",\"currency\":null,\"source_quote\":\"ACC-84562\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"Business subscription\",\"current\":true}],\"missing\":[{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 480,
+      "outputTokens": 709,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

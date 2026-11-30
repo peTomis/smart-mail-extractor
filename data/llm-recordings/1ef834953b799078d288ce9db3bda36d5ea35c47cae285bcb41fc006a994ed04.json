@@ -1,0 +1,16 @@
+{
+  "fingerprint": "1ef834953b799078d288ce9db3bda36d5ea35c47cae285bcb41fc006a994ed04",
+  "label": "gen-189",
+  "recordedAt": "2026-11-30T10:22:06.628Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports unexpected behaviour, 47 unwanted emails about long-completed projects, and wants the sending process stopped.\"},\"summary\":\"Customer received 47 emails since 8 this morning about long-finished projects and asks for the sending process to be stopped.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Martin Brackenholt\",\"currency\":null,\"source_quote\":\"Martin Brackenholt\",\"current\":true},{\"field\":\"occurred_at\",\"value\":\"2026-04-13\",\"currency\":null,\"source_quote\":\"since 8 this morning\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 306,
+      "outputTokens": 693,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

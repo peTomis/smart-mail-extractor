@@ -1,0 +1,16 @@
+{
+  "fingerprint": "89565c43f3322cdad0c831d8c74547d42a89128495efa2caf64d01fa58cb8f9a",
+  "label": "gen-221",
+  "recordedAt": "2026-11-30T10:22:39.746Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect negotiating the conditions of a paid three-month pilot with support and data protection terms instead of the standard free trial.\"},\"summary\":\"Emilie Varnesse asks whether Tallyo would accept a contractual three-month pilot with support and data protection terms for up to €600.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Emilie\",\"currency\":null,\"source_quote\":\"Emilie\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned in the latest message; only the standard trial of Business functionality is referred to by Tallyo Sales, and the sender does not name a plan\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 397,
+      "outputTokens": 306,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

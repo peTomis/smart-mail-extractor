@@ -1,0 +1,16 @@
+{
+  "fingerprint": "c2046deedc9e59ef558beb8517e1a82a26b468ec3d474381833cf451344aa7a5",
+  "label": "gen-127",
+  "recordedAt": "2026-11-30T10:21:02.755Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether Tallyo can track how much of a single fixed-price project's contracted amount has been invoiced, which is a question about using the product's existing functionality.\"},\"summary\":\"Rasmus asks whether Tallyo can track invoiced vs. contracted amount (18.000,00 €, three instalments) within a single fixed-price project.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Rasmus Velkander\",\"currency\":null,\"source_quote\":\"Rasmus\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"current_plan\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 440,
+      "outputTokens": 282,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

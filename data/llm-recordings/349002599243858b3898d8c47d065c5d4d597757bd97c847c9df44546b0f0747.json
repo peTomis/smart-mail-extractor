@@ -1,0 +1,16 @@
+{
+  "fingerprint": "349002599243858b3898d8c47d065c5d4d597757bd97c847c9df44546b0f0747",
+  "label": "gen-090",
+  "recordedAt": "2026-11-30T10:20:23.005Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_update\",\"secondary\":[],\"rationale\":\"The sender asks to remove the old personal card from the account's stored payment methods while keeping the corporate card as default, and explicitly does not want to cancel.\"},\"summary\":\"Jonas Brendahl asks to remove the old personal credit card from the billing settings (delete button disabled) and keep the corporate card as default; not cancelling.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Jonas Brendahl\",\"currency\":null,\"source_quote\":\"Jonas\",\"current\":true},{\"field\":\"update_type\",\"value\":\"payment_method\",\"currency\":null,\"source_quote\":\"Please remove the old payment method only.\",\"current\":true},{\"field\":\"new_value\",\"value\":\"Remove the old personal credit card; keep the corporate card as default\",\"currency\":null,\"source_quote\":\"The corporate card should remain the default.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 431,
+      "outputTokens": 360,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

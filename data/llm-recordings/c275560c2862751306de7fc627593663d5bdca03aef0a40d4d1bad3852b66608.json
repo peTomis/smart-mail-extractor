@@ -1,0 +1,16 @@
+{
+  "fingerprint": "c275560c2862751306de7fc627593663d5bdca03aef0a40d4d1bad3852b66608",
+  "label": "gen-159",
+  "recordedAt": "2026-11-30T10:21:36.105Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[\"feature_request\"],\"rationale\":\"The sender first reports unexpected behaviour (invoice quantity rounded to 0.38 while the price is calculated with 0.375), then asks for three-decimal quantity display.\"},\"summary\":\"Terhi reports that invoice quantities are rounded to 0.38 while the price uses 0.375, and asks for three decimal places on quantities.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Terhi Valkevar\",\"currency\":null,\"source_quote\":\"Terhi\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"no error message quoted; behaviour described only\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 335,
+      "outputTokens": 294,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

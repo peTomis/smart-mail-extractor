@@ -1,0 +1,16 @@
+{
+  "fingerprint": "df899031bb8c07ded45eea766c5338baee12e92fe34c9476bf933d385be45966",
+  "label": "gen-002",
+  "recordedAt": "2026-11-30T10:17:06.059Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_access\",\"secondary\":[],\"rationale\":\"The sender cannot log in because the password reset does not work and asks for help regaining access.\"},\"summary\":\"Martin Kelvren says the password reset doesn't work after two tries and asks for help logging in.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Martin Kelvren\",\"currency\":null,\"source_quote\":\"Martin Kelvren\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"no error message quoted, only that the reset doesn't work\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 236,
+      "outputTokens": 482,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

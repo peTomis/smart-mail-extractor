@@ -1,0 +1,16 @@
+{
+  "fingerprint": "7b43f08855917be2b8e472d56d52518d4024f4f94c57fbd73bc769b80778edea",
+  "label": "gen-216",
+  "recordedAt": "2026-11-30T10:22:37.365Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect asking Tallyo Sales to correct the currency shown in the summary table of a sales quotation before signing.\"},\"summary\":\"Cedric Montveran says the revised quotation still shows USD in the summary table instead of EUR and asks for a correction before signature.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Cedric Montveran\",\"currency\":null,\"source_quote\":\"Cedric Montveran\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"no date given; only 'before we submit it for signature'\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 382,
+      "outputTokens": 679,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

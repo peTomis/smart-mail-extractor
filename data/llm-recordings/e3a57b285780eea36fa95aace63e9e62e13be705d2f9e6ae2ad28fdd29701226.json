@@ -1,0 +1,16 @@
+{
+  "fingerprint": "e3a57b285780eea36fa95aace63e9e62e13be705d2f9e6ae2ad28fdd29701226",
+  "label": "gen-023",
+  "recordedAt": "2026-11-30T10:19:11.009Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"security_report\",\"secondary\":[],\"rationale\":\"The sender reports that a shared link exposes confidential employee names, hours and billing rates without authentication and asks for it to be disabled.\"},\"summary\":\"Amelie Vosselin reports that a shared link still opens without authentication and exposes employee names, hours and billing rates; asks for it to be disabled and whether access was logged.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Amelie Vosselin\",\"currency\":null,\"source_quote\":\"Amelie\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-81726\",\"currency\":null,\"source_quote\":\"This concerns account ACC-81726\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"no specific date given; only 'immediately'\"},{\"field\":\"occurred_at\",\"reason\":\"no single date resolvable for when the problem happened; only the retest is mentioned without a date\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 503,
+      "outputTokens": 330,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

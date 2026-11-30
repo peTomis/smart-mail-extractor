@@ -1,0 +1,16 @@
+{
+  "fingerprint": "752b4a83f84262373e9dfcc4d780120cf03b1788e8c09dd6ffd9244afb3c25bf",
+  "label": "gen-137",
+  "recordedAt": "2026-11-30T10:21:11.394Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender needs the Reply-To header on automated invoice emails to be set to the project manager's address, configurable per customer or project, which is a need for functionality that has not been shown to exist.\"},\"summary\":\"Ilona Brenszka needs the Reply-To header on automated invoice emails set to the project manager's address, and asks whether this can be configured per customer or project.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Ilona Brenszka\",\"currency\":null,\"source_quote\":\"Ilona\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 357,
+      "outputTokens": 202,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

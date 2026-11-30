@@ -1,0 +1,16 @@
+{
+  "fingerprint": "47e08670fc9796f3dba209a9e3e132f6c8af6948045919dad1050a123ee3c9e6",
+  "label": "gen-195",
+  "recordedAt": "2026-11-30T10:22:07.178Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender asks for employee reports to be sorted by surname and for the exported display name to show the surname first, which is a request for new functionality.\"},\"summary\":\"Ewa Krovinska asks for employee reports to be sorted by surname, with surname first in the exported display name.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Ewa Krovinska\",\"currency\":null,\"source_quote\":\"Ewa Krovinska\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 280,
+      "outputTokens": 176,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

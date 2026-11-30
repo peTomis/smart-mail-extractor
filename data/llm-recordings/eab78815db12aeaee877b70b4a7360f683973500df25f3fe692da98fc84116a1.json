@@ -1,0 +1,16 @@
+{
+  "fingerprint": "eab78815db12aeaee877b70b4a7360f683973500df25f3fe692da98fc84116a1",
+  "label": "gen-134",
+  "recordedAt": "2026-11-30T10:21:13.064Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender asks that future Tallyo card transactions include the name Tallyo in the merchant descriptor, which is a request for a change in behaviour rather than a dispute of a charge.\"},\"summary\":\"Victor Alvenne asks for future card transactions to show Tallyo in the merchant descriptor instead of VELDRIX PAYMENTS, so his expense platform can match them.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Victor Alvenne\",\"currency\":null,\"source_quote\":\"Victor Alvenne\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 472,
+      "outputTokens": 787,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

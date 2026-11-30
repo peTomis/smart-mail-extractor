@@ -1,0 +1,16 @@
+{
+  "fingerprint": "e761a8f63818b41c07a559e5f0ba8ee685ce8f8ef3a09f9b3c6a20cff259f176",
+  "label": "gen-121",
+  "recordedAt": "2026-11-30T10:20:58.886Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports the calendar showing the previous day as Today around midnight, which is unexpected behaviour.\"},\"summary\":\"Calendar still shows the previous day as Today at midnight until about 01:00; asks if the workspace uses fixed winter time.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Egle Norvaite\",\"currency\":null,\"source_quote\":\"Egle Norvaite\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"error_message\",\"reason\":\"no error message quoted; only behaviour described\"},{\"field\":\"occurred_at\",\"reason\":\"recurring behaviour around midnight with no single date or time given\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 290,
+      "outputTokens": 562,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

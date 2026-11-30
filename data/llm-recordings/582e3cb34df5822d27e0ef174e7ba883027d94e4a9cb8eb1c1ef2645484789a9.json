@@ -1,0 +1,16 @@
+{
+  "fingerprint": "582e3cb34df5822d27e0ef174e7ba883027d94e4a9cb8eb1c1ef2645484789a9",
+  "label": "gen-240",
+  "recordedAt": "2026-11-30T10:23:08.040Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender wants to buy a Business annual plan and asks whether the payment can be split across two company cards, which reads as a purchase question from a prospect.\"},\"summary\":\"Asks whether the Business annual plan (1.440 EUR) can be paid by splitting it across two company cards of 720 EUR each, because of a 1.000 EUR per-transaction limit.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Enrico Velmanti\",\"currency\":null,\"source_quote\":\"Enrico Velmanti\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"Business annual\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"Business annual\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 321,
+      "outputTokens": 776,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

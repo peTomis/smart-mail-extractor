@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b3543ca88f3f3827fe4a16408597511e8827629af0e02924e09bfc3f63578bd3",
+  "label": "gen-117",
+  "recordedAt": "2026-11-30T10:20:54.767Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[\"feature_request\"],\"rationale\":\"The sender first asks whether an existing permission can stop unapproved expenses from being included in invoices, and also states a need to restrict this while keeping draft preparation.\"},\"summary\":\"Manon Dervelle (ACC-94712) asks if a permission can stop project managers including unapproved expenses in customer invoices while still allowing drafts.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Manon Dervelle\",\"currency\":null,\"source_quote\":\"Manon Dervelle\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-94712\",\"currency\":null,\"source_quote\":\"Account ACC-94712.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 369,
+      "outputTokens": 312,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

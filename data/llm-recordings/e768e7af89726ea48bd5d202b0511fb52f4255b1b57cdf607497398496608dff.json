@@ -1,0 +1,16 @@
+{
+  "fingerprint": "e768e7af89726ea48bd5d202b0511fb52f4255b1b57cdf607497398496608dff",
+  "label": "gen-110",
+  "recordedAt": "2026-11-30T10:20:52.192Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[\"how_to_question\"],\"rationale\":\"The sender disputes a customer statement that shows 220,00 EUR outstanding although the invoice is settled, and also asks whether the statement can be regenerated.\"},\"summary\":\"Livia Serravon (ACC-57219): customer statement shows 220,00 EUR outstanding though the invoice is settled; asks how to regenerate it today.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Livia Serravon\",\"currency\":null,\"source_quote\":\"Livia Serravon\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-57219\",\"currency\":null,\"source_quote\":\"ACC-57219\",\"current\":true},{\"field\":\"deadline\",\"value\":\"2026-03-30\",\"currency\":null,\"source_quote\":\"We need to send the statement today.\",\"current\":true},{\"field\":\"amount\",\"value\":\"220\",\"currency\":\"EUR\",\"source_quote\":\"220,00 EUR outstanding\",\"current\":true},{\"field\":\"charge_date\",\"value\":\"2026-03-17\",\"currency\":null,\"source_quote\":\"17 March\",\"current\":true}],\"missing\":[{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 470,
+      "outputTokens": 1150,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

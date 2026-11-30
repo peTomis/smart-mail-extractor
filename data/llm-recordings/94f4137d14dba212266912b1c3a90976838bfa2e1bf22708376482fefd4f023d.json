@@ -1,0 +1,16 @@
+{
+  "fingerprint": "94f4137d14dba212266912b1c3a90976838bfa2e1bf22708376482fefd4f023d",
+  "label": "gen-041",
+  "recordedAt": "2026-11-30T10:19:29.123Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[\"how_to_question\"],\"rationale\":\"The sender disputes the amount of invoice INV-2026-0458 for added seats, expecting a prorated charge, and also asks whether additional seats have their own renewal dates.\"},\"summary\":\"Daria Kostevan questions INV-2026-0458 (€216) for 3 added seats, which seems to cover 12 months instead of the time remaining until the June renewal.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Daria Kostevan\",\"currency\":null,\"source_quote\":\"Daria\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-31864\",\"currency\":null,\"source_quote\":\"ACC-31864\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0458\",\"currency\":null,\"source_quote\":\"INV-2026-0458\",\"current\":true},{\"field\":\"amount\",\"value\":\"216\",\"currency\":\"EUR\",\"source_quote\":\"€216\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"annual Pro subscription\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"annual Pro subscription\",\"current\":true},{\"field\":\"seats\",\"value\":\"3\",\"currency\":null,\"source_quote\":\"We added three employees\",\"current\":true},{\"field\":\"occurred_at\",\"value\":\"2026-03-16\",\"currency\":null,\"source_quote\":\"16/03/2026\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned; only the date the seats were added is given\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 366,
+      "outputTokens": 592,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

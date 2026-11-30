@@ -1,0 +1,16 @@
+{
+  "fingerprint": "630c058c0d3e9940cec75e2786528682139eedc75fe65364b596899510b9314d",
+  "label": "gen-114",
+  "recordedAt": "2026-11-30T10:20:50.401Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"no_action\",\"secondary\":[],\"rationale\":\"The sender is a freelance localisation specialist making an unsolicited offer of translation services, which needs no handling.\"},\"summary\":\"Freelance localisation specialist offers Croatian and Slovenian translation services and a sample translation.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Nika Vreskovic\",\"currency\":null,\"source_quote\":\"Nika Vreskovic\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned; sender writes as a freelancer\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 408,
+      "outputTokens": 528,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

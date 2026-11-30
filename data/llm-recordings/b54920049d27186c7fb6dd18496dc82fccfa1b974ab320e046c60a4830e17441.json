@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b54920049d27186c7fb6dd18496dc82fccfa1b974ab320e046c60a4830e17441",
+  "label": "gen-274",
+  "recordedAt": "2026-11-30T10:23:49.386Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"no_action\",\"secondary\":[],\"rationale\":\"Automated accounts-payable notification that an invoice was approved for payment; it states no action is required and makes no request.\"},\"summary\":\"Automated notice from Velkardt Industrial Services: invoice INV-2026-1158 approved for payment, no action required.\",\"fields\":[{\"field\":\"company_name\",\"value\":\"Velkardt Industrial Services\",\"currency\":null,\"source_quote\":\"Velkardt Industrial Services\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-1158\",\"currency\":null,\"source_quote\":\"INV-2026-1158\",\"current\":true}],\"missing\":[{\"field\":\"customer_name\",\"reason\":\"automated notification, no person identified as writing in the message body\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned; no response or action requested\"},{\"field\":\"amount\",\"reason\":\"no charge or dispute; the approved payment amount is not a charged or disputed amount\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned; only a scheduled payment date is given, no charge in question\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 345,
+      "outputTokens": 924,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

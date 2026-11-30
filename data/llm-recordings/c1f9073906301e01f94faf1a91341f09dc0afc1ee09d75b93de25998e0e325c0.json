@@ -1,0 +1,16 @@
+{
+  "fingerprint": "c1f9073906301e01f94faf1a91341f09dc0afc1ee09d75b93de25998e0e325c0",
+  "label": "gen-077",
+  "recordedAt": "2026-11-30T10:20:09.304Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect considering replacing paper timesheets and asks how timers behave offline before deciding to buy.\"},\"summary\":\"Prospect asks what happens to a running timer if a surveyor loses internet connection, while evaluating Tallyo to replace paper timesheets.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Erik Vandrell\",\"currency\":null,\"source_quote\":\"Erik Vandrell\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 274,
+      "outputTokens": 657,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

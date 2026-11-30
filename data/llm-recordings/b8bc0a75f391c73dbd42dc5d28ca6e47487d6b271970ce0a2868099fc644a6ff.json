@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b8bc0a75f391c73dbd42dc5d28ca6e47487d6b271970ce0a2868099fc644a6ff",
+  "label": "gen-232",
+  "recordedAt": "2026-11-30T10:22:53.994Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[\"feature_request\"],\"rationale\":\"The sender is a prospect evaluating the Starter plan and asking whether scheduled report exports are available as a paid add-on before buying.\"},\"summary\":\"Prospect interested in Starter asks if scheduled report exports are available as a paid add-on; team of six.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Tomasz Brevanski\",\"currency\":null,\"source_quote\":\"Tomasz Brevanski\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Starter\",\"currency\":null,\"source_quote\":\"Starter meets all our requirements\",\"current\":true},{\"field\":\"team_size\",\"value\":\"6\",\"currency\":null,\"source_quote\":\"We have six employees.\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 297,
+      "outputTokens": 309,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

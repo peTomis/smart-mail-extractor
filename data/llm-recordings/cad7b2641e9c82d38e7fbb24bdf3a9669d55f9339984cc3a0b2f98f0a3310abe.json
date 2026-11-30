@@ -1,0 +1,16 @@
+{
+  "fingerprint": "cad7b2641e9c82d38e7fbb24bdf3a9669d55f9339984cc3a0b2f98f0a3310abe",
+  "label": "gen-256",
+  "recordedAt": "2026-11-30T10:23:25.913Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect asking for a revised quotation (QT-2026-0318) with the implementation package removed.\"},\"summary\":\"Catarina Mervanes asks to remove the €450 implementation package from quotation QT-2026-0318 and to receive a new quotation for the subscription alone.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Catarina Mervanes\",\"currency\":null,\"source_quote\":\"Catarina Mervanes\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 289,
+      "outputTokens": 568,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

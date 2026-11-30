@@ -1,0 +1,16 @@
+{
+  "fingerprint": "2c5239ee73cdbe3f3eb6e35dde9c1eb0d02807202661452f304f017bc1744931",
+  "label": "gen-055",
+  "recordedAt": "2026-11-30T10:19:46.016Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[],\"rationale\":\"The sender reports that the terms of service link in the pricing page footer returns a 404, which is unexpected behaviour on the website.\"},\"summary\":\"Noah Drensley reports that the terms of service link in the pricing page footer returns a 404.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Noah Drensley\",\"currency\":null,\"source_quote\":\"Noah Drensley\",\"current\":true},{\"field\":\"error_message\",\"value\":\"404\",\"currency\":null,\"source_quote\":\"returns a 404\",\"current\":true}],\"missing\":[{\"field\":\"occurred_at\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 263,
+      "outputTokens": 509,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

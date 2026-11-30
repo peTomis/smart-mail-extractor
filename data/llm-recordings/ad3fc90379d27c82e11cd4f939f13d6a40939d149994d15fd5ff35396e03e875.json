@@ -1,0 +1,16 @@
+{
+  "fingerprint": "ad3fc90379d27c82e11cd4f939f13d6a40939d149994d15fd5ff35396e03e875",
+  "label": "gen-208",
+  "recordedAt": "2026-11-30T10:22:25.329Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect asking for a proforma invoice before buying an annual Starter plan, which is a pre-purchase request.\"},\"summary\":\"Prospect asks for a proforma invoice before buying annual Starter plan, as their company cannot release payment without a document; gives VAT number.\",\"fields\":[{\"field\":\"vat_number\",\"value\":\"NL469353461B91\",\"currency\":null,\"source_quote\":\"NL469353461B91\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Starter\",\"currency\":null,\"source_quote\":\"annual Starter\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"annual\",\"current\":true}],\"missing\":[{\"field\":\"customer_name\",\"reason\":\"not mentioned in the message body (only appears in the sender header)\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"seats\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 270,
+      "outputTokens": 377,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

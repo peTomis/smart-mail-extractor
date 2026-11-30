@@ -1,0 +1,16 @@
+{
+  "fingerprint": "2a89e72a9019c245578387e2762cf5f6dc6b99cfdaa5341d53d875c953ade0a1",
+  "label": "gen-006",
+  "recordedAt": "2026-11-30T10:18:45.434Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"subscription_change\",\"secondary\":[],\"rationale\":\"The sender asks to proceed with an upgrade from Pro to Business on yearly billing effective 1 April 2026.\"},\"summary\":\"Camille Rostenne confirms the upgrade of ACC-41972 to Business on yearly billing from 01/04/2026 and asks for confirmation of no additional charge before then.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Camille Rostenne\",\"currency\":null,\"source_quote\":\"Camille\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-41972\",\"currency\":null,\"source_quote\":\"ACC-41972\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"from Pro to Business\",\"current\":true},{\"field\":\"requested_plan\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"upgrade to Business\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"yearly billing\",\"current\":true},{\"field\":\"effective_date\",\"value\":\"2026-04-01\",\"currency\":null,\"source_quote\":\"01/04/2026\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"seats\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 486,
+      "outputTokens": 457,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

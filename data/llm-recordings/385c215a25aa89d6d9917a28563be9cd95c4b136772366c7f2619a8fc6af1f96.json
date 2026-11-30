@@ -1,0 +1,16 @@
+{
+  "fingerprint": "385c215a25aa89d6d9917a28563be9cd95c4b136772366c7f2619a8fc6af1f96",
+  "label": "gen-082",
+  "recordedAt": "2026-11-30T10:20:12.896Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender asks whether dark mode is planned, expressing a need for new functionality because the white background is harsh.\"},\"summary\":\"Finn Keldvik asks whether a dark mode is planned, as the white background is harsh when working late.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Finn Keldvik\",\"currency\":null,\"source_quote\":\"Finn Keldvik\",\"current\":true}],\"missing\":[]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 270,
+      "outputTokens": 163,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

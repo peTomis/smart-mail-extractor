@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d4348509e900aef5b802f1eeb805f447f7b2a7003e4c108c74b398ae3ee2acc5",
+  "label": "gen-157",
+  "recordedAt": "2026-11-30T10:21:33.496Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender asks whether access to historical hours is restricted by subscription or company settings, i.e. how to view entries older than the date selector allows.\"},\"summary\":\"Marta Rovenzi can't view her hours from last October (date selector stops at January) and asks whether the limit comes from the subscription or company settings.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Marta Rovenzi\",\"currency\":null,\"source_quote\":\"Marta Rovenzi\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"no specific problem time given; only 'last October' refers to when hours were recorded\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 332,
+      "outputTokens": 292,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

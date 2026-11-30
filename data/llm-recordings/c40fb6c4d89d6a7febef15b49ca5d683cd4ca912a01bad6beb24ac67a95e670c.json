@@ -1,0 +1,16 @@
+{
+  "fingerprint": "c40fb6c4d89d6a7febef15b49ca5d683cd4ca912a01bad6beb24ac67a95e670c",
+  "label": "gen-204",
+  "recordedAt": "2026-11-30T10:22:22.562Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect asking for a three-year subscription cost projection for Pro users, which is a pricing question before buying.\"},\"summary\":\"Mina Travenska asks for a three-year cost projection for 18 Pro users (growing to 25 and 32), separating guaranteed prices from estimates.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Mina Travenska\",\"currency\":null,\"source_quote\":\"Mina Travenska\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"18 Pro users\",\"current\":true},{\"field\":\"team_size\",\"value\":\"18\",\"currency\":null,\"source_quote\":\"18 Pro users\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"billing_frequency\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 329,
+      "outputTokens": 744,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

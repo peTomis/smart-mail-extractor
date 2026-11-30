@@ -1,0 +1,16 @@
+{
+  "fingerprint": "59224cc05912cf7e6e486c8ca53ba5893b54d8cd5154ceb9812ffb0373328cf2",
+  "label": "gen-058",
+  "recordedAt": "2026-11-30T10:19:48.185Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender, from a third-party accounting platform, proposes a technical integration partnership, which is a genuine message outside the defined intents.\"},\"summary\":\"Silvia Mendrassi of Ledgernook asks whether Tallyo is open to a technical integration partnership (API, OAuth, listing requirements).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Silvia Mendrassi\",\"currency\":null,\"source_quote\":\"Silvia Mendrassi\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Ledgernook\",\"currency\":null,\"source_quote\":\"Integration Partnerships, Ledgernook\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 455,
+      "outputTokens": 282,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

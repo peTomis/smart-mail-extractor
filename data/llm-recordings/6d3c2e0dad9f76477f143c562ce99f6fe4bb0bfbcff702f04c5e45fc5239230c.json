@@ -1,0 +1,16 @@
+{
+  "fingerprint": "6d3c2e0dad9f76477f143c562ce99f6fe4bb0bfbcff702f04c5e45fc5239230c",
+  "label": "gen-238",
+  "recordedAt": "2026-11-30T10:23:04.434Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect who has not subscribed before and asks whether a Pro promotional campaign is restricted by country.\"},\"summary\":\"Prospect from Austria asks whether the 3-months-of-Pro-for-the-price-of-one campaign is country-restricted, since checkout shows the normal monthly price.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Anton Vervick\",\"currency\":null,\"source_quote\":\"Anton Vervick\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Pro\",\"currency\":null,\"source_quote\":\"three months of Pro for the price of one\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned; sender has not previously subscribed\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 310,
+      "outputTokens": 726,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

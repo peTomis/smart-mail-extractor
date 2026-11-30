@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f90ea9c16f1b8e3c9f692e8468db510e1214cf6009cf1d4e6bb1e180f9f6b1e4",
+  "label": "gen-145",
+  "recordedAt": "2026-11-30T10:21:19.033Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"feature_request\",\"secondary\":[],\"rationale\":\"The sender asks for the project selector to remember the last chosen sorting option, which is a request for new functionality.\"},\"summary\":\"Karsten Vollander asks if the project selector could remember the last sorting option instead of reverting to recently used.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Karsten Vollander\",\"currency\":null,\"source_quote\":\"Karsten Vollander\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 294,
+      "outputTokens": 225,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

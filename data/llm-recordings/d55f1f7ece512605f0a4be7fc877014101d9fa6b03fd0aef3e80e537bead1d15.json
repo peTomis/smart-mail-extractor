@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d55f1f7ece512605f0a4be7fc877014101d9fa6b03fd0aef3e80e537bead1d15",
+  "label": "gen-026",
+  "recordedAt": "2026-11-30T10:19:20.198Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"account_update\",\"secondary\":[],\"rationale\":\"The sender wants the payment method for the next annual renewal changed from credit card to bank transfer against an invoice.\"},\"summary\":\"Customer on Business plan asks to pay the May annual renewal by bank transfer against a 30-day invoice instead of credit card.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"François Melvaret\",\"currency\":null,\"source_quote\":\"François Melvaret\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-39167\",\"currency\":null,\"source_quote\":\"ACC-39167\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"Business subscription\",\"current\":true},{\"field\":\"update_type\",\"value\":\"payment_method\",\"currency\":null,\"source_quote\":\"we must pay by bank transfer against an invoice with 30 days payment terms\",\"current\":true},{\"field\":\"new_value\",\"value\":\"bank transfer against an invoice with 30 days payment terms\",\"currency\":null,\"source_quote\":\"we must pay by bank transfer against an invoice with 30 days payment terms\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"effective_date\",\"reason\":\"only 'The renewal is in May' is given, which does not resolve to a single day\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 367,
+      "outputTokens": 965,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

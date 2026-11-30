@@ -1,0 +1,16 @@
+{
+  "fingerprint": "fae4483b7e9f493af0739f06d5d72b650b5a2ebc1124db8d8c964911e94d57ce",
+  "label": "gen-027",
+  "recordedAt": "2026-11-30T10:19:15.218Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"technical_issue\",\"secondary\":[\"how_to_question\"],\"rationale\":\"The sender reports that the importer still rejects every row with an error, and also asks whether all employees must be invited before importing historical records.\"},\"summary\":\"Import still rejects every row with 'Invalid employee reference' after reformatting dates; asks if all 46 employees must be invited first.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Leonie Bravendt\",\"currency\":null,\"source_quote\":\"Leonie\",\"current\":true},{\"field\":\"error_message\",\"value\":\"Invalid employee reference\",\"currency\":null,\"source_quote\":\"Invalid employee reference\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"not mentioned; the email gives no specific time for when the import failed\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 497,
+      "outputTokens": 306,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

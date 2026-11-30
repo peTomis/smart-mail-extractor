@@ -1,0 +1,16 @@
+{
+  "fingerprint": "3cc4e7b94d25e8c2e87d5821fdd345a1328330c329a097614d4b0fc278aa921f",
+  "label": "gen-258",
+  "recordedAt": "2026-11-30T10:23:30.089Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender disputes a credit note that omits the VAT component of the original invoice and asks whether a further credit note will be issued.\"},\"summary\":\"Marta Solvenzi says the credit note for INV-2026-0972 omits the 52.80 EUR VAT and asks whether another credit note will be issued.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Marta\",\"currency\":null,\"source_quote\":\"Marta\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-53678\",\"currency\":null,\"source_quote\":\"ACC-53678\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0972\",\"currency\":null,\"source_quote\":\"INV-2026-0972\",\"current\":true},{\"field\":\"amount\",\"value\":\"52.8\",\"currency\":\"EUR\",\"source_quote\":\"VAT: 52,80 EUR\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"IT92814161244\",\"currency\":null,\"source_quote\":\"IT92814161244\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 406,
+      "outputTokens": 803,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

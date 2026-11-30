@@ -1,0 +1,16 @@
+{
+  "fingerprint": "3c5da1b0ab36ebc5303626b9a1a2f33a5cf2c45c45c50785d639b72a3f738661",
+  "label": "gen-276",
+  "recordedAt": "2026-11-30T10:23:50.877Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks how a service-level credit should be calculated for an annually billed contract, which is a question about charges and credits, not a request for money back.\"},\"summary\":\"Magnus Varelund asks whether the 10% availability credit should be based on one twelfth of the annual fee or the standard monthly list price, and asks Tallyo to confirm the method.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Magnus Varelund\",\"currency\":null,\"source_quote\":\"Magnus Varelund\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"amount\",\"reason\":\"no charge or amount is disputed; the figures given (annual fee, monthly equivalent) are reference values for the credit calculation\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 394,
+      "outputTokens": 766,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

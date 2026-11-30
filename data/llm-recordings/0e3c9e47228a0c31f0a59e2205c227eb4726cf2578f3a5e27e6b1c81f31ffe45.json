@@ -1,0 +1,16 @@
+{
+  "fingerprint": "0e3c9e47228a0c31f0a59e2205c227eb4726cf2578f3a5e27e6b1c81f31ffe45",
+  "label": "gen-060",
+  "recordedAt": "2026-11-30T10:19:53.426Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[\"technical_issue\"],\"rationale\":\"The first explicit request is how to make 14-day payment terms the default for new customers; she also reports a duplicated or missing Monday notification, and explicitly says she is not asking for a subscription change yet.\"},\"summary\":\"Vera (ACC-87206, Starter monthly) asks how to set 14-day payment terms as default, reports Monday notifications missing or doubled, and asks whether Business prices include VAT.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Vera Nolvenska\",\"currency\":null,\"source_quote\":\"Vera Nolvenska\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-87206\",\"currency\":null,\"source_quote\":\"Account ACC-87206.\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Starter\",\"currency\":null,\"source_quote\":\"we have monthly Starter\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"she wants to finish everything today, but no explicit date for an answer or action is requested\"},{\"field\":\"error_message\",\"reason\":\"not mentioned\"},{\"field\":\"occurred_at\",\"reason\":\"only 'Monday notification' is mentioned, which cannot be resolved to a single day\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 475,
+      "outputTokens": 1018,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "f62af759856ce9a6d636235f20c7eb9b5d8e37b7c8926834bd37d155a4359421",
+  "label": "gen-135",
+  "recordedAt": "2026-11-30T10:21:11.169Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"how_to_question\",\"secondary\":[],\"rationale\":\"The sender, who is evaluating Tallyo, asks whether invoicing and customer-related features can be disabled, which is a question about configuring the product.\"},\"summary\":\"Manufacturing company evaluating Starter for about 35 users asks whether invoicing and customer features can be disabled for internal time tracking.\",\"fields\":[{\"field\":\"plan_of_interest\",\"value\":\"Starter\",\"currency\":null,\"source_quote\":\"We're evaluating Starter\",\"current\":true}],\"missing\":[{\"field\":\"team_size\",\"reason\":\"Only an approximate number is given (\\\"approximately 35 users\\\"), not an exact count.\"},{\"field\":\"customer_name\",\"reason\":\"The sender's name appears only in the email header, not in the message text.\"},{\"field\":\"company_name\",\"reason\":\"The company is described only as a manufacturing company; no name is given.\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 327,
+      "outputTokens": 297,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

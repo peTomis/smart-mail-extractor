@@ -1,0 +1,16 @@
+{
+  "fingerprint": "3821c95ff9358a33d564b54fe865d3332c54b18e8da2e9c66e67cb00318a27c3",
+  "label": "gen-065",
+  "recordedAt": "2026-11-30T10:19:59.896Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[\"subscription_change\",\"feature_request\"],\"rationale\":\"The sender disputes being charged on the monthly invoice for invited users who never accepted, which is their main complaint.\"},\"summary\":\"Davide Merlanti (ACC-78214) disputes a 27 € charge for 3 pending invitations, asks to remove them and adjust the next invoice, and suggests clearer billing info when inviting users.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Davide Merlanti\",\"currency\":null,\"source_quote\":\"Davide Merlanti\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-78214\",\"currency\":null,\"source_quote\":\"ACC-78214\",\"current\":true},{\"field\":\"amount\",\"value\":\"27\",\"currency\":\"EUR\",\"source_quote\":\"27 €\",\"current\":true}],\"missing\":[{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned; only a monthly subscription invoice is referred to\"},{\"field\":\"company_name\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 374,
+      "outputTokens": 738,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

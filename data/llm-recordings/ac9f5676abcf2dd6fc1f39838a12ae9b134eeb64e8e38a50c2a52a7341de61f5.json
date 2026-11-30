@@ -1,0 +1,16 @@
+{
+  "fingerprint": "ac9f5676abcf2dd6fc1f39838a12ae9b134eeb64e8e38a50c2a52a7341de61f5",
+  "label": "gen-233",
+  "recordedAt": "2026-11-30T10:22:58.016Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect asking Tallyo to reissue a formal quotation addressed to a different purchasing entity.\"},\"summary\":\"Sabina Orelvich asks for the quotation to be reissued to Dervossa Holdings (purchasing entity) with new address and VAT number, keeping the workspace under the operating company's name.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Sabina Orelvich\",\"currency\":null,\"source_quote\":\"Sabina\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Dervossa Holdings\",\"currency\":null,\"source_quote\":\"the purchasing entity is Dervossa Holdings\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"IT34459851432\",\"currency\":null,\"source_quote\":\"VAT: IT34459851432\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"28 annual Business licences\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"28 annual Business licences\",\"current\":true},{\"field\":\"seats\",\"value\":\"28\",\"currency\":null,\"source_quote\":\"28 annual Business licences\",\"current\":true}],\"missing\":[{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned; only the number of licences is given\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 424,
+      "outputTokens": 475,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

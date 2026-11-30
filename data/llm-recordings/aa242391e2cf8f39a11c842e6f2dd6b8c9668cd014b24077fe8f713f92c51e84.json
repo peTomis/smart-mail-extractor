@@ -1,0 +1,16 @@
+{
+  "fingerprint": "aa242391e2cf8f39a11c842e6f2dd6b8c9668cd014b24077fe8f713f92c51e84",
+  "label": "gen-267",
+  "recordedAt": "2026-11-30T10:23:39.183Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender asks whether unused licence entitlements may be transferred to another unrelated company and what documentation is needed, which is a question about the terms of use rather than a request to change the subscription.\"},\"summary\":\"Customer with 30 annual licences, needing only 21, asks whether the other nine can be transferred to an unrelated company and what documentation is required.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Marius Veldanes\",\"currency\":null,\"source_quote\":\"Marius Veldanes\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 303,
+      "outputTokens": 719,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "68e0c221d1e3ac95b7c2f52a61ef3a98c1cc0de0f3417f5b520f0c456ee05941",
+  "label": "gen-275",
+  "recordedAt": "2026-11-30T10:23:46.188Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender is a prospect asking whether a startup programme with reduced first-year pricing exists before buying.\"},\"summary\":\"Prospect from a new three-founder agency asks about a startup programme with reduced first-year pricing.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Anna Rovenfeld\",\"currency\":null,\"source_quote\":\"Anna Rovenfeld\",\"current\":true},{\"field\":\"team_size\",\"value\":\"3\",\"currency\":null,\"source_quote\":\"three founders\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"plan_of_interest\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 296,
+      "outputTokens": 266,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

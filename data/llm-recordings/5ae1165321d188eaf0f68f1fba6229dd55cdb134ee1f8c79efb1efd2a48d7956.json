@@ -1,0 +1,16 @@
+{
+  "fingerprint": "5ae1165321d188eaf0f68f1fba6229dd55cdb134ee1f8c79efb1efd2a48d7956",
+  "label": "gen-112",
+  "recordedAt": "2026-11-30T10:20:51.638Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks for a separate paid receipt because invoice INV-2026-0724 does not show payment status, which is a question about an invoice and payment rather than a request for money back.\"},\"summary\":\"Marina Torvelli asks for a separate receipt marked PAID for invoice INV-2026-0724 (€29), needed for reimbursement.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Marina Torvelli\",\"currency\":null,\"source_quote\":\"Marina Torvelli\",\"current\":true},{\"field\":\"invoice_number\",\"value\":\"INV-2026-0724\",\"currency\":null,\"source_quote\":\"INV-2026-0724\",\"current\":true},{\"field\":\"amount\",\"value\":\"29\",\"currency\":\"EUR\",\"source_quote\":\"€29\",\"current\":true},{\"field\":\"charge_date\",\"value\":\"2026-03-27\",\"currency\":null,\"source_quote\":\"on Friday\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"company_name\",\"reason\":\"the email refers to 'my company' but does not name it\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 325,
+      "outputTokens": 819,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

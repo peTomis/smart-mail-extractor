@@ -1,0 +1,16 @@
+{
+  "fingerprint": "95a70adcfb6c1b3515da6f18f9094806d1f4bff1d567114698b27726692c6c59",
+  "label": "gen-019",
+  "recordedAt": "2026-11-30T10:19:04.098Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender requests compliance documents (DPA, subprocessor list, hosting location, retention policy) for a supplier review of their data protection register.\"},\"summary\":\"Compliance officer at Veskarin Advisory requests DPA, subprocessor list, hosting locations and data retention policy for a supplier review (Business plan, ACC-92741).\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Tobias Ervandel\",\"currency\":null,\"source_quote\":\"Tobias Ervandel\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Veskarin Advisory\",\"currency\":null,\"source_quote\":\"Veskarin Advisory\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-92741\",\"currency\":null,\"source_quote\":\"ACC-92741\",\"current\":true},{\"field\":\"current_plan\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"We currently subscribe to the Business plan under account ACC-92741.\",\"current\":true}],\"missing\":[{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 420,
+      "outputTokens": 370,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

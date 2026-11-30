@@ -1,0 +1,16 @@
+{
+  "fingerprint": "5a70c8765e90de03ec10690e46b45da4a543debf5782a82dd1b26d5fb30ee9b3",
+  "label": "gen-154",
+  "recordedAt": "2026-11-30T10:21:34.687Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[\"billing_issue\",\"cancellation\"],\"rationale\":\"The sender first asks Tallyo to confirm whether the signed order form or the online terms take precedence on the notice period, which is a contractual terms matter.\"},\"summary\":\"Francesca Delvori disputes the €1,440 annual renewal charge for ACC-37518, says her 18 March notice was valid under the signed order form, and asks which document takes precedence.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Francesca Delvori\",\"currency\":null,\"source_quote\":\"Francesca Delvori\",\"current\":true},{\"field\":\"account_ids\",\"value\":\"ACC-37518\",\"currency\":null,\"source_quote\":\"ACC-37518\",\"current\":true},{\"field\":\"amount\",\"value\":\"1440\",\"currency\":\"EUR\",\"source_quote\":\"€1,440\",\"current\":true},{\"field\":\"effective_date\",\"value\":\"2026-04-05\",\"currency\":null,\"source_quote\":\"renewing on 5 April\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned; only the renewal date is given, not a charge date\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 505,
+      "outputTokens": 1120,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

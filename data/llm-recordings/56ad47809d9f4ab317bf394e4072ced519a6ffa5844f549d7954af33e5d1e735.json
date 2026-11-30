@@ -1,0 +1,16 @@
+{
+  "fingerprint": "56ad47809d9f4ab317bf394e4072ced519a6ffa5844f549d7954af33e5d1e735",
+  "label": "gen-228",
+  "recordedAt": "2026-11-30T10:22:55.316Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"sales_inquiry\",\"secondary\":[],\"rationale\":\"The sender asks for two separate quotations for a single Business workspace, which is a quote request.\"},\"summary\":\"Iris Melvenkamp asks for two separate quotations on one Business workspace: Operations 14 seats (CC-7564) and Engineering 9 seats (CC-1130), same VAT number.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Iris Melvenkamp\",\"currency\":null,\"source_quote\":\"Iris Melvenkamp\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"ESI7233134C\",\"currency\":null,\"source_quote\":\"ESI7233134C\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"single Business workspace\",\"current\":true},{\"field\":\"seats\",\"value\":\"14\",\"currency\":null,\"source_quote\":\"Operations department: 14 seats\",\"current\":true},{\"field\":\"seats\",\"value\":\"9\",\"currency\":null,\"source_quote\":\"Engineering department: 9 seats\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"no overall team size stated; only seat counts per department\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 340,
+      "outputTokens": 1016,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

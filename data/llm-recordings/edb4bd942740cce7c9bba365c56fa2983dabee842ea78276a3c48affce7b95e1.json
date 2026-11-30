@@ -1,0 +1,16 @@
+{
+  "fingerprint": "edb4bd942740cce7c9bba365c56fa2983dabee842ea78276a3c48affce7b95e1",
+  "label": "gen-239",
+  "recordedAt": "2026-11-30T10:23:01.950Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"legal_compliance\",\"secondary\":[],\"rationale\":\"The sender, a prospective customer's legal counsel, formally asks to negotiate the liability cap in the proposed Business subscription agreement, which is a contract terms matter.\"},\"summary\":\"Legal counsel at Trenvick Professional Services asks whether Tallyo will negotiate the liability cap in the proposed Business subscription agreement before signature.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Beatrix Lornvane\",\"currency\":null,\"source_quote\":\"Beatrix Lornvane\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Trenvick Professional Services\",\"currency\":null,\"source_quote\":\"Trenvick Professional Services\",\"current\":true},{\"field\":\"plan_of_interest\",\"value\":\"Business\",\"currency\":null,\"source_quote\":\"Business subscription agreement\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"},{\"field\":\"team_size\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 419,
+      "outputTokens": 365,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fingerprint": "02da87c10855e7bad88e80ab06b5e66da5cea0eb3d4b7c77bb23ce8af521cde2",
+  "label": "gen-266",
+  "recordedAt": "2026-11-30T10:23:34.935Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"billing_issue\",\"secondary\":[],\"rationale\":\"The sender asks whether an annual subscription can be invoiced as two six-month invoices of €720 despite upfront payment of €1,440, which is an invoicing question rather than a plan change or refund.\"},\"summary\":\"Asks if an annual subscription paid upfront (€1,440) can be covered by two €720 invoices of six months each for accounting reasons.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Karel Vendrik\",\"currency\":null,\"source_quote\":\"Karel Vendrik\",\"current\":true},{\"field\":\"billing_frequency\",\"value\":\"yearly\",\"currency\":null,\"source_quote\":\"annual subscription\",\"current\":true}],\"missing\":[{\"field\":\"company_name\",\"reason\":\"not mentioned\"},{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"invoice_number\",\"reason\":\"not mentioned\"},{\"field\":\"charge_date\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 325,
+      "outputTokens": 330,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}

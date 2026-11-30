@@ -1,0 +1,16 @@
+{
+  "fingerprint": "406a25def1152fe3e5e35c3f751cf6d5402e0263cc63aa40b1aafbbd31b5044a",
+  "label": "gen-288",
+  "recordedAt": "2026-11-30T10:24:04.739Z",
+  "response": {
+    "text": "{\"intent\":{\"primary\":\"other\",\"secondary\":[],\"rationale\":\"The sender is a third-party integration vendor asking where to submit company and bank details for marketplace payouts, which is a partnership/vendor matter outside the standard customer intents.\"},\"summary\":\"Integration vendor Elvervik Data Tools asks if there is a secure vendor registration portal for marketplace payout details.\",\"fields\":[{\"field\":\"customer_name\",\"value\":\"Stefan Elvervik\",\"currency\":null,\"source_quote\":\"Stefan Elvervik\",\"current\":true},{\"field\":\"company_name\",\"value\":\"Elvervik Data Tools\",\"currency\":null,\"source_quote\":\"Elvervik Data Tools\",\"current\":true},{\"field\":\"vat_number\",\"value\":\"ESA2622375W\",\"currency\":null,\"source_quote\":\"ESA2622375W\",\"current\":true},{\"field\":\"iban\",\"value\":\"ES7728731046703399149567\",\"currency\":null,\"source_quote\":\"ES7728731046703399149567\",\"current\":true}],\"missing\":[{\"field\":\"account_ids\",\"reason\":\"not mentioned\"},{\"field\":\"deadline\",\"reason\":\"not mentioned\"}]}",
+    "stopReason": "end_turn",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "inputTokens": 367,
+      "outputTokens": 746,
+      "cacheReadTokens": 4044,
+      "cacheWriteTokens": 0
+    }
+  }
+}
