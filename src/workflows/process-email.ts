@@ -5,7 +5,9 @@ import type { Email } from "@/modules/email/email.schema";
 import { groundingText, ingest, type IngestedEmail, type IngestionIssue } from "@/modules/email/ingest";
 import { extract } from "@/modules/extraction/extract";
 import { buildRecord, type BuiltRecord } from "@/modules/record/record";
-import { draftReply, type DraftReply } from "@/modules/reply/draft-reply";
+import { draftReply } from "@/modules/reply/draft-reply";
+import { latestReplyEdit, saveReplyEdit } from "@/modules/reply/reply.repository";
+import { resolveReply, type ReplyView } from "@/modules/reply/resolve-reply";
 import type { CorrectionKind, CorrectionTarget } from "@/modules/record/record";
 import { addCorrection, latestExtraction, latestStatuses, listCorrections, saveExtraction } from "@/modules/record/record.repository";
 import { validateExtraction, type ValidationContext } from "@/modules/validation/validate-extraction";
@@ -34,8 +36,11 @@ export type EmailRecord = {
   ingestionIssues: IngestionIssue[];
   /** The latest extraction with corrections applied; null if the email was never extracted. */
   record: BuiltRecord | null;
-  /** Draft reply built from the record, so it follows the operator's edits. */
-  draft: DraftReply;
+  /**
+   * The reply: the operator's text if they edited it, otherwise the draft generated
+   * from the record (which follows the operator's corrections).
+   */
+  reply: ReplyView;
 };
 
 /** Validation checks values against the text the model saw: subject, sender and body. */
@@ -88,8 +93,34 @@ export function loadRecord(db: Db, emailId: string): EmailRecord {
     quotedHistory: ingested.quotedHistory,
     ingestionIssues: ingested.issues,
     record,
-    draft: draftReply(record, ingested.email),
+    reply: resolveReply(draftReply(record, ingested.email), extraction ? latestReplyEdit(db, extraction.id) : null),
   };
+}
+
+const MAX_REPLY_LENGTH = 20_000;
+
+/**
+ * Saves the operator's version of the reply, or goes back to the generated draft
+ * (`text: null`). The generated draft it was based on is recomputed here, never taken
+ * from the caller, so "the draft changed since you edited it" can be trusted.
+ */
+export function saveReply(
+  db: Db,
+  r: { emailId: string; extractionId: number; text: string | null },
+): { ok: true } | { ok: false; error: string } {
+  const extraction = latestExtraction(db, r.emailId);
+  if (!extraction) return { ok: false, error: "This email has no extraction yet." };
+  if (extraction.id !== r.extractionId) {
+    return { ok: false, error: "The email was extracted again since this page was loaded. Reload it and edit the new reply." };
+  }
+  if (r.text !== null) {
+    if (r.text.trim() === "") return { ok: false, error: "The reply is empty. Use \"Restore generated draft\" to go back to it." };
+    if (r.text.length > MAX_REPLY_LENGTH) return { ok: false, error: `The reply is too long (over ${MAX_REPLY_LENGTH} characters).` };
+  }
+  const { record, email } = loadRecord(db, r.emailId);
+  const generated = draftReply(record, email);
+  saveReplyEdit(db, { extractionId: extraction.id, text: r.text, basedOn: generated.kind === "draft" ? generated.text : null });
+  return { ok: true };
 }
 
 /**

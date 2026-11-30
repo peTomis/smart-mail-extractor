@@ -3,9 +3,10 @@
 import { refresh } from "next/cache";
 import { ZodError } from "zod";
 import type { CorrectionState } from "@/components/organisms/correction-form";
+import type { ReplyState } from "@/components/organisms/draft-reply-card";
 import { isCorrectionTarget, parseCorrection } from "@/modules/record/correction-input";
 import { getAppContext } from "@/workflows/app-context";
-import { correctRecord, processEmail } from "@/workflows/process-email";
+import { correctRecord, processEmail, saveReply } from "@/workflows/process-email";
 
 /*
  * Server Actions of the email page. Each one is a public POST endpoint, so every
@@ -53,6 +54,21 @@ export async function correctAction(_state: CorrectionState, formData: FormData)
   }
   refresh();
   // A new timestamp on every save lets the form leave edit mode.
+  return { error: null, savedAt: Date.now() };
+}
+
+/** Saves the operator's reply, or goes back to the generated draft ("restore"). */
+export async function replyAction(_state: ReplyState, formData: FormData): Promise<ReplyState> {
+  const emailId = text(formData.get("emailId")) ?? "";
+  const extractionId = Number(formData.get("extractionId"));
+  if (!Number.isInteger(extractionId)) return { error: "Invalid request.", savedAt: null };
+  const restore = formData.get("restore") === "1";
+  const reply = text(formData.get("reply"));
+  if (!restore && reply === undefined) return { error: "Invalid request.", savedAt: null };
+
+  const result = saveReply(getAppContext().db, { emailId, extractionId, text: restore ? null : reply! });
+  if (!result.ok) return { error: result.error, savedAt: null };
+  refresh();
   return { error: null, savedAt: Date.now() };
 }
 

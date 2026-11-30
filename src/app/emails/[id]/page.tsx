@@ -14,7 +14,7 @@ import { INTENTS } from "@/modules/extraction/extraction.schema";
 import { getEmail } from "@/modules/email/email.repository";
 import { getAppContext } from "@/workflows/app-context";
 import { loadRecord } from "@/workflows/process-email";
-import { correctAction, reextractAction } from "./actions";
+import { correctAction, reextractAction, replyAction } from "./actions";
 
 export default function EmailPage(props: PageProps<"/emails/[id]">) {
   return (
@@ -46,7 +46,7 @@ async function EmailDetail({
   // Inside Suspense the response has already started, so an unknown id shows the
   // "not found" page with status 200 (a soft 404): acceptable for an internal tool.
   if (!getEmail(ctx.db, id)) notFound();
-  const { email, latestMessage, quotedHistory, ingestionIssues, record, draft } = loadRecord(ctx.db, id);
+  const { email, latestMessage, quotedHistory, ingestionIssues, record, reply } = loadRecord(ctx.db, id);
 
   return (
     <AppShell aside={<ModeBadge mode={ctx.mode} />} fitScreen>
@@ -63,7 +63,7 @@ async function EmailDetail({
         left={
           <div className="space-y-4">
             <ExtractionOverview emailId={id} record={record} correctAction={correctAction} />
-            <DraftReplyCard draft={draft} />
+            <DraftReplyCard reply={reply} refTo={record ? { emailId: id, extractionId: record.extraction.id } : null} action={replyAction} />
             <EmailViewer latestMessage={latestMessage} quotedHistory={quotedHistory} />
           </div>
         }

@@ -5,7 +5,7 @@ import { createReplayProvider } from "@/infrastructure/llm/replay.provider";
 import { seedEmails } from "@/modules/email/email.repository";
 import { latestExtraction, listCorrections } from "@/modules/record/record.repository";
 import type { AppContext } from "@/workflows/app-context";
-import { processEmail } from "@/workflows/process-email";
+import { loadRecord, processEmail } from "@/workflows/process-email";
 
 // The actions run outside a Next.js request here: refresh() is replaced, and the app
 // context points to an in-memory database with recorded answers.
@@ -13,7 +13,7 @@ vi.mock("next/cache", () => ({ refresh: vi.fn() }));
 let ctx: AppContext;
 vi.mock("@/workflows/app-context", () => ({ getAppContext: () => ctx }));
 
-const { correctAction, reextractAction } = await import("./actions");
+const { correctAction, reextractAction, replyAction } = await import("./actions");
 const INITIAL = { error: null, savedAt: null };
 
 let db: Db;
@@ -71,6 +71,21 @@ describe("correctAction", () => {
     expect((await correctAction(INITIAL, form({ ...base(), target: "seats", alternative: "{not json" }))).error).toBe("Invalid value.");
     expect((await correctAction(INITIAL, form({ ...base(), extractionId: "999", target: "iban", value: "x" }))).error).toMatch(/extracted again/);
     expect(corrections()).toEqual([]);
+  });
+});
+
+describe("replyAction", () => {
+  it("saves the operator's reply and restores the generated one", async () => {
+    expect((await replyAction(INITIAL, form({ ...base(), reply: "Dear Sophie, done." }))).error).toBeNull();
+    expect(loadRecord(db, "gen-003").reply).toMatchObject({ text: "Dear Sophie, done.", edited: true });
+    await replyAction(INITIAL, form({ ...base(), restore: "1" }));
+    expect(loadRecord(db, "gen-003").reply).toMatchObject({ edited: false });
+  });
+
+  it("returns errors to the form", async () => {
+    expect((await replyAction(INITIAL, form({ ...base(), reply: "  " }))).error).toMatch(/empty/);
+    expect((await replyAction(INITIAL, form({ emailId: "gen-003", extractionId: "x", reply: "a" }))).error).toBe("Invalid request.");
+    expect((await replyAction(INITIAL, form({ ...base() }))).error).toBe("Invalid request.");
   });
 });
 

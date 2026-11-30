@@ -7,7 +7,7 @@ import { openDatabase, type Db } from "@/infrastructure/database/connection";
 import { createReplayProvider } from "@/infrastructure/llm/replay.provider";
 import { seedEmails } from "@/modules/email/email.repository";
 import { addCorrection, latestExtraction } from "@/modules/record/record.repository";
-import { correctRecord, loadRecord, processEmail, processUnprocessed, type PipelineDeps } from "./process-email";
+import { correctRecord, loadRecord, processEmail, processUnprocessed, saveReply, type PipelineDeps } from "./process-email";
 
 let db: Db;
 let deps: PipelineDeps;
@@ -67,9 +67,9 @@ describe("loadRecord", () => {
 
   it("returns a draft reply that follows the operator's edits", async () => {
     await processEmail(deps, "gen-005"); // cancellation without an account ID
-    expect(loadRecord(db, "gen-005").draft).toMatchObject({ kind: "draft", text: expect.stringContaining("Tallyo account ID") });
+    expect(loadRecord(db, "gen-005").reply).toMatchObject({ kind: "reply", edited: false, text: expect.stringContaining("Tallyo account ID") });
     addCorrection(db, { extractionId: latestExtraction(db, "gen-005")!.id, target: "account_ids", value: ["ACC-12345"] });
-    expect(loadRecord(db, "gen-005").draft).toMatchObject({ kind: "draft", text: expect.not.stringContaining("Tallyo account ID") });
+    expect(loadRecord(db, "gen-005").reply).toMatchObject({ kind: "reply", text: expect.not.stringContaining("Tallyo account ID") });
   });
 
   it("starts a new extraction without the corrections made on the previous one", async () => {
@@ -114,5 +114,50 @@ describe("correctRecord", () => {
     await processEmail(deps, "gen-004");
     const extractionId = latestExtraction(db, "gen-004")!.id;
     expect(() => correctRecord(db, { emailId: "gen-004", extractionId, target: "team_size", value: "many" })).toThrow();
+  });
+});
+
+describe("saveReply", () => {
+  const extractionOf = (id: string) => latestExtraction(db, id)!.id;
+
+  it("keeps the operator's reply, and the generated draft next to it", async () => {
+    await processEmail(deps, "gen-003");
+    expect(saveReply(db, { emailId: "gen-003", extractionId: extractionOf("gen-003"), text: "Dear Sophie, refund on its way." })).toEqual({ ok: true });
+    expect(loadRecord(db, "gen-003").reply).toMatchObject({
+      text: "Dear Sophie, refund on its way.",
+      edited: true,
+      generatedChanged: false,
+      generated: expect.stringContaining("refund request"),
+    });
+  });
+
+  it("keeps the operator's reply when a correction changes the generated draft, and flags it", async () => {
+    await processEmail(deps, "gen-005"); // the draft asks for the missing account ID
+    saveReply(db, { emailId: "gen-005", extractionId: extractionOf("gen-005"), text: "My reply" });
+    correctRecord(db, { emailId: "gen-005", extractionId: extractionOf("gen-005"), target: "account_ids", value: ["ACC-12345"] });
+    expect(loadRecord(db, "gen-005").reply).toMatchObject({ text: "My reply", edited: true, generatedChanged: true });
+  });
+
+  it("goes back to the generated draft", async () => {
+    await processEmail(deps, "gen-003");
+    saveReply(db, { emailId: "gen-003", extractionId: extractionOf("gen-003"), text: "Mine" });
+    saveReply(db, { emailId: "gen-003", extractionId: extractionOf("gen-003"), text: null });
+    expect(loadRecord(db, "gen-003").reply).toMatchObject({ edited: false, text: expect.stringContaining("Hello") });
+  });
+
+  it("refuses an empty reply, a stale page and an email never extracted", async () => {
+    expect(saveReply(db, { emailId: "gen-001", extractionId: 1, text: "x" })).toMatchObject({ ok: false });
+    await processEmail(deps, "gen-003");
+    const seen = extractionOf("gen-003");
+    expect(saveReply(db, { emailId: "gen-003", extractionId: seen, text: "   " })).toMatchObject({ ok: false });
+    await processEmail(deps, "gen-003");
+    expect(saveReply(db, { emailId: "gen-003", extractionId: seen, text: "late" })).toMatchObject({ ok: false });
+  });
+
+  it("starts a new extraction from the generated draft: edits stay with the previous one", async () => {
+    await processEmail(deps, "gen-003");
+    saveReply(db, { emailId: "gen-003", extractionId: extractionOf("gen-003"), text: "Mine" });
+    await processEmail(deps, "gen-003");
+    expect(loadRecord(db, "gen-003").reply).toMatchObject({ edited: false });
   });
 });

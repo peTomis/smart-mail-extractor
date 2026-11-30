@@ -72,10 +72,13 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
   was, and **Restore the model's value** undoes earlier edits. A change is saved next to the model's answer, never over it, goes through
   the same checks as a model value, and the status updates at once, in the inbox
   too. Edited fields carry an **Edited** badge and show the model's original value.
-- **Draft reply**: under the summary, a suggested reply built from the record. It
-  states only values that passed the checks, asks for the required data that is
-  missing and asks to confirm values that are invalid or in unresolved conflict; it
-  updates when a field is edited. The operator can edit the text and copy it;
+- **Draft reply**: under the summary, a reply generated from the record. It states
+  only values that passed the checks, asks for the required data that is missing
+  and asks to confirm values that are invalid or in unresolved conflict; it follows
+  the corrections. Like a field, it can be **edited**: the operator's version is
+  saved (with an **Edited** badge), never overwritten, and can be put back to the
+  generated draft. If a later correction changes the generated draft, the operator's
+  text stays and a notice offers the new version. Copy puts it on the clipboard;
   nothing is sent. Emails that need no reply (`no_action`) get none.
 - **Extract again** creates a new extraction (in LLM mode, a paid API call); edits
   stay with the previous one.
@@ -592,13 +595,14 @@ SQL lives only in repositories. Tests sit next to the code they test
 
 ### Data model
 
-Three tables, and **nothing is ever overwritten**:
+Four tables, and **nothing is ever overwritten**:
 
 | Table | Content | Written |
 |---|---|---|
 | `emails` | the source email, as received | once, never modified |
 | `extractions` | one row per extraction: provider, model, request fingerprint, the model's raw answer, the parsed output (or the error that prevented it), the validation result and the record status | a new row every time an email is (re)extracted |
 | `corrections` | operator changes, one field (or the intent) per row, with an optional note; `kind` is `set` (a new value) or `revert` (back to the model's value) | a new row for every change, undo included |
+| `reply_edits` | the operator's version of the draft reply, with the generated draft it was based on; a row without text means "back to the generated draft" | a new row every time the reply is saved |
 
 The **record** the operator works on is not a table: it is computed
 (`modules/record/record.ts`) as the latest extraction with the corrections applied
@@ -609,11 +613,17 @@ errors in production. A corrected value goes through the same format checks as a
 model value; only the source-quote warnings are skipped, since an operator value has
 no quote by design.
 
+**Reply edits are kept like corrections.** The operator's reply is stored next to
+the generated draft it started from. Comparing that draft with the current one
+tells whether a later correction changed it, so the operator can be told instead
+of having their text replaced; and comparing generated and sent text shows which
+templates operators rewrite most.
+
 **Corrections belong to the extraction they were made on.** Re-extracting an email
 (e.g. after a prompt change) creates a new extraction that starts without
 corrections: an operator's fix answered the previous model output, and carrying it
-over could silently hide what the new one says. The earlier extraction and its
-corrections stay in the database.
+over could silently hide what the new one says. The same holds for reply edits. The
+earlier extraction, its corrections and its reply edits stay in the database.
 
 **The pipeline** (`workflows/process-email.ts`) reads the email, runs ingestion,
 extraction and validation, and saves the result as a new extraction; a failed
