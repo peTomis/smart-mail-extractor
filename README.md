@@ -90,6 +90,17 @@ In code, the two modes are two implementations of the same `LlmProvider` interfa
 extraction module only sees the interface and does not know which one is in use;
 any other LLM call (e.g. a generated draft reply) gets Replay mode for free.
 
+**When the model fails.** An extraction never throws for an unusable answer.
+API errors, missing recordings, refusals, answers cut off by the token limit,
+invalid JSON and answers that do not match the schema are all stored as an
+extraction with an error message and a `failed` record, so the operator sees them
+instead of the email silently disappearing. The raw answer is always kept.
+
+**Refusals.** Calls use the API's server-side fallback (`fallbacks: "default"`): if
+the model declines a request, the API retries it on a fallback model within the
+same call. The model that actually answered is stored with the extraction. A refusal
+that survives the fallback becomes a `failed` record.
+
 This design is inspired by the **Record & Replay** pattern used to test code that
 depends on external services (e.g. VCR, Polly.js): real responses are recorded once,
 keyed by the request that produced them, then replayed deterministically.
@@ -217,15 +228,25 @@ the same email). Intents come from a closed list; the model never invents one.
 | `subscription_change` | wants to change plan, billing frequency, seats or trial period |
 | `cancellation` | wants to cancel the subscription, or to revoke a scheduled cancellation |
 | `account_access` | cannot log in: password, two-factor authentication, ownership of the account |
-| `account_update` | wants stored data changed: company details, billing email, payment method, communication preferences |
-| `technical_issue` | reports that something does not work as expected (bug, error, outage) |
-| `how_to_question` | asks how the product or service works, or how to configure it |
-| `feature_request` | asks for a capability the product does not have |
+| `account_update` | wants stored data changed: company details, billing email, payment method, bank account, VAT number, communication preferences |
+| `technical_issue` | reports unexpected behaviour or a malfunction (bug, error, outage) |
+| `how_to_question` | asks how to perform an action, use a feature or configure the product |
+| `feature_request` | explicitly suggests, requests or expresses a need for new functionality |
 | `sales_inquiry` | is a prospect: pricing before buying, quotes, demos, tenders |
 | `legal_compliance` | raises a legal or compliance matter: data protection rights (GDPR), compliance documents (DPA, vendor or insurance questionnaires), intellectual property, terms of service |
 | `security_report` | reports unauthorized access, exposed data or a suspected fraudulent invoice |
 | `no_action` | sends a message that needs no handling: bounces, auto-replies, spam, unsolicited offers, plain feedback |
 | `other` | sends a genuine message outside all the above (partnerships, job applications, research requests) |
+
+Choosing the primary intent:
+
+- **The primary intent is the request whose resolution is the sender's main
+  objective.** If several independent requests are equally important, it is the
+  first explicit request in the latest message. The primary intent is never
+  repeated among the secondary ones (validation warns if it is).
+- **Only active requests count.** Background information, and requests that are
+  negated, withdrawn ("I no longer want a refund"), hypothetical or already
+  resolved, are not intents.
 
 Rules for borderline cases:
 
@@ -233,8 +254,10 @@ Rules for borderline cases:
   is never filed as a technical issue.
 - **`refund_request` only when money back is explicitly requested**; any other
   question about charges is `billing_issue`.
-- **`technical_issue` vs `how_to_question`:** "it does not work as it should" vs
-  "how do I…". **`feature_request`** when the answer would be "it is not possible".
+- **`technical_issue` / `how_to_question` / `feature_request` are told apart by
+  what the sender writes**, not by what Tallyo can do: unexpected behaviour,
+  "how do I…", or an explicit request for new functionality. The model does not
+  know Tallyo's features and must not guess them.
 - **`sales_inquiry` is for prospects.** Existing customers asking about plans are
   `subscription_change` (if they want a change) or `how_to_question`.
 - **`account_update` changes stored data**; changes to what the customer pays for
@@ -263,15 +286,18 @@ reason, and is never estimated.
 | Part | Content |
 |---|---|
 | `value` | the normalised value, or `null` |
-| `source_quote` | the verbatim excerpt of the email the value comes from |
+| `source_quote` | an exact, contiguous excerpt of the email that supports the value; it may show the value as originally written ("yesterday", "1.234,50 €") |
 | `missing_reason` | why the value is `null` (e.g. "not mentioned") |
-| `alternatives` | other, conflicting values for the same field found in the email, each with its quote |
+| `alternatives` | other, conflicting values for the same field and role found in the email, each with its quote |
 
 The quote lets validation check every value against the email text and lets the
 operator see where it came from. `alternatives` lets the model report a
 contradiction (e.g. "24/02" and "26/02" for the same charge) instead of silently
-picking one; the field's status (e.g. contradictory) is then computed by code, not
-by the model.
+picking one. When the sender corrects themselves, the current value goes in `value`
+and the others in `alternatives`; when no value is clearly current ("either 12 or 13
+November"), `value` stays `null` and all candidates go in `alternatives`. Values with
+different roles (current plan, requested plan) are separate fields, never
+alternatives. The field's status is then computed by code, not by the model.
 
 **The model's output schema checks shape, not content.** Values with a format
 (account IDs, IBANs, dates, plans) are plain strings in the schema sent to the API
@@ -324,8 +350,8 @@ Field formats and checks:
 | Field | Format | Deterministic check |
 |---|---|---|
 | `invoice_number` | `INV-YYYY-NNNN` | format |
-| `amount`, `refund_amount` | `{ value, currency }` | value > 0; currency must be EUR — other currencies are flagged, never converted |
-| `charge_date`, `effective_date`, `occurred_at` | date | valid date; relative dates ("yesterday") are resolved by code from `received_at`, not by the model |
+| `amount`, `refund_amount` | `{ amount, currency }` | amount > 0; currency is the ISO code of the currency written in the email, `null` if none is written (never assumed); anything but EUR is flagged, never converted |
+| `charge_date`, `effective_date`, `occurred_at` | date | valid date; relative dates ("yesterday") are resolved by code from `received_at`, not by the model. A day and month without a year take the year of the sending date; dates that cannot be resolved to one day ("last month", "the 15th") stay `null` |
 | `current_plan`, `requested_plan`, `plan_of_interest` | `Starter` \| `Pro` \| `Business` | closed list |
 | `billing_frequency` | `monthly` \| `yearly` | closed list |
 | `seats`, `team_size` | integer | > 0 |

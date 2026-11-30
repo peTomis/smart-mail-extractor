@@ -38,6 +38,26 @@ export const INTENTS = [
 export const IntentSchema = z.enum(INTENTS);
 export type Intent = z.infer<typeof IntentSchema>;
 
+/** When to use each intent. Same wording as the README ("Intents"); used in the prompt. */
+export const INTENT_DEFINITIONS: Record<Intent, string> = {
+  billing_issue: "questions or disputes a charge, invoice, payment, VAT or credit note",
+  refund_request: "explicitly asks for money back",
+  subscription_change: "wants to change plan, billing frequency, seats or trial period",
+  cancellation: "wants to cancel the subscription, or to revoke a scheduled cancellation",
+  account_access: "cannot log in: password, two-factor authentication, ownership of the account",
+  account_update:
+    "wants stored data changed: company details, billing email, payment method, bank account, VAT number, communication preferences",
+  technical_issue: "reports unexpected behaviour or a malfunction (bug, error, outage)",
+  how_to_question: "asks how to perform an action, use a feature or configure the product",
+  feature_request: "explicitly suggests, requests or expresses a need for new functionality",
+  sales_inquiry: "is a prospect: pricing before buying, quotes, demos, tenders",
+  legal_compliance:
+    "raises a legal or compliance matter: data protection rights (GDPR), compliance documents (DPA, vendor or insurance questionnaires), intellectual property, terms of service",
+  security_report: "reports unauthorized access, exposed data or a suspected fraudulent invoice",
+  no_action: "sends a message that needs no handling: bounces, auto-replies, spam, unsolicited offers, plain feedback",
+  other: "sends a genuine message outside all the above (partnerships, job applications, research requests)",
+};
+
 export const PLANS = ["Starter", "Pro", "Business"] as const;
 export const BILLING_FREQUENCIES = ["monthly", "yearly"] as const;
 export const UPDATE_TYPES = [
@@ -64,14 +84,18 @@ function field<T extends z.ZodType>(value: T, description: string) {
       source_quote: z
         .string()
         .nullable()
-        .describe("Verbatim excerpt of the email containing the value, copied exactly. Null when value is null."),
+        .describe(
+          "Exact, contiguous excerpt of the email that supports the value, copied character for character. It may show the value as originally written (e.g. 'yesterday', '1.234,50 €'). Null when value is null and there are no alternatives.",
+        ),
       missing_reason: z
         .string()
         .nullable()
-        .describe("When value is null: why (e.g. 'not mentioned'). Never estimate a missing value."),
+        .describe("When value is null: why (e.g. 'not mentioned', 'ambiguous', 'conflicting values'). Never estimate a missing value."),
       alternatives: z
         .array(z.object({ value, source_quote: z.string() }))
-        .describe("Other, conflicting values for the same field found in the email (e.g. two different dates). Empty if none."),
+        .describe(
+          "Other, conflicting values for the same field and the same role found in the email (e.g. two different dates for the same charge). Empty if none.",
+        ),
     })
     .describe(description);
 }
@@ -80,7 +104,10 @@ const text = z.string();
 const date = z.string().describe("ISO date YYYY-MM-DD.");
 const amount = z.object({
   amount: z.number().describe("Numeric amount, e.g. 1234.5 for '1.234,50 €'."),
-  currency: z.string().describe("ISO currency code as written in the email, e.g. EUR, GBP, USD."),
+  currency: z
+    .string()
+    .nullable()
+    .describe("ISO 4217 code of the currency written in the email (€ or euro → EUR, £ → GBP, $ → USD). Null if no currency is written."),
 });
 const count = z.number().describe("A whole number.");
 
