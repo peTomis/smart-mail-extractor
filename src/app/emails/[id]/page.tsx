@@ -61,12 +61,9 @@ async function EmailDetail({
           />
         }
         left={
-          <div className="space-y-6">
+          <div className="space-y-4">
             <ExtractionOverview emailId={id} record={record} correctAction={correctAction} />
-            <section className="space-y-3">
-              <h2 className="text-xs font-medium tracking-wide text-fg-subtle uppercase">Draft reply</h2>
-              <DraftReplyCard draft={draft} />
-            </section>
+            <DraftReplyCard draft={draft} />
             <EmailViewer latestMessage={latestMessage} quotedHistory={quotedHistory} />
           </div>
         }

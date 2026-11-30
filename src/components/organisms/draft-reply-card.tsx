@@ -13,7 +13,8 @@ export function DraftReplyCard({ draft }: { draft: DraftReply }) {
   const [copied, setCopied] = useState(false);
   if (draft.kind === "none") {
     return (
-      <section className="rounded-md border border-line bg-surface p-3">
+      <section className="rounded-lg border border-line bg-surface p-4">
+        <h2 className="mb-1 text-sm font-semibold text-fg">Draft reply</h2>
         <p className="text-sm text-fg-muted">{draft.reason}</p>
       </section>
     );
@@ -26,26 +27,28 @@ export function DraftReplyCard({ draft }: { draft: DraftReply }) {
   };
 
   return (
-    <section className="space-y-2 rounded-md border border-line bg-surface p-3">
-      <form onSubmit={(e) => e.preventDefault()} className="space-y-2">
+    <section className="rounded-lg border border-line bg-surface">
+      <form onSubmit={(e) => e.preventDefault()}>
+        <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+          <h2 className="text-sm font-semibold text-fg">Draft reply</h2>
+          <Button
+            type="button"
+            variant="primary"
+            className="px-2.5 py-1 text-xs"
+            onClick={(e) => copy((e.currentTarget.form?.elements.namedItem("reply") as HTMLTextAreaElement).value)}
+          >
+            {copied ? "Copied ✓" : "Copy"}
+          </Button>
+        </div>
         <textarea
           key={draft.text}
           name="reply"
           defaultValue={draft.text}
           rows={Math.min(16, draft.text.split("\n").length + 1)}
           aria-label="Draft reply"
-          className="w-full rounded-md border border-line-strong bg-surface p-2 font-mono text-sm text-fg focus:border-fg-subtle focus:outline-none"
+          className="block w-full resize-y border-0 bg-surface px-4 py-3 text-sm leading-relaxed text-fg focus:outline-none"
         />
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-xs text-fg-subtle">Built from the checked values only. Review it before sending.</p>
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={(e) => copy((e.currentTarget.form?.elements.namedItem("reply") as HTMLTextAreaElement).value)}
-          >
-            {copied ? "Copied" : "Copy"}
-          </Button>
-        </div>
+        <p className="border-t border-line px-4 py-2 text-xs text-fg-subtle">Built from the checked values only. Edit it as needed; nothing is sent from here.</p>
       </form>
     </section>
   );

@@ -25,21 +25,18 @@ export function EmailHeader({
       </Link>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{email.subject}</h1>
-          <p className="text-sm text-fg-muted">
-            <span className="font-medium text-fg">{email.from_name}</span> &lt;{email.from_email}&gt;
-          </p>
-          <p className="flex flex-wrap items-center gap-2 text-xs text-fg-subtle">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl font-semibold tracking-tight text-fg">{email.subject}</h1>
             <RecordStatusBadge status={status} />
+          </div>
+          <p className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
+            <span className="font-medium text-fg">{email.from_name}</span>
+            <span>&lt;{email.from_email}&gt;</span>
+            <span className="text-fg-subtle">·</span>
             <span>{formatSentAt(email.sent_at)}</span>
-            <span>·</span>
-            <span>{email.id}</span>
-            {email.format === "html" && (
-              <>
-                <span>·</span>
-                <span>converted from HTML</span>
-              </>
-            )}
+            <span className="text-fg-subtle">·</span>
+            <span className="text-fg-subtle">{email.id}</span>
+            {email.format === "html" && <span className="text-fg-subtle">· converted from HTML</span>}
           </p>
         </div>
         {actions && <div className="shrink-0">{actions}</div>}

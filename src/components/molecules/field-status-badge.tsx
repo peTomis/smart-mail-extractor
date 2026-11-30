@@ -16,10 +16,27 @@ export function EditedBadge() {
   );
 }
 
-export function FieldStatusBadge({ status, edited }: { status: FieldStatus; edited: boolean }) {
+export function FieldStatusBadge({
+  status,
+  edited,
+  required = false,
+  hideValid = false,
+}: {
+  status: FieldStatus;
+  edited: boolean;
+  /** Required for the request and not usable yet. */
+  required?: boolean;
+  /** Valid values are the norm: the list can leave their badge out. */
+  hideValid?: boolean;
+}) {
   return (
     <span className="flex gap-1">
-      <Badge tone={STATUS[status].tone}>{STATUS[status].label}</Badge>
+      {required && (
+        <Badge tone="red" title="Required for this request: the reply asks the customer for it">
+          Required
+        </Badge>
+      )}
+      {!(hideValid && status === "valid") && !(required && status === "missing") && <Badge tone={STATUS[status].tone}>{STATUS[status].label}</Badge>}
       {edited && <EditedBadge />}
     </span>
   );

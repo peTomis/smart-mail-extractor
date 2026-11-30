@@ -5,7 +5,7 @@ import { SourceQuote } from "@/components/molecules/source-quote";
 import { FIELD_DESCRIPTIONS, FIELD_KINDS, type FieldName } from "@/modules/extraction/extraction.schema";
 import type { FieldResult } from "@/modules/validation/validate-extraction";
 import { FieldCorrectionForm, type CorrectionAction } from "./correction-form";
-import { EditableCard } from "./editable-card";
+import { EditableRow } from "./editable-card";
 
 /** One extracted field as the record shows it, in the shape shared by every field. */
 export type FieldView = {
@@ -15,16 +15,21 @@ export type FieldView = {
   alternatives: { value: unknown; source_quote: string }[];
 };
 
+/** "charge_date" → "Charge date". */
+export const fieldLabel = (name: FieldName) => name.charAt(0).toUpperCase() + name.slice(1).replace(/_/g, " ");
+
 /**
- * Everything about one field: value, evidence and checks; "Edit" switches the card
- * to a form. An edited field shows the model's original value next to the new one.
+ * One field as a row: label, then the value with its evidence and checks, then its
+ * status and Edit. A valid value needs no badge; an edited one shows the model's
+ * original value.
  */
-export function FieldCard({
+export function FieldRow({
   name,
   field,
   modelValue,
   result,
   edited,
+  required,
   emailId,
   extractionId,
   action,
@@ -35,22 +40,26 @@ export function FieldCard({
   modelValue: unknown;
   result: FieldResult;
   edited: boolean;
+  /** Required for this request and not usable yet. */
+  required: boolean;
   emailId: string;
   extractionId: number;
   action: CorrectionAction;
 }) {
-  const header = (
-    <>
-      <h3 className="text-sm font-medium text-fg">{name.replace(/_/g, " ")}</h3>
-      <p className="text-xs text-fg-subtle">{FIELD_DESCRIPTIONS[name]}</p>
-    </>
+  const label = (
+    <span className="text-sm text-fg-muted" title={FIELD_DESCRIPTIONS[name]}>
+      {fieldLabel(name)}
+    </span>
   );
 
   const view = (
-    <div className="space-y-2">
+    <div className="space-y-1.5">
       <p className="text-sm">
-        <FieldValue value={field.value} />
-        {field.value === null && field.missingReason && <span className="ml-2 text-fg-subtle">({field.missingReason})</span>}
+        {field.value === null ? (
+          <span className="text-fg-subtle">{field.missingReason ?? "Not found"}</span>
+        ) : (
+          <FieldValue value={field.value} />
+        )}
       </p>
       {edited && <p className="text-xs text-fg-subtle">Model&apos;s value: {formatValue(modelValue)}</p>}
       {field.sourceQuotes.map((q, i) => (
@@ -58,10 +67,10 @@ export function FieldCard({
       ))}
       {field.alternatives.length > 0 && (
         <div className="space-y-1 text-sm">
-          <p className="text-fg-muted">{field.value === null ? "Conflicting values in the email:" : "Also in the email:"}</p>
+          <p className="text-xs text-fg-muted">{field.value === null ? "Conflicting values in the email:" : "Also in the email:"}</p>
           {field.alternatives.map((a, i) => (
-            <div key={i} className="pl-2">
-              <span className="font-medium">{formatValue(a.value)}</span>
+            <div key={i} className="space-y-0.5 pl-2">
+              <span className="font-medium text-fg">{formatValue(a.value)}</span>
               <SourceQuote text={a.source_quote} />
             </div>
           ))}
@@ -82,5 +91,17 @@ export function FieldCard({
     />
   );
 
-  return <EditableCard header={header} badges={<FieldStatusBadge status={result.status} edited={edited} />} view={view} editor={editor} />;
+  const showStatus = result.status !== "valid" || result.issues.length > 0;
+  return (
+    <EditableRow
+      label={label}
+      aside={
+        (showStatus || edited || required) && (
+          <FieldStatusBadge status={result.status} edited={edited} required={required} hideValid={!showStatus} />
+        )
+      }
+      view={view}
+      editor={editor}
+    />
+  );
 }

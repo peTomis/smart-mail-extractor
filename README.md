@@ -59,12 +59,15 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
 - **Email** (`/emails/<id>`): the subject as title, with sender, date, record
   status, any problem found in the email itself (e.g. an invalid sender address)
   and, top right, **Extract** / **Extract again**. Below, two columns that scroll
-  independently, so the message stays in view while checking the fields: on the
-  left the intent with its rationale, the summary with any missing required data,
-  and the message (latest message, quoted history folded); on the right every field
-  with its value, source quote, conflicting values, missing reason and checks.
+  independently, so the message stays in view while checking the fields. On the
+  left: missing required data (if any), an overview card with the intent, its
+  rationale and the summary, the draft reply, and the message (quoted history
+  folded). On the right, "Extracted data": one row per field with its value, source
+  quote, conflicting values and checks, grouped into **Needs attention** (invalid,
+  in conflict, with a warning, or required and missing), **Found** and, folded,
+  **Not in the email**.
 - **Editing**: each field and the intent have an **Edit** button that switches the
-  card to a form. The operator can type a value, pick one of the conflicting values
+  row to a form. The operator can type a value, pick one of the conflicting values
   found in the email, or mark the value as not in the email; Cancel leaves it as it
   was, and **Restore the model's value** undoes earlier edits. A change is saved next to the model's answer, never over it, goes through
   the same checks as a model value, and the status updates at once, in the inbox
