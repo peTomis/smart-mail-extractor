@@ -36,10 +36,11 @@ const extraction = (out: ExtractionOutput | null): StoredExtraction => ({
 });
 
 let nextId = 1;
-const correction = (target: Correction["target"], value: unknown): Correction => ({
+const correction = (target: Correction["target"], value: unknown, kind: Correction["kind"] = "set"): Correction => ({
   id: nextId++,
   extractionId: 1,
   createdAt: "2026-11-30T00:00:00Z",
+  kind,
   target,
   value,
   note: null,
@@ -72,6 +73,36 @@ describe("applyCorrections", () => {
   it("records a value removed by the operator as missing, with a reason", () => {
     const { output: out } = applyCorrections(output(), [correction("invoice_number", null)]);
     expect(out.fields.invoice_number).toMatchObject({ value: null, missing_reason: "removed by the operator" });
+  });
+});
+
+describe("applyCorrections: revert", () => {
+  it("puts the model's value back and counts the field as the model's again", () => {
+    const { output: out, origins } = applyCorrections(output(), [
+      correction("iban", "DE89370400440532013000"),
+      correction("iban", null, "revert"),
+    ]);
+    expect(out.fields.iban).toEqual(output().fields.iban);
+    expect(origins.iban).toBeUndefined();
+  });
+
+  it("can be followed by a new change", () => {
+    const { output: out, origins } = applyCorrections(output(), [
+      correction("iban", "A"),
+      correction("iban", null, "revert"),
+      correction("iban", "B"),
+    ]);
+    expect(out.fields.iban.value).toBe("B");
+    expect(origins.iban).toBe("operator");
+  });
+
+  it("reverts intents too", () => {
+    const { output: out, origins } = applyCorrections(output(), [
+      correction("intent.primary", "billing_issue"),
+      correction("intent.primary", null, "revert"),
+    ]);
+    expect(out.intent.primary).toBe("refund_request");
+    expect(origins["intent.primary"]).toBeUndefined();
   });
 });
 

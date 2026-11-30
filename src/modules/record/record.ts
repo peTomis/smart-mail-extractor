@@ -42,10 +42,14 @@ export const CORRECTION_TARGETS = [
 ] as const;
 export type CorrectionTarget = (typeof CORRECTION_TARGETS)[number];
 
+/** "set" replaces the model's value; "revert" goes back to it, undoing earlier changes. */
+export type CorrectionKind = "set" | "revert";
+
 export type Correction = {
   id: number;
   extractionId: number;
   createdAt: string;
+  kind: CorrectionKind;
   target: CorrectionTarget;
   /** The operator's value; null means "this value is not in the email". */
   value: unknown;
@@ -72,12 +76,22 @@ export function correctionValueSchema(target: CorrectionTarget): z.ZodType {
   return ExtractionOutputSchema.shape.fields.shape[target].shape.value;
 }
 
-/** Applies corrections in order: for each target, the latest correction wins. */
+/**
+ * Applies corrections in order: for each target, the latest correction wins. A
+ * revert puts the model's value back, so the target counts as the model's again.
+ */
 export function applyCorrections(output: ExtractionOutput, corrections: readonly Correction[]) {
   const result: ExtractionOutput = structuredClone(output);
   const origins: Partial<Record<CorrectionTarget, Origin>> = {};
 
   for (const c of corrections) {
+    if (c.kind === "revert") {
+      delete origins[c.target];
+      if (c.target === "intent.primary") result.intent.primary = output.intent.primary;
+      else if (c.target === "intent.secondary") result.intent.secondary = [...output.intent.secondary];
+      else (result.fields[c.target] as unknown) = structuredClone(output.fields[c.target]);
+      continue;
+    }
     origins[c.target] = "operator";
     if (c.target === "intent.primary") result.intent.primary = c.value as ExtractionOutput["intent"]["primary"];
     else if (c.target === "intent.secondary") result.intent.secondary = c.value as ExtractionOutput["intent"]["secondary"];

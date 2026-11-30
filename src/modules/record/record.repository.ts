@@ -5,6 +5,7 @@ import {
   CORRECTION_TARGETS,
   correctionValueSchema,
   type Correction,
+  type CorrectionKind,
   type CorrectionTarget,
   type RecordStatus,
   type StoredExtraction,
@@ -93,27 +94,40 @@ export function latestStatuses(db: Db): Map<string, RecordStatus> {
   return new Map(rows.map((r) => [r.email_id, r.record_status]));
 }
 
-/** Stores an operator correction. Corrections are never updated or deleted. */
+/**
+ * Stores an operator correction. Corrections are never updated or deleted: undoing
+ * one is a new "revert" correction, which carries no value.
+ */
 export function addCorrection(
   db: Db,
-  c: { extractionId: number; target: CorrectionTarget; value: unknown; note?: string | null },
+  c: { extractionId: number; target: CorrectionTarget; value: unknown; note?: string | null; kind?: CorrectionKind },
 ): number {
   if (!CORRECTION_TARGETS.includes(c.target)) throw new Error(`Unknown correction target "${c.target}".`);
-  const value = correctionValueSchema(c.target).parse(c.value);
+  const kind = c.kind ?? "set";
+  const value = kind === "revert" ? null : correctionValueSchema(c.target).parse(c.value);
   const result = db
-    .prepare("INSERT INTO corrections (extraction_id, target, value_json, note) VALUES (?, ?, ?, ?)")
-    .run(c.extractionId, c.target, JSON.stringify(value), c.note ?? null);
+    .prepare("INSERT INTO corrections (extraction_id, kind, target, value_json, note) VALUES (?, ?, ?, ?, ?)")
+    .run(c.extractionId, kind, c.target, JSON.stringify(value), c.note ?? null);
   return Number(result.lastInsertRowid);
 }
 
 export function listCorrections(db: Db, extractionId: number): Correction[] {
   const rows = db
     .prepare("SELECT * FROM corrections WHERE extraction_id = ? ORDER BY id")
-    .all(extractionId) as { id: number; extraction_id: number; created_at: string; target: CorrectionTarget; value_json: string; note: string | null }[];
+    .all(extractionId) as {
+    id: number;
+    extraction_id: number;
+    created_at: string;
+    kind: CorrectionKind;
+    target: CorrectionTarget;
+    value_json: string;
+    note: string | null;
+  }[];
   return rows.map((r) => ({
     id: r.id,
     extractionId: r.extraction_id,
     createdAt: r.created_at,
+    kind: r.kind,
     target: r.target,
     value: JSON.parse(r.value_json),
     note: r.note,

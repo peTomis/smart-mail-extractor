@@ -51,4 +51,10 @@ export const MIGRATIONS: readonly string[] = [
   );
   CREATE INDEX corrections_by_extraction ON corrections(extraction_id, id);
   `,
+
+  /* 2 */ `
+  -- 'set': the operator's value replaces the model's. 'revert': the operator undoes
+  -- earlier changes to the target and goes back to the model's value (value_json is null).
+  ALTER TABLE corrections ADD COLUMN kind TEXT NOT NULL DEFAULT 'set' CHECK (kind IN ('set', 'revert'));
+  `,
 ];

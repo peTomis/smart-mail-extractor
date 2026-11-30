@@ -60,6 +60,16 @@ describe("record repository", () => {
     ]);
   });
 
+  it("stores a revert as a new correction with no value, keeping the history", () => {
+    const extractionId = saveExtraction(db, failed("gen-001"));
+    addCorrection(db, { extractionId, target: "iban", value: "DE89370400440532013000" });
+    addCorrection(db, { extractionId, target: "iban", value: "ignored", kind: "revert" });
+    expect(listCorrections(db, extractionId).map((c) => [c.kind, c.target, c.value])).toEqual([
+      ["set", "iban", "DE89370400440532013000"],
+      ["revert", "iban", null],
+    ]);
+  });
+
   it("rejects a correction with the wrong shape or an unknown target", () => {
     const extractionId = saveExtraction(db, failed("gen-001"));
     expect(() => addCorrection(db, { extractionId, target: "seats", value: "twelve" })).toThrow();

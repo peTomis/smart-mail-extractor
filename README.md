@@ -561,7 +561,7 @@ Three tables, and **nothing is ever overwritten**:
 |---|---|---|
 | `emails` | the source email, as received | once, never modified |
 | `extractions` | one row per extraction: provider, model, request fingerprint, the model's raw answer, the parsed output (or the error that prevented it), the validation result and the record status | a new row every time an email is (re)extracted |
-| `corrections` | operator changes, one field (or the intent) per row, with an optional note | a new row for every change |
+| `corrections` | operator changes, one field (or the intent) per row, with an optional note; `kind` is `set` (a new value) or `revert` (back to the model's value) | a new row for every change, undo included |
 
 The **record** the operator works on is not a table: it is computed
 (`modules/record/record.ts`) as the latest extraction with the corrections applied
