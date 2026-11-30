@@ -154,6 +154,11 @@ describe("reported in review: invented values behind genuine or empty quotes (ge
     expect(replyText(r)).not.toContain("Mario Bianchi");
   });
 
+  it("a count the quote does not contain", async () => {
+    const r = await run("gen-205", respond(answer("subscription_change", [gen205.account, entry("seats", "15", "Customer account: ACC-58307")])));
+    expect(codes(r, "seats")).toEqual(["value_not_in_quote"]);
+  });
+
   it("an amount read from the digits of an identifier: never stated in the reply", async () => {
     const r = await run("gen-205", respond(gen205Answer({ amount: entry("refund_amount", "2026", "Invoice: INV-2026-0941", { currency: "EUR" }) })));
     expect(codes(r, "refund_amount")).toEqual(["amount_not_in_quote"]);

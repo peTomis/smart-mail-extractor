@@ -11,6 +11,7 @@ const sourceText = [
   "I believe the payment was made on either 12 November or 13 November.",
   "We were charged 49 last week.",
   "Laura",
+  "We would like annual billing for fifteen seats, and a team of 1.200 people.",
   "> one successful payment on 24/02/2026",
 ].join("\n");
 const ctx = { sentAt: "2026-03-14T09:12:00+01:00", sourceText, senderName: "Laura Benvenuti" };
@@ -279,8 +280,23 @@ describe("copied values must appear in their own quote", () => {
     expect(codes(described, "new_value")).toEqual([]);
   });
 
-  it("does not apply to interpreted values (billing frequency)", () => {
-    const result = validateExtraction(output("subscription_change", { ...account, billing_frequency: present("yearly", "Account ACC-73018.") }), ctx);
-    expect(result.fields.billing_frequency.issues).toEqual([]);
+  it("accepts an interpreted billing frequency only when its quote says so", () => {
+    const quote = "We would like annual billing for fifteen seats, and a team of 1.200 people.";
+    const supported = validateExtraction(output("subscription_change", { ...account, billing_frequency: present("yearly", quote) }), ctx);
+    expect(supported.fields.billing_frequency.issues).toEqual([]);
+    const unsupported = validateExtraction(output("subscription_change", { ...account, billing_frequency: present("monthly", quote) }), ctx);
+    expect(codes(unsupported, "billing_frequency")).toEqual(["value_not_in_quote"]);
+  });
+
+  it("accepts a count written in digits or in words, and rejects one that is not in the quote", () => {
+    const quote = "We would like annual billing for fifteen seats, and a team of 1.200 people.";
+    const result = validateExtraction(
+      output("subscription_change", { ...account, seats: present(15, quote), team_size: present(1200, quote) }),
+      ctx,
+    );
+    expect(result.fields.seats.issues).toEqual([]);
+    expect(result.fields.team_size.issues).toEqual([]);
+    const invented = validateExtraction(output("subscription_change", { ...account, seats: present(16, quote) }), ctx);
+    expect(codes(invented, "seats")).toEqual(["value_not_in_quote"]);
   });
 });

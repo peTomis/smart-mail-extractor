@@ -10,7 +10,7 @@ import {
   validatePlan,
   validateUpdateType,
 } from "./formats";
-import { valueInQuoteIssues, quoteIssues } from "./grounding";
+import { countInQuoteIssues, frequencyInQuoteIssues, quoteIssues, valueInQuoteIssues } from "./grounding";
 import { validateIban } from "./iban";
 import { error, hasErrors, warning, type Issue } from "./issues";
 import { requirementsFor, type Requirement } from "./required-fields";
@@ -86,10 +86,10 @@ function checkValue(name: SingleField, fields: Fields, ctx: ValidationContext): 
     case "plan_of_interest":
       return [...validatePlan(value as string), ...valueInQuoteIssues(value as string, quote)];
     case "billing_frequency":
-      return validateBillingFrequency(value as string);
+      return [...validateBillingFrequency(value as string), ...frequencyInQuoteIssues(value as string, quote)];
     case "seats":
     case "team_size":
-      return validateCount(value as number);
+      return [...validateCount(value as number), ...countInQuoteIssues(value as number, quote)];
     case "update_type":
       return validateUpdateType(value as string);
     case "new_value": {

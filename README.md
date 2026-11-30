@@ -88,7 +88,7 @@ type its id in the inbox search box (e.g. `gen-005`).
 
 | # | Email | What to look at |
 |---|---|---|
-| 1 | Inbox | 300 emails: 231 `Checks passed`, 34 `Needs review`, 35 `Incomplete`. Tick the `Incomplete` status filter, then the `Needs review` one |
+| 1 | Inbox | 300 emails: 230 `Checks passed`, 35 `Needs review`, 35 `Incomplete`. Tick the `Incomplete` status filter, then the `Needs review` one |
 | 2 | gen-205 "Refund to replacement bank account" | `Checks passed`: every value has its quote from the email, the IBAN passes the checksum, the draft reply states only checked values |
 | 3 | gen-005 "STOP CHARGING ME" | `Incomplete`: the account ID is required for a cancellation and the email does not give one. It stays empty (not guessed), a red alert says so, and the draft reply asks the customer for it |
 | 4 | gen-038 "Re: Outstanding balance reminder" | Contradictory data in an HTML thread: two amounts (240.00 and 204.00 EUR) and two charge dates. Both fields are `contradictory`, with every candidate and its quote; the draft reply asks the customer which one is right |
@@ -482,8 +482,8 @@ quote, see [Validation results](#validation-results)):
 | `amount`, `refund_amount` | `{ amount, currency }` | amount > 0; currency is the ISO code of the currency written in the email, `null` if none is written (never assumed); anything but EUR is flagged, never converted |
 | `charge_date`, `effective_date`, `occurred_at` | date | valid date; relative dates ("yesterday") are resolved by code from `received_at`, not by the model. A day and month without a year take the year of the sending date; dates that cannot be resolved to one day ("last month", "the 15th") stay `null` |
 | `current_plan`, `requested_plan`, `plan_of_interest` | `Starter` \| `Pro` \| `Business` | closed list, in its quote |
-| `billing_frequency` | `monthly` \| `yearly` | closed list |
-| `seats`, `team_size` | integer | > 0 |
+| `billing_frequency` | `monthly` \| `yearly` | closed list, supported by a word in its quote |
+| `seats`, `team_size` | integer | > 0, written in its quote (digits or words) |
 | `iban` | IBAN | length for the country and mod-97 checksum, in its quote |
 | `vat_number` | EU VAT number | country prefix and number structure (format only, see Known limitations), in its quote |
 | `update_type` | `company_details` \| `billing_email` \| `payment_method` \| `bank_account` \| `vat_number` \| `user_email` \| `communication_preferences` \| `other` | closed list |
@@ -529,11 +529,14 @@ legitimately differ from the text:
 | Customer name | **Copied**, but it may also come from the sender's name in the headers: the model often completes a first name in the signature ("Rosa") with the full name of the sender. Both are in the email |
 | New value of an account update | **Copied** when it is an email address or company details; for a payment method or preferences it describes the change in the model's words, so it is not checked |
 | Dates and amounts | **Re-read** from the quote by code (below) |
-| Billing frequency, update type, seat and team counts | **Interpreted** ("annual" → yearly, "ten users" → 10): checked against the closed list or as a number only. The operator sees the quote |
+| Seat and team counts | **Written** in the quote, in digits or in words ("15 seats", "fifteen users") |
+| Billing frequency | **Interpreted** ("annual" → yearly), but the quote must contain a word that supports it (month, monthly / year, yearly, annual) |
+| Update type | **Interpreted**: a category, checked against the closed list only. The operator sees the quote |
 
-Measured on the 300 recorded answers, this policy gives no false alarm; applying
-the copy check to customer names without the sender's name flagged 57 correct
-names. A genuine quote does not prove the value is the right one, though (see
+Measured on the 300 recorded answers, this policy flags one correct value: a team
+size of 1 from "just me? No employees.", a sound inference that is not written
+down, which the operator confirms with one click. Applying the copy check to
+customer names without the sender's name would have flagged 57 correct names. A genuine quote does not prove the value is the right one, though (see
 Known limitations).
 
 Dates and amounts are not only checked for format: they are **read again from the
@@ -831,6 +834,7 @@ each one, from extraction to draft reply.
 | A date whose day and month could be swapped | warning; the reply asks which reading is right instead of stating it |
 | An amount or date that does not match its quote | `invalid` |
 | An amount taken from the digits of an identifier ("Invoice: INV-2026-0941" → 2026 EUR) | `invalid`; never stated in the reply |
+| A seat count the quote does not contain | `invalid` |
 | A value with an empty quote (an IBAN, an account ID) | `invalid`; an account ID without a quote does not satisfy the required field, and the reply asks for it |
 | An IBAN copied correctly but with a wrong checksum | `invalid`; the reply asks the customer to confirm it |
 | A made-up value for a required field | record `incomplete`; the reply asks for the value and does not mention the invented one |
@@ -931,11 +935,11 @@ sign of a problem.
   prompt asks for the values of the sender's own request; picking the wrong entity
   remains a comprehension error that only operator review can catch. In production
   it would surface as corrections on that field.
-- **Interpreted values are not checked against their quote.** Billing frequency,
-  update type, seat counts and a new value that describes a change (a payment
-  method, preferences) are the model's reading of the text, so the copy check does
-  not apply to them; they are checked against their closed list or as numbers, and
-  the operator sees the quote.
+- **Some interpreted values are not checked against their quote.** The update type
+  and a new value that describes a change (a payment method, preferences) are the
+  model's reading of the text: they are checked against their closed list only, and
+  the operator sees the quote. The other way round, a sound inference that is not
+  written down ("just me" → a team of 1) is flagged and needs a click.
 - **The fields of a second request can go unextracted.** If the model misses one
   of two requests in an email, that request's fields are simply empty (in the
   evaluation, a company-name change inside a billing complaint). Since missing
