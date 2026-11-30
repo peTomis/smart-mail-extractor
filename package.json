@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "data:fill-placeholders": "node src/scripts/fill-placeholders.mts",
-    "db:reset": "node src/scripts/db-reset.mts"
+    "db:reset": "node src/scripts/db-reset.mts",
+    "llm:record": "tsx src/scripts/llm-record.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -30,6 +31,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
@@ -39,6 +41,7 @@
   "allowScripts": {
     "better-sqlite3": false,
     "@parcel/watcher": false,
-    "fsevents": false
+    "fsevents": false,
+    "esbuild": false
   }
 }

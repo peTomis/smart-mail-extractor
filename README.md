@@ -39,8 +39,8 @@ cp .env.example .env.local   # then set ANTHROPIC_API_KEY in .env.local
 **Native module.** `better-sqlite3` ships prebuilt binaries for macOS, Linux and
 Windows, so nothing is compiled during install. Its `node-gyp` install script is
 explicitly denied in `package.json` (`allowScripts`), as are those of
-`@parcel/watcher` (Tailwind) and `fsevents` (Vitest watch mode on macOS), which are
-also prebuilt.
+`@parcel/watcher` (Tailwind), `fsevents` (Vitest watch mode on macOS) and `esbuild`
+(used by `tsx`), which are also prebuilt or installed as platform-specific packages.
 
 ## Run modes: LLM mode and Replay mode
 
@@ -116,6 +116,7 @@ keyed by the request that produced them, then replayed deterministically.
 | `npm run typecheck` | TypeScript type check |
 | `npm test` | Run the test suite |
 | `npm run test:watch` | Re-run tests on file changes |
+| `npm run llm:record` | Record the model's answers to the sample emails for Replay mode (needs `ANTHROPIC_API_KEY`; resumable; `-- --limit N`, `-- --only gen-001,gen-002`, `-- --force`) |
 | `npm run db:reset` | Delete the local database; it is recreated with the sample emails on the next start (stop the dev server first) |
 | `npm run data:fill-placeholders` | Fill the placeholders in the generated emails with fictional values (see [data/generated/README.md](data/generated/README.md)) |
 
@@ -130,6 +131,7 @@ Summary:
 | LLM | Claude Sonnet 5.5 (`claude-sonnet-5-5`) via the official SDK |
 | Schema validation | [`zod`](https://zod.dev) |
 | Tests | [Vitest](https://vitest.dev) |
+| Scripts | [tsx](https://tsx.is) |
 
 ### App framework: Next.js
 
@@ -173,6 +175,14 @@ Two consequences of using an LLM, regardless of the model:
 - **The output is not reproducible.** Sampling parameters such as `temperature`
   cannot be set on this model, so two runs on the same email may differ. This is why
   Replay mode replays saved responses instead of calling the model.
+
+### Scripts: tsx
+
+Scripts that reuse the app's modules (e.g. `llm:record`) are TypeScript files that
+import them through the `@/` alias. Node runs TypeScript natively but does not
+resolve `tsconfig` path aliases; `tsx` does, as a single development dependency.
+Simple scripts with no app imports (`db:reset`, `data:fill-placeholders`) run with
+plain `node`.
 
 ### Schema validation: zod
 
