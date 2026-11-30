@@ -11,10 +11,12 @@ import type { BuiltRecord } from "@/modules/record/record";
 /*
  * Draft reply, built from the record by fixed templates: no LLM.
  *
- * - It only states values that passed the checks (status "valid", which includes
- *   values set by the operator). A value that is invalid or in conflict is never
- *   written as fact: the reply asks the customer to confirm it, unless the customer
- *   already said which of two values is current.
+ * - It only states values that passed the checks with no warning (status "valid"
+ *   and no issue; this includes values set by the operator). A value that is
+ *   invalid, in conflict or uncertain is never written as fact: the reply asks the
+ *   customer to confirm it (invalid values, unresolved conflicts, dates whose day
+ *   and month could be swapped), or leaves it out for the operator to check (other
+ *   warnings, e.g. a date that could not be read back from its quote).
  * - It asks for exactly the required data that is missing.
  * - The same record always gives the same text: testable, and free in Replay mode.
  *
@@ -110,6 +112,12 @@ export function formatForReply(value: unknown): string {
   return String(value);
 }
 
+/** The other reading of an ambiguous date (2026-04-03 → 2026-03-04), or null if there is none. */
+function swapDayAndMonth(date: string): string | null {
+  const [y, m, d] = date.split("-");
+  return Number(d) <= 12 && d !== m ? `${y}-${d}-${m}` : null;
+}
+
 export function draftReply(record: BuiltRecord | null, email: Email): DraftReply {
   if (!record || record.output === null || record.validation === null) {
     return { kind: "none", reason: "There is no usable extraction yet: extract the email first." };
@@ -120,9 +128,10 @@ export function draftReply(record: BuiltRecord | null, email: Email): DraftReply
     return { kind: "none", reason: "This email needs no reply (bounce, auto-reply, spam, unsolicited offer or plain feedback)." };
   }
 
-  /** A value the reply may state: present and passed every check. */
+  /** A value the reply may state: present, passed every check, and no warning on it. */
   const usable = (name: FieldName): string | null => {
-    if (validation.fields[name].status !== "valid") return null;
+    const { status, issues } = validation.fields[name];
+    if (status !== "valid" || issues.length > 0) return null;
     const value = name === "account_ids" ? output.fields.account_ids.values.map((v) => v.value) : output.fields[name].value;
     if (value === null || (Array.isArray(value) && value.length === 0)) return null;
     return formatForReply(value);
@@ -199,7 +208,7 @@ function followUp(intent: Intent): string {
 
 /**
  * What to ask: required data that is missing (`requests`), and values relevant to
- * the request that are invalid or in conflict (`confirmations`). A field is asked
+ * the request that are invalid, in conflict or ambiguous dates (`confirmations`). A field is asked
  * about once.
  */
 function whatToAsk(record: BuiltRecord, output: ExtractionOutput): { requests: string[]; confirmations: string[] } {
@@ -218,6 +227,12 @@ function whatToAsk(record: BuiltRecord, output: ExtractionOutput): { requests: s
     const { status } = validation.fields[name];
     if (modelError(name)) return null;
     if (status === "invalid") return `${NAME[name]}: the one in your message does not appear to be valid`;
+    // 03/04/2026 may be 3 April or 4 March: ask which, giving both readings.
+    if (status === "valid" && validation.fields[name].issues.some((i) => i.code === "date_ambiguous")) {
+      const read = output.fields[name as Exclude<FieldName, "account_ids">].value as string;
+      const swapped = swapDayAndMonth(read);
+      if (swapped) return `${NAME[name]}: did you mean ${formatForReply(read)} or ${formatForReply(swapped)}?`;
+    }
     // Only an unresolved conflict is asked about. If the customer already said which
     // value is current ("the 26th, not the 24th"), asking again would be odd: the
     // operator checks it in the review, and the reply does not state it.

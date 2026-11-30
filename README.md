@@ -71,8 +71,9 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
   the same checks as a model value, and the status updates at once, in the inbox
   too. Edited fields carry an **Edited** badge and show the model's original value.
 - **Draft reply**: under the summary, a reply generated from the record. It states
-  only values that passed the checks, asks for the required data that is missing
-  and asks to confirm values that are invalid or in unresolved conflict; it follows
+  only values that passed the checks with no warning, asks for the required data
+  that is missing and asks to confirm values that are invalid, in unresolved
+  conflict or ambiguous dates; it follows
   the corrections. Like a field, it can be **edited**: the operator's version is
   saved (with an **Edited** badge), never overwritten, and can be put back to the
   generated draft. If a later correction changes the generated draft, the operator's
@@ -724,10 +725,15 @@ when missing; tests use an in-memory database.
 - **No catch-all `utils` module.** Helpers live in the module that owns them.
 - **The draft reply uses templates, not an LLM** (`modules/reply`). A fixed opening
   per intent, then requests for missing required data and confirmations of invalid
-  or unresolved values, then a fixed closing. The text can only contain values that
-  passed validation, so it cannot state something the checks rejected or the email
-  does not say; the same record always gives the same text, which makes it testable
-  and free in Replay mode. The cost is a plainer tone (see Known limitations).
+  or uncertain values, then a fixed closing. It states a value only if the value
+  passed every check with no warning, so it never states something the checks
+  rejected or doubted: a date whose day and month could be swapped is asked about
+  ("did you mean 3 April 2026 or 4 March 2026?"), and a date that could not be read
+  back from its quote is left out for the operator. A value that passes every check
+  can still be wrong (taken from the wrong person, see Known limitations) and would
+  then be stated; that is why the reply is a draft for the operator. The same record
+  always gives the same text, which makes it testable and free in Replay mode. The
+  cost is a plainer tone.
 - **Server Actions are passed to components as props.** The page imports its
   actions and hands them to the forms, so components never import from `app/`. Each
   action checks its input (`modules/record/correction-input.ts`, a pure tested
@@ -787,8 +793,8 @@ The main decisions, each explained in full in the section linked.
   plus its corrections. The model's answer always stays next to the operator's
   changes, which is what makes errors measurable in production.
   [Data model](#data-model).
-- **The draft reply comes from templates, not an LLM.** It can only state values
-  that passed validation, and asks for missing or doubtful ones; the same record
+- **The draft reply comes from templates, not an LLM.** It states only values
+  that passed every check with no warning, and asks for missing or doubtful ones; the same record
   always gives the same text. [Why this structure](#why-this-structure).
 - **Prompt caching, with a configurable duration.** The system prompt is most of
   the input and the same for every email; caching it halved the cost of recording
@@ -814,7 +820,7 @@ ones Replay mode uses. Database tests use an in-memory SQLite database.
 
 ### What is tested
 
-The suite has about 350 tests, grouped by layer. Validation has the most because
+The suite has over 360 tests, grouped by layer. Validation has the most because
 the reliability guarantees live there, and it is tested without any LLM.
 
 | Layer | What the tests check |
@@ -823,7 +829,7 @@ the reliability guarantees live there, and it is tested without any LLM.
 | Extraction (`modules/extraction`) | prompt contents, the output schemas, the conversion of the model's flat list into fields (one current value, conflicts, amounts that do not parse, missing reasons never made up), every kind of unusable answer; and that every sample email has a recording for the current prompt, schema and model |
 | Validation (`modules/validation`) | grounding (quotes in the email, identifiers in their own quote), dates read again from the quote (numeric, written, relative, ambiguous day/month), amounts (European and English separators, currency), IBAN and VAT checksums and formats, required fields per intent, field and record statuses |
 | Records and corrections (`modules/record`) | corrections and reverts applied over the model's values, parsing what the operator types |
-| Draft reply (`modules/reply`) | only checked values are stated; missing data is asked for; invalid or conflicting values are asked to be confirmed; the operator's edits are kept |
+| Draft reply (`modules/reply`) | only values with no error and no warning are stated; missing data is asked for; invalid, conflicting or ambiguous values are asked to be confirmed; the operator's edits are kept |
 | Infrastructure | Anthropic provider (request, caching, errors), request fingerprints, Replay provider, database migrations |
 | Workflows and UI | the whole pipeline, corrections refused on a stale page, inbox search, filters and pagination, Server Actions, and three components with logic (field row, draft reply, inbox URL) |
 
@@ -838,6 +844,7 @@ each one, from extraction to draft reply.
 | A value whose quote is not in the email | `invalid`; never stated in the reply |
 | An identifier that differs from its genuine quote | `invalid` (`value_not_in_quote`) |
 | A name that is neither in its genuine quote nor in the sender's name ("My name is Alice." → "Invented Person") | `invalid`; the reply greets the sender by the name in the headers |
+| A date whose day and month could be swapped | warning; the reply asks which reading is right instead of stating it |
 | An amount or date that does not match its quote | `invalid` |
 | An IBAN copied correctly but with a wrong checksum | `invalid`; the reply asks the customer to confirm it |
 | A made-up value for a required field | record `incomplete`; the reply asks for the value and does not mention the invented one |

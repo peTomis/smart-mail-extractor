@@ -26,6 +26,9 @@ const sourceText = [
   "IBAN: IT00 not an iban",
   "It was the 26th of February, or maybe 24/02/2026.",
   "Sophie",
+  "Please cancel from 03/04/2026.",
+  "Please cancel when the quarter is over.",
+  "My name is Alice.",
 ].join("\n");
 const ctx = { sentAt: email.sent_at, sourceText, senderName: email.from_name };
 
@@ -141,6 +144,27 @@ describe("draftReply", () => {
     expect(draft(output("no_action"))).toMatchObject({ kind: "none" });
     expect(draft(null)).toMatchObject({ kind: "none", reason: expect.stringMatching(/extract the email first/) });
     expect(draftReply(null, email)).toMatchObject({ kind: "none" });
+  });
+});
+
+describe("draftReply with uncertain values", () => {
+  it("does not state a date whose day and month could be swapped: it asks which reading is right", () => {
+    const t = text(output("cancellation", { effective_date: present("2026-04-03", "Please cancel from 03/04/2026.") }));
+    expect(t).toContain("We have received your cancellation request.");
+    expect(t).not.toContain("to take effect on");
+    expect(t).toContain("Could you please confirm:\n- the date from which the change should apply: did you mean 3 April 2026 or 4 March 2026?");
+  });
+
+  it("neither states nor asks about a value with another warning: the operator checks it", () => {
+    const t = text(output("cancellation", { effective_date: present("2026-03-31", "Please cancel when the quarter is over.") }));
+    expect(t).not.toContain("31 March");
+    expect(t).not.toContain("confirm");
+  });
+
+  it("does not greet with a name that is not in its quote: it uses the sender's name", () => {
+    const t = text(output("how_to_question", { customer_name: present("Invented Person", "My name is Alice.") }));
+    expect(t).toMatch(/^Hello Sophie Delvane,/);
+    expect(t).not.toContain("Invented Person");
   });
 });
 

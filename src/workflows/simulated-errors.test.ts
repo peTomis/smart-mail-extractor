@@ -132,6 +132,17 @@ describe("a genuine quote carrying an invented value is caught", () => {
     expect(r.record?.status).toBe("needs_review");
     expect(replyText(r)).toMatch(/^Hello Alice Verdane,/);
   });
+
+  it("an ambiguous date is flagged and asked about, never stated as fact in the reply", async () => {
+    const r = await run(
+      "sim-name",
+      respond(answer("cancellation", [entry("account_ids", "ACC-11111", "Account ACC-11111"), entry("effective_date", "2026-04-03", "please cancel from 03/04/2026.")])),
+    );
+    expect(codes(r, "effective_date")).toEqual(["date_ambiguous"]);
+    expect(r.record?.status).toBe("needs_review");
+    expect(replyText(r)).not.toContain("to take effect on");
+    expect(replyText(r)).toContain("did you mean 3 April 2026 or 4 March 2026?");
+  });
 });
 
 describe("missing and contradictory data stay visible", () => {
