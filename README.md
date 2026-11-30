@@ -3,6 +3,8 @@
 Analyzes simulated emails and turns them into structured records an operator can
 act on: intent classification, field extraction, draft reply and manual review.
 
+**Live demo:** [smart-mail-extractor-omega.vercel.app](https://smart-mail-extractor-omega.vercel.app)
+
 ## Requirements
 
 - Node.js 26 (current LTS, pinned in `.nvmrc` — run `nvm use`). The minimum is
@@ -83,7 +85,9 @@ explicitly denied in `package.json` (`allowScripts`), as are those of
 ## Demo
 
 A five-minute tour in Replay mode (no API key): `npm run dev`, open
-[http://localhost:8924](http://localhost:8924). Every email is extracted from the
+[http://localhost:8924](http://localhost:8924), or use the
+[live demo](https://smart-mail-extractor-omega.vercel.app), where corrections are
+temporary (see [Known limitations](#known-limitations)). Every email is extracted from the
 recordings on the first visit. Each step shows one behaviour; to open an email,
 type its id in the inbox search box (e.g. `gen-005`).
 
