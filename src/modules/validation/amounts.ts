@@ -31,13 +31,30 @@ export function parseNumber(token: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+/**
+ * Whether the number at [start, end) is part of an identifier or a date rather than
+ * an amount: digits glued to letters or joined by "-" or "/" ("INV-2026-0941",
+ * "ACC-58307", "12/03/2026"). Without this, 2026 in an invoice number would count
+ * as an amount written in the quote.
+ */
+function insideToken(text: string, start: number, end: number, hasCurrencyAfter: boolean): boolean {
+  const before = text[start - 1] ?? "";
+  const after = text[end] ?? "";
+  if (/[\p{L}\d\-/]/u.test(before)) return true;
+  if (/[\-/]/.test(after) && /[\p{L}\d]/u.test(text[end + 1] ?? "")) return true;
+  return !hasCurrencyAfter && /\p{L}/u.test(after);
+}
+
 /** Finds every amount in a piece of text, with its currency when written next to it. */
 export function findAmounts(text: string): AmountMention[] {
   const number = String.raw`\d{1,3}(?:[.,\s]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?`;
   const pattern = new RegExp(String.raw`([€£$])\s?(${number})|(${number})\s?(€|EUR|GBP|USD|£|\$)?`, "g");
   const found: AmountMention[] = [];
   for (const m of text.matchAll(pattern)) {
-    const amount = parseNumber(m[2] ?? m[3]);
+    const token = m[2] ?? m[3];
+    const start = m.index + m[0].indexOf(token);
+    if (insideToken(text, start, start + token.length, m[4] !== undefined)) continue;
+    const amount = parseNumber(token);
     if (amount === null) continue;
     const symbol = m[1] ?? m[4];
     found.push({ amount, currency: symbol ? (CURRENCY_SYMBOLS[symbol] ?? symbol) : null });

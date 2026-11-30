@@ -21,6 +21,16 @@ describe("parseNumber", () => {
 });
 
 describe("findAmounts", () => {
+  it("ignores digits that belong to an identifier or a date", () => {
+    expect(findAmounts("Invoice: INV-2026-0941")).toEqual([]);
+    expect(findAmounts("Customer account: ACC-58307")).toEqual([]);
+    expect(findAmounts("paid on 12/03/2026")).toEqual([]);
+    expect(findAmounts("INV-2026-0941: 49,00 EUR, also 120EUR")).toEqual([
+      { amount: 49, currency: "EUR" },
+      { amount: 120, currency: "EUR" },
+    ]);
+  });
+
   it("finds amounts with their currency, before or after the number", () => {
     expect(findAmounts("charged €49 and then 89,00 EUR, not £67.84")).toEqual([
       { amount: 49, currency: "EUR" },

@@ -154,6 +154,12 @@ describe("reported in review: invented values behind genuine or empty quotes (ge
     expect(replyText(r)).not.toContain("Mario Bianchi");
   });
 
+  it("an amount read from the digits of an identifier: never stated in the reply", async () => {
+    const r = await run("gen-205", respond(gen205Answer({ amount: entry("refund_amount", "2026", "Invoice: INV-2026-0941", { currency: "EUR" }) })));
+    expect(codes(r, "refund_amount")).toEqual(["amount_not_in_quote"]);
+    expect(replyText(r)).not.toContain("2026.00");
+  });
+
   it("an IBAN with an empty quote: invalid, not just a warning", async () => {
     const r = await run("gen-205", respond(gen205Answer({ iban: entry("iban", "IT60X0542811101000000123456", "") })));
     expect(codes(r, "iban")).toEqual(["quote_missing"]);

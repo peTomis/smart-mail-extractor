@@ -538,7 +538,9 @@ Known limitations).
 
 Dates and amounts are not only checked for format: they are **read again from the
 source quote by code** and must match it. If the model returns `2026-02-26` but the
-quote says "24/02/2026", that is an error. Relative dates ("yesterday", "last
+quote says "24/02/2026", that is an error. Digits that belong to an identifier or a
+date are not read as amounts, so a quote like "Invoice: INV-2026-0941" cannot back an
+amount of 2026. Relative dates ("yesterday", "last
 Tuesday", "end of the month") are resolved by code from the sending date. A numeric
 date whose day and month could be swapped (03/04/2026) gets a warning, since the
 European reading is an assumption, unless the other reading is impossible (a
@@ -828,6 +830,7 @@ each one, from extraction to draft reply.
 | A name that is neither in its genuine quote nor in the sender's name ("My name is Alice." → "Invented Person") | `invalid`; the reply greets the sender by the name in the headers |
 | A date whose day and month could be swapped | warning; the reply asks which reading is right instead of stating it |
 | An amount or date that does not match its quote | `invalid` |
+| An amount taken from the digits of an identifier ("Invoice: INV-2026-0941" → 2026 EUR) | `invalid`; never stated in the reply |
 | A value with an empty quote (an IBAN, an account ID) | `invalid`; an account ID without a quote does not satisfy the required field, and the reply asks for it |
 | An IBAN copied correctly but with a wrong checksum | `invalid`; the reply asks the customer to confirm it |
 | A made-up value for a required field | record `incomplete`; the reply asks for the value and does not mention the invented one |
